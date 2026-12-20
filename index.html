@@ -808,7 +808,7 @@
     <p data-i18n="sub">Cheapest vs easiest route, last train times, and transit card setup in one tap.</p>
   </div>
 
-  <button class="card sel-summary" id="selSummary" type="button" aria-expanded="false" aria-controls="selectorCard">
+  <button class="card sel-summary" id="selSummary" type="button" aria-expanded="true" aria-controls="selectorCard" hidden>
     <span class="sel-summary-main">
       <span class="sel-summary-kicker" data-i18n="tripKicker">Your trip</span>
       <span class="sel-summary-route" id="selSummaryRoute"></span>
@@ -877,10 +877,10 @@
   <section class="tab-panel" id="panel-city" data-tab="city" role="tabpanel" aria-labelledby="tab-city">
     <section class="card map-card" id="mapCard"></section>
     <div class="filter-bar" id="routeFilter" role="group" data-i18n-aria="filterAria">
-      <button class="filter-chip active" type="button" data-mode="all" data-i18n="filterAll">All</button>
-      <button class="filter-chip" type="button" data-mode="train" data-i18n="filterTrain">🚆 Train/Metro</button>
-      <button class="filter-chip" type="button" data-mode="bus" data-i18n="filterBus">🚌 Bus</button>
-      <button class="filter-chip" type="button" data-mode="taxi" data-i18n="filterTaxi">🚕 Taxi</button>
+      <button class="filter-chip active" type="button" data-mode="all" aria-pressed="true" data-i18n="filterAll">All</button>
+      <button class="filter-chip" type="button" data-mode="train" aria-pressed="false" data-i18n="filterTrain">🚆 Train/Metro</button>
+      <button class="filter-chip" type="button" data-mode="bus" aria-pressed="false" data-i18n="filterBus">🚌 Bus</button>
+      <button class="filter-chip" type="button" data-mode="taxi" aria-pressed="false" data-i18n="filterTaxi">🚕 Taxi</button>
     </div>
     <div class="route-grid" id="routes"></div>
     <div class="card filter-empty" id="routeEmpty" hidden>
@@ -1713,7 +1713,7 @@ const I18N = {
     tripMeta: (n, bag) => `${n} ${n > 1 ? "travelers" : "traveler"} · ${bag}`,
     bagVanWarn: (n, sz) => `${n} × ${sz} suitcases won't fit in a standard taxi trunk — take the airport limousine or a large taxi/van.`,
     bagTaxiHint: "With luggage, request a large taxi/van for extra trunk space.",
-    filterAria: "Filter routes by transport mode",
+    filterAria: "Filter routes by transport mode (multi-select)",
     filterAll: "All",
     filterTrain: "🚆 Train/Metro",
     filterBus: "🚌 Bus",
@@ -1850,7 +1850,7 @@ const I18N = {
     tripMeta: (n, bag) => `${n}명 · ${bag}`,
     bagVanWarn: (n, sz) => `${sz} 캐리어 ${n}개는 일반 택시 트렁크에 안 들어가요. 공항 리무진이나 대형택시(밴)를 이용하세요.`,
     bagTaxiHint: "짐이 있으면 대형택시(밴)를 요청하면 트렁크가 넉넉해요.",
-    filterAria: "교통수단별 경로 필터",
+    filterAria: "교통수단별 경로 필터(중복 선택 가능)",
     filterAll: "전체",
     filterTrain: "🚆 기차·지하철",
     filterBus: "🚌 버스",
@@ -1987,7 +1987,7 @@ const I18N = {
     tripMeta: (n, bag) => `${n}人・${bag}`,
     bagVanWarn: (n, sz) => `${sz}キャリー${n}個は一般的なタクシーのトランクに入りません。空港リムジンか大型タクシー（バン）をご利用ください。`,
     bagTaxiHint: "荷物がある場合は大型タクシー（バン）を頼むとトランクに余裕があります。",
-    filterAria: "交通手段でルートを絞り込む",
+    filterAria: "交通手段でルートを絞り込む（複数選択可）",
     filterAll: "すべて",
     filterTrain: "🚆 電車・地下鉄",
     filterBus: "🚌 バス",
@@ -7566,12 +7566,28 @@ const validBagCount = v => {
   const n = Number(v);
   return Number.isFinite(n) && n >= 0 ? Math.min(4, Math.round(n)) : 1;
 };
-const FILTERS = ["all", "train", "bus", "taxi"];
-const validFilter = v => (FILTERS.includes(v) ? v : "all");
+const MODE_KEYS = ["train", "bus", "taxi"];
+// Canonical filter value: "all" or a comma-separated list of MODE_KEYS (e.g. "train,bus").
+// Zero selected or all three selected collapses back to "all"; unknown values fall back safely.
+const validFilter = v => {
+  if (v == null) return "all";
+  const raw = String(v).trim().toLowerCase();
+  if (!raw || raw === "all") return "all";
+  const parts = raw.split(",").map(s => s.trim()).filter(Boolean);
+  if (parts.includes("all")) return "all";
+  const picked = MODE_KEYS.filter(m => parts.includes(m));
+  return (picked.length === 0 || picked.length === MODE_KEYS.length) ? "all" : picked.join(",");
+};
+const activeModes = f => (f === "all" ? [] : String(f || "").split(",").filter(m => MODE_KEYS.includes(m)));
+const toggleMode = (f, mode) => {
+  if (mode === "all" || !MODE_KEYS.includes(mode)) return "all";
+  const cur = activeModes(validFilter(f));
+  const next = cur.includes(mode) ? cur.filter(m => m !== mode) : cur.concat(mode);
+  return validFilter(next.join(","));
+};
 const legacyBag = params.get("bag") || sessionStorage.getItem("bg") || "";
-const hasQueryState = ["rg", "ap", "zn", "pax", "bag", "bs", "bc", "mode"].some(k => params.get(k));
-// Selector starts collapsed when returning or arriving from a shared link.
-let selectorOpen = hasQueryState ? false : !sessionStorage.getItem("ap");
+// Selector starts expanded on first load; only stays collapsed if the user explicitly collapsed it in this session.
+let selectorOpen = (function () { try { return sessionStorage.getItem("selClosed") !== "1"; } catch (e) { return true; } })();
 let state = {
   region: params.get("rg") || sessionStorage.getItem("rg") || "east_asia",
   airport: params.get("ap") || sessionStorage.getItem("ap") || "ICN",
@@ -7609,6 +7625,10 @@ function syncUrl() {
 
 function setSelectorOpen(open) {
   selectorOpen = open;
+  try {
+    if (open) sessionStorage.removeItem("selClosed");
+    else sessionStorage.setItem("selClosed", "1");
+  } catch (e) { /* storage unavailable */ }
   document.getElementById("selectorCard").hidden = !open;
   const sum = document.getElementById("selSummary");
   sum.hidden = open;
@@ -7736,18 +7756,20 @@ function driverTranslatorUrl(text, apCode) {
 }
 
 function applyRouteFilter() {
-  const f = state.filter || "all";
+  const f = validFilter(state.filter);
+  const picked = activeModes(f);
+  const isAll = f === "all";
   let shown = 0;
   document.querySelectorAll("#routes .route-card").forEach(c => {
     const modes = String(c.dataset.mode || "").split(",").filter(Boolean);
-    const on = f === "all" || modes.includes(f);
+    const on = isAll || picked.some(m => modes.includes(m));
     c.hidden = !on;
     if (on) shown++;
   });
   const warn = document.getElementById("bagWarn");
-  if (warn) warn.hidden = f !== "all" && shown === 0;
+  if (warn) warn.hidden = !isAll && shown === 0;
   const empty = document.getElementById("routeEmpty");
-  if (empty) empty.hidden = !(f !== "all" && shown === 0);
+  if (empty) empty.hidden = !(!isAll && shown === 0);
 }
 
 function render() {
@@ -7816,11 +7838,14 @@ function render() {
   });
   const sizeSeg = document.getElementById("bagSizeSeg");
   if (sizeSeg) sizeSeg.classList.toggle("off", state.bagCount === 0);
+  state.filter = validFilter(state.filter);
+  const pickedModes = activeModes(state.filter);
   document.querySelectorAll("#routeFilter .filter-chip").forEach(b => {
-    const on = b.dataset.mode === state.filter;
+    const mode = b.dataset.mode;
+    const on = mode === "all" ? state.filter === "all" : pickedModes.includes(mode);
     b.classList.toggle("active", on);
     b.setAttribute("aria-pressed", on ? "true" : "false");
-    b.onclick = () => { state.filter = validFilter(b.dataset.mode); render(); };
+    b.onclick = () => { state.filter = toggleMode(state.filter, mode); render(); };
   });
   const emptyBtn = document.getElementById("routeEmptyBtn");
   if (emptyBtn) emptyBtn.onclick = () => { state.filter = "all"; render(); };
