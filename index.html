@@ -49,7 +49,8 @@
   .wrap {
     max-width: 760px;
     margin: 0 auto;
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 12px;
   }
   .header { padding: 4px 4px 2px; }
@@ -322,6 +323,144 @@
     opacity: 1;
     transform: translateX(-50%) translateY(0);
   }
+
+  /* ---- 4-tab interface ---- */
+  [hidden] { display: none !important; }
+  .chip-sm {
+    min-height: 36px;
+    font-size: 13px;
+    padding: 0 12px;
+  }
+  .selector-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .sel-summary {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    appearance: none;
+    border: none;
+    font-family: inherit;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .sel-summary:active { transform: scale(.985); }
+  .sel-summary-main {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+  }
+  .sel-summary-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .sel-summary-route {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .sel-summary-meta {
+    font-size: 13px;
+    color: var(--quiet);
+  }
+  .sel-summary-edit {
+    flex: none;
+    background: var(--fill);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: 999px;
+  }
+  .tabbar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    background: var(--card);
+    border-radius: 18px;
+    padding: 6px;
+    box-shadow: 0 2px 6px rgb(0 0 0 / .06), 0 10px 30px rgb(0 0 0 / .10);
+  }
+  .tab-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 54px;
+    padding: 6px 4px;
+    border-radius: 13px;
+    cursor: pointer;
+    transition: background 140ms ease-out, color 140ms ease-out, transform 120ms ease-out;
+  }
+  .tab-btn:active { transform: scale(.97); }
+  .tab-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .tab-btn .tab-ico { font-size: 19px; line-height: 1; }
+  .tab-btn .tab-txt { white-space: nowrap; }
+  .tab-btn.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active {
+    display: grid;
+    gap: 12px;
+    animation: tabIn 180ms ease-out;
+  }
+  @keyframes tabIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tab-panel.active { animation: none; }
+  }
+  @media (max-width: 679px) {
+    body { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+    .tabbar {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: calc(10px + env(safe-area-inset-bottom));
+      z-index: 50;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .toast { bottom: calc(98px + env(safe-area-inset-bottom)); }
+  }
+  @media (min-width: 680px) {
+    .tabbar {
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+    }
+    .tab-btn {
+      flex-direction: row;
+      gap: 7px;
+      font-size: 14px;
+      min-height: 44px;
+      padding: 0 8px;
+    }
+    .tab-btn .tab-ico { font-size: 16px; }
+  }
 </style>
 </head>
 <body>
@@ -331,7 +470,20 @@
     <p>Cheapest vs easiest route, last train times, and transit card setup in one tap.</p>
   </div>
 
-  <div class="card">
+  <button class="card sel-summary" id="selSummary" type="button" aria-expanded="false" aria-controls="selectorCard">
+    <span class="sel-summary-main">
+      <span class="sel-summary-kicker">Your trip</span>
+      <span class="sel-summary-route" id="selSummaryRoute"></span>
+      <span class="sel-summary-meta" id="selSummaryMeta"></span>
+    </span>
+    <span class="sel-summary-edit">Change</span>
+  </button>
+
+  <div class="card" id="selectorCard">
+    <div class="selector-head">
+      <p class="section-label" style="margin:0;">Trip Settings</p>
+      <button class="chip chip-sm" id="selectorDone" type="button">Done ✓</button>
+    </div>
     <p class="section-label">1. Region & Arrival Airport</p>
     <div class="chips" id="regionChips" style="margin-bottom:10px;"></div>
     <div class="chips" id="airportChips"></div>
@@ -359,34 +511,61 @@
     </div>
   </div>
 
-  <div class="route-grid" id="routes"></div>
-  <div class="card" id="driverCard"></div>
-  <div class="card" id="departureCard">
-    <p class="section-label">3. When Should I Leave? (Departure Calculator)</p>
-    <div class="row-controls" style="margin-top:0;">
-      <div>
-        <p class="section-label" style="margin-bottom:6px;">Flight Departure</p>
-        <input type="time" class="time-input" id="flightTime" value="14:00">
-      </div>
-      <div>
-        <p class="section-label" style="margin-bottom:6px;">Flight Type</p>
-        <div class="seg-group" id="flightSeg">
-          <button class="seg" data-val="intl">Int'l (3h)</button>
-          <button class="seg" data-val="dom">Dom (1.5h)</button>
+  <nav class="tabbar" id="tabbar" role="tablist" aria-label="Travel guide sections">
+    <button class="tab-btn" data-tab="city" role="tab" id="tab-city" aria-controls="panel-city" type="button">
+      <span class="tab-ico" aria-hidden="true">🚕</span><span class="tab-txt">Get to City</span>
+    </button>
+    <button class="tab-btn" data-tab="return" role="tab" id="tab-return" aria-controls="panel-return" type="button">
+      <span class="tab-ico" aria-hidden="true">⏰</span><span class="tab-txt">Airport Return</span>
+    </button>
+    <button class="tab-btn" data-tab="luggage" role="tab" id="tab-luggage" aria-controls="panel-luggage" type="button">
+      <span class="tab-ico" aria-hidden="true">🧳</span><span class="tab-txt">Luggage &amp; Pass</span>
+    </button>
+    <button class="tab-btn" data-tab="pre" role="tab" id="tab-pre" aria-controls="panel-pre" type="button" title="Pre-Arrival &amp; Info">
+      <span class="tab-ico" aria-hidden="true">📲</span><span class="tab-txt">Pre-Arrival</span>
+    </button>
+  </nav>
+
+  <section class="tab-panel" id="panel-city" data-tab="city" role="tabpanel" aria-labelledby="tab-city">
+    <div class="route-grid" id="routes"></div>
+    <div class="card" id="driverCard"></div>
+    <div class="card" id="nightCard"></div>
+  </section>
+
+  <section class="tab-panel" id="panel-return" data-tab="return" role="tabpanel" aria-labelledby="tab-return">
+    <div class="card" id="departureCard">
+      <p class="section-label">When Should I Leave? (Departure Calculator)</p>
+      <div class="row-controls" style="margin-top:0;">
+        <div>
+          <p class="section-label" style="margin-bottom:6px;">Flight Departure</p>
+          <input type="time" class="time-input" id="flightTime" value="14:00">
+        </div>
+        <div>
+          <p class="section-label" style="margin-bottom:6px;">Flight Type</p>
+          <div class="seg-group" id="flightSeg">
+            <button class="seg" data-val="intl">Int'l (3h)</button>
+            <button class="seg" data-val="dom">Dom (1.5h)</button>
+          </div>
         </div>
       </div>
+      <div class="dep-result" id="depResult"></div>
+      <button class="cta-btn" id="icsBtn" type="button">Add Departure Alert to Calendar (.ics)</button>
     </div>
-    <div class="dep-result" id="depResult"></div>
-    <button class="cta-btn" id="icsBtn" type="button">Add Departure Alert to Calendar (.ics)</button>
-  </div>
-  <div class="card" id="nightCard"></div>
-  <div class="card" id="luggageCard"></div>
-  <div class="card" id="cardSetup"></div>
-  <div class="card" id="entryCard"></div>
-  <div style="text-align:center;padding:6px 0 4px;">
-    <button class="chip" id="reportBtn" type="button" style="min-height:38px;font-size:12px;color:var(--quiet);">Report Outdated Price / Time</button>
-    <p id="reportNote" style="display:none;margin:8px 0 0;font-size:12px;color:var(--quiet);line-height:1.45;">When deployed on the web, this button links directly to your Google Form so travelers report fare/last-train changes for free.</p>
-  </div>
+  </section>
+
+  <section class="tab-panel" id="panel-luggage" data-tab="luggage" role="tabpanel" aria-labelledby="tab-luggage">
+    <div class="card" id="luggageCard"></div>
+    <div class="card" id="cardSetup"></div>
+  </section>
+
+  <section class="tab-panel" id="panel-pre" data-tab="pre" role="tabpanel" aria-labelledby="tab-pre">
+    <div class="card" id="entryCard"></div>
+    <div class="card" style="text-align:center;">
+      <p class="section-label" style="margin-bottom:8px;">Something Changed?</p>
+      <button class="chip chip-sm" id="reportBtn" type="button" style="color:var(--quiet);">Report Outdated Price / Time</button>
+      <p id="reportNote" style="display:none;margin:8px 0 0;font-size:12px;color:var(--quiet);line-height:1.45;">When deployed on the web, this button links directly to your Google Form so travelers report fare/last-train changes for free.</p>
+    </div>
+  </section>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -1106,6 +1285,11 @@ const LOCAL_PHRASES = {
 };
 
 const params = new URLSearchParams(window.location.search);
+const TABS = ["city", "return", "luggage", "pre"];
+const validTab = t => (TABS.includes(t) ? t : "city");
+const hasQueryState = ["rg", "ap", "zn", "pax", "bag"].some(k => params.get(k));
+// Selector starts collapsed when returning or arriving from a shared link.
+let selectorOpen = hasQueryState ? false : !sessionStorage.getItem("ap");
 let state = {
   region: params.get("rg") || sessionStorage.getItem("rg") || "east_asia",
   airport: params.get("ap") || sessionStorage.getItem("ap") || "ICN",
@@ -1113,8 +1297,56 @@ let state = {
   pax: Number(params.get("pax") || sessionStorage.getItem("px") || 1),
   bag: params.get("bag") || sessionStorage.getItem("bg") || "light",
   flightTime: sessionStorage.getItem("ft") || "14:00",
-  flightType: sessionStorage.getItem("ftype") || "intl"
+  flightType: sessionStorage.getItem("ftype") || "intl",
+  tab: validTab(params.get("tab") || sessionStorage.getItem("tab") || "city")
 };
+
+function syncUrl() {
+  const q = new URLSearchParams();
+  q.set("rg", state.region);
+  q.set("ap", state.airport);
+  q.set("zn", state.zone);
+  q.set("pax", String(state.pax));
+  q.set("bag", state.bag);
+  q.set("tab", state.tab);
+  try {
+    history.replaceState(null, "", `${window.location.pathname}?${q}${window.location.hash}`);
+  } catch (e) { /* file:// or sandboxed frame */ }
+  sessionStorage.setItem("tab", state.tab);
+}
+
+function setSelectorOpen(open) {
+  selectorOpen = open;
+  document.getElementById("selectorCard").hidden = !open;
+  const sum = document.getElementById("selSummary");
+  sum.hidden = open;
+  sum.setAttribute("aria-expanded", open ? "true" : "false");
+}
+
+function scrollToPanel() {
+  const panel = document.querySelector(".tab-panel.active");
+  const bar = document.getElementById("tabbar");
+  if (!panel || !bar) return;
+  const isFixed = getComputedStyle(bar).position === "fixed";
+  const top = panel.getBoundingClientRect().top + window.scrollY - (isFixed ? 12 : bar.offsetHeight + 26);
+  window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+}
+
+function setTab(tab, opts = {}) {
+  state.tab = validTab(tab);
+  document.querySelectorAll(".tab-btn").forEach(b => {
+    const on = b.dataset.tab === state.tab;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+    b.tabIndex = on ? 0 : -1;
+  });
+  document.querySelectorAll(".tab-panel").forEach(p => {
+    p.classList.toggle("active", p.dataset.tab === state.tab);
+  });
+  syncUrl();
+  if (opts.collapseSelector !== false && selectorOpen) setSelectorOpen(false);
+  if (!opts.noScroll) scrollToPanel();
+}
 
 function fmt(cur, num) {
   const dec = ["A$", "S$", "£", "€", "$", "C$"].includes(cur) && (num % 1 !== 0);
@@ -1191,6 +1423,9 @@ function render() {
   const taxiBeat = z.taxi.perGroup <= easyTotal;
   const recEasy = state.bag === "heavy" || taxiBeat;
 
+  document.getElementById("selSummaryRoute").textContent = `${ap.label} → ${z.name}`;
+  document.getElementById("selSummaryMeta").textContent = `${state.pax} ${state.pax > 1 ? "travelers" : "traveler"} · ${state.bag === "heavy" ? "Big Bags" : "Carry-on"}`;
+
   document.getElementById("routes").innerHTML = `
     <div class="card">
       <div class="route-top">
@@ -1234,7 +1469,7 @@ function render() {
   renderDeparture(z, recEasy);
 
   document.getElementById("nightCard").innerHTML = `
-    <p class="section-label">4. Late-Night Arrival Backup</p>
+    <p class="section-label">Late-Night / Early-Morning Backup</p>
     <p style="margin:0;font-size:14px;line-height:1.55;">${z.night}</p>
   `;
 
@@ -1244,12 +1479,12 @@ function render() {
       : "Station coin lockers available at major hubs; use Bounce / ecbo cloak apps to reserve shop storage near hotels."
   );
   document.getElementById("luggageCard").innerHTML = `
-    <p class="section-label">5. Luggage Storage & Delivery</p>
+    <p class="section-label">Luggage Storage & Delivery</p>
     <p style="margin:0;font-size:14px;line-height:1.55;">${luggageText}</p>
   `;
 
   document.getElementById("cardSetup").innerHTML = `
-    <p class="section-label">6. Transit Card & App Cheat Sheet</p>
+    <p class="section-label">Transit Card & Tickets</p>
     <ul class="list-items">
       ${ap.cardTips.map(c => `<li><strong>${c.title}</strong>${c.text}</li>`).join("")}
     </ul>
@@ -1257,11 +1492,13 @@ function render() {
 
   const ec = ENTRY_CHECK[state.airport];
   document.getElementById("entryCard").innerHTML = `
-    <p class="section-label">7. Pre-Arrival Check & Instant eSIM</p>
+    <p class="section-label">Pre-Arrival Check & Instant eSIM</p>
     <p style="margin:0;font-size:14px;line-height:1.5;">${ec.line}</p>
     <button class="cta-btn" type="button" onclick="showToast('eSIM affiliate slot (Airalo / Holafly / Klook)')">${ec.esim}</button>
     <p class="cta-note">High-conversion slot: 10–20% commission per eSIM</p>
   `;
+
+  syncUrl();
 }
 
 function renderDriverAndShare(z, cur, cheapTotal, easyTotal, recEasy) {
@@ -1374,6 +1611,21 @@ function renderDeparture(z, recEasy) {
 }
 
 render();
+setSelectorOpen(selectorOpen);
+document.getElementById("selSummary").onclick = () => setSelectorOpen(true);
+document.getElementById("selectorDone").onclick = () => setSelectorOpen(false);
+document.querySelectorAll(".tab-btn").forEach(b => {
+  b.addEventListener("click", () => setTab(b.dataset.tab));
+  b.addEventListener("keydown", e => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const i = TABS.indexOf(state.tab);
+    const next = TABS[(i + (e.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length];
+    setTab(next);
+    document.getElementById("tab-" + next).focus();
+  });
+});
+setTab(state.tab, { noScroll: true, collapseSelector: false });
 document.getElementById("reportBtn").onclick = () => {
   const n = document.getElementById("reportNote");
   n.style.display = n.style.display === "none" ? "block" : "none";
