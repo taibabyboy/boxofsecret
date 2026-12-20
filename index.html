@@ -542,6 +542,32 @@
     padding: 9px 14px;
     border-radius: 999px;
   }
+
+  /* ---- Compact trip settings card + jump-to-results ---- */
+  .selector-head-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+  #selectorCard { padding: 12px 14px 14px; border-radius: 18px; }
+  #selectorCard .selector-head { margin-bottom: 8px; }
+  #selectorCard .section-label { margin: 0 0 5px; font-size: 12.5px; }
+  #selectorCard .sel-label-gap { margin-top: 9px; }
+  #selectorCard .chips { gap: 6px; }
+  #regionChips { margin-bottom: 6px; }
+  #selectorCard .chip { min-height: 38px; padding: 0 11px; font-size: 13px; }
+  #selectorCard .chip.chip-sm { min-height: 36px; padding: 0 10px; font-size: 12.5px; }
+  #selectorCard .chip.sel-view-btn { background: var(--key); color: var(--on-key); font-weight: 600; }
+  #selectorCard .row-controls { margin-top: 9px; }
+  #selectorCard .bag-controls { margin-top: 9px; }
+  #selectorCard .bag-controls .section-label { margin-bottom: 5px; }
+  #selectorCard .sub-label { margin: 6px 0 4px; font-size: 11.5px; }
+  #selectorCard .seg-group { padding: 3px; gap: 3px; }
+  #selectorCard .seg { min-height: 34px; font-size: 12.5px; }
+  #selectorCard .bag-size-group .seg { min-height: 40px; padding: 3px 2px; }
+  #selectorCard .bag-count-group .seg { min-height: 36px; }
+  #selectorCard .bs-inch { font-size: 12px; }
+  #selectorCard .bs-kind { font-size: 10.5px; }
+  #mapCard, #routeFilter { scroll-margin-top: 12px; }
+  @media (min-width: 680px) {
+    #mapCard, #routeFilter { scroll-margin-top: 76px; }
+  }
   .tabbar {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -820,13 +846,16 @@
   <div class="card" id="selectorCard">
     <div class="selector-head">
       <p class="section-label" style="margin:0;" data-i18n="tripSettings">Trip Settings</p>
-      <button class="chip chip-sm" id="selectorDone" type="button" data-i18n="done">Done ✓</button>
+      <div class="selector-head-actions">
+        <button class="chip chip-sm sel-view-btn" id="selectorViewRoutes" type="button" data-i18n="viewRoutes">View Routes ↓</button>
+        <button class="chip chip-sm" id="selectorDone" type="button" data-i18n="done">Done ✓</button>
+      </div>
     </div>
     <p class="section-label" data-i18n="regionAndAirport">1. Region & Arrival Airport</p>
-    <div class="chips" id="regionChips" style="margin-bottom:10px;"></div>
+    <div class="chips" id="regionChips"></div>
     <div class="chips" id="airportChips"></div>
 
-    <p class="section-label" style="margin-top:14px;" data-i18n="hotelArea">2. Hotel Area</p>
+    <p class="section-label sel-label-gap" data-i18n="hotelArea">2. Hotel Area</p>
     <div class="chips" id="zoneChips"></div>
 
     <div class="row-controls single">
@@ -1621,13 +1650,30 @@ const ENTRY_CHECK = {
   YVR: { line: "Apply for Canadian eTA (CAD $7) online before boarding; use ArriveCAN Express.", esim: "Canada / North America eSIM (Airalo · 10–20% Affiliate)" }
 };
 
+/* Natural local-language place names spoken to a taxi driver (never mixed with English) */
+const KR_DRIVER_PLACE = {
+  hongdae: "홍대입구", myeongdong: "명동", yongsan: "용산역", seongsu: "성수역",
+  gangnam: "강남역", bundang: "분당 서현역", itaewon: "이태원", dongdaemun: "동대문", jamsil: "잠실역"
+};
+function driverPlaceName(apCode, zoneKey, baseZ) {
+  if (apCode === "ICN" || apCode === "GMP") {
+    if (KR_DRIVER_PLACE[zoneKey]) return KR_DRIVER_PLACE[zoneKey];
+    const kz = ZONE_I18N.ko[apCode] && ZONE_I18N.ko[apCode][zoneKey];
+    return kz ? kz.name.split(" / ")[0] : baseZ.name;
+  }
+  if (apCode === "NRT" || apCode === "HND" || apCode === "KIX" || apCode === "FUK") {
+    const jz = ZONE_I18N.ja[apCode] && ZONE_I18N.ja[apCode][zoneKey];
+    return jz ? jz.name.split(" / ")[0].replace(/（.*?）/g, "").trim() : baseZ.name;
+  }
+  return baseZ.name;
+}
 const LOCAL_PHRASES = {
-  ICN: z => ({ main: `${z.name.split(" / ")[0]} 방면으로 가주세요`, sub: `Please take me to ${z.name} (Korea)` }),
-  GMP: z => ({ main: `${z.name.split(" / ")[0]} 방면으로 가주세요`, sub: `Please take me to ${z.name} (Korea)` }),
-  NRT: z => ({ main: `${z.name} までお願いします`, sub: `To ${z.name}, please (Japan)` }),
-  HND: z => ({ main: `${z.name} までお願いします`, sub: `To ${z.name}, please (Japan)` }),
-  KIX: z => ({ main: `${z.name} までお願いします`, sub: `To ${z.name}, please (Japan)` }),
-  FUK: z => ({ main: `${z.name} までお願いします`, sub: `To ${z.name}, please (Japan)` }),
+  ICN: (z, place) => ({ main: `${place} 방면으로 가주세요`, sub: `Please take me to ${z.name} (Korea)` }),
+  GMP: (z, place) => ({ main: `${place} 방면으로 가주세요`, sub: `Please take me to ${z.name} (Korea)` }),
+  NRT: (z, place) => ({ main: `${place} までお願いします`, sub: `To ${z.name}, please (Japan)` }),
+  HND: (z, place) => ({ main: `${place} までお願いします`, sub: `To ${z.name}, please (Japan)` }),
+  KIX: (z, place) => ({ main: `${place} までお願いします`, sub: `To ${z.name}, please (Japan)` }),
+  FUK: (z, place) => ({ main: `${place} までお願いします`, sub: `To ${z.name}, please (Japan)` }),
   TPE: z => ({ main: `請載我到 ${z.name}`, sub: `Please take me to ${z.name} (Taiwan)` }),
   BKK: z => ({ main: `ไป ${z.name} ครับ/ค่ะ (เปิดมิเตอร์ด้วยนะคะ/ครับ)`, sub: `To ${z.name}, by meter please (Thailand)` }),
   SIN: z => ({ main: `To ${z.name}, please`, sub: `Singapore destination` }),
@@ -1692,6 +1738,7 @@ const I18N = {
     change: "Change",
     tripSettings: "Trip Settings",
     done: "Done ✓",
+    viewRoutes: "View Routes ↓",
     regionAndAirport: "1. Region & Arrival Airport",
     hotelArea: "2. Hotel Area",
     travelers: "Travelers",
@@ -1729,6 +1776,9 @@ const I18N = {
     cheapest: "Cheapest",
     recommended: "Recommended",
     taxiWinsTag: "Taxi / Uber Wins!",
+    taxiCardTag: "🚕 Taxi / Ride-hail",
+    taxiWholeFare: "Per taxi (up to 4) · tolls may be extra",
+    taxiCardTip: "Door-to-door with no stairs — check the metered or flat fare in the ride-hailing app before booking.",
     easiestLuggage: "Easiest · Luggage",
     travelTime: "Travel Time",
     lastDeparture: "Last Departure",
@@ -1829,6 +1879,7 @@ const I18N = {
     change: "변경",
     tripSettings: "여행 설정",
     done: "완료 ✓",
+    viewRoutes: "결과 보기 ↓",
     regionAndAirport: "1. 지역 · 도착 공항",
     hotelArea: "2. 숙소 지역",
     travelers: "인원",
@@ -1866,6 +1917,9 @@ const I18N = {
     cheapest: "최저가",
     recommended: "추천",
     taxiWinsTag: "택시·우버가 유리!",
+    taxiCardTag: "🚕 택시 · 호출",
+    taxiWholeFare: "택시 1대 기준 (최대 4명) · 톨비 별도일 수 있음",
+    taxiCardTip: "계단 없이 문전까지 — 호출 앱에서 미터·정액 요금을 미리 확인하고 부르세요.",
     easiestLuggage: "가장 쉬움 · 짐",
     travelTime: "이동 시간",
     lastDeparture: "막차",
@@ -1966,6 +2020,7 @@ const I18N = {
     change: "変更",
     tripSettings: "旅行設定",
     done: "完了 ✓",
+    viewRoutes: "ルートを見る ↓",
     regionAndAirport: "1. 地域・到着空港",
     hotelArea: "2. ホテル周辺エリア",
     travelers: "人数",
@@ -2003,6 +2058,9 @@ const I18N = {
     cheapest: "最安",
     recommended: "おすすめ",
     taxiWinsTag: "タクシー・Uberがお得!",
+    taxiCardTag: "🚕 タクシー・配車",
+    taxiWholeFare: "タクシー1台料金（4人まで）・通行料別の場合あり",
+    taxiCardTip: "階段なしでドアツードア — 配車アプリでメーター・定額料金を事前に確認して呼べます。",
     easiestLuggage: "一番楽・荷物",
     travelTime: "所要時間",
     lastDeparture: "終発",
@@ -2188,7 +2246,7 @@ function routeGuideHtml(apCode, zoneKey, kind) {
   if (!steps) return "";
   const key = `${apCode}:${zoneKey}:${kind}`;
   const open = openGuides.has(key);
-  const labels = STEP_LABELS[state.lang] || STEP_LABELS.en;
+  const labels = kind === "taxi" ? (TAXI_STEP_LABELS[state.lang] || TAXI_STEP_LABELS.en) : (STEP_LABELS[state.lang] || STEP_LABELS.en);
   const panelId = `howto-${kind}`;
   return `
     <div class="howto${open ? " open" : ""}" data-key="${key}">
@@ -3239,6 +3297,12 @@ const STEP_LABELS = {
     "乗換・所要時間",
     "下車・出口"
   ]
+};
+
+const TAXI_STEP_LABELS = {
+  "en": ["Where to catch a taxi", "Tell the driver / set the app", "Ride", "Drop-off"],
+  "ko": ["택시 승강장에서", "기사님께 목적지 전달", "이동", "하차"],
+  "ja": ["タクシー乗り場で", "運転手に行き先を伝える", "移動", "降車"]
 };
 
 const ROUTE_STEPS = {
@@ -7428,7 +7492,7 @@ function mapLinks(apCode, z) {
   };
 }
 
-function renderMapCard(z, recEasy) {
+function renderMapCard(z, recKind) {
   const el = document.getElementById("mapCard");
   if (!el) return;
   const ap = state.airport;
@@ -7437,7 +7501,7 @@ function renderMapCard(z, recEasy) {
   const dist = haversineKm(AIRPORT_GEO[ap], ZONE_GEO[ap][state.zone]);
   const km = dist < 10 ? Math.round(dist * 10) / 10 : Math.round(dist);
   const kmTxt = km.toLocaleString("en-US");
-  const timeText = recEasy ? z.easy.time : z.cheap.time;
+  const timeText = recKind === "taxi" ? z.taxi.time : recKind === "easy" ? z.easy.time : z.cheap.time;
   const ride = RIDE_APPS[ap];
   const krBanner = isKr ? `
     <div class="kr-banner" role="note">
@@ -7863,13 +7927,33 @@ function render() {
   const vanNeeded = cnt > 0 && bagUnits > 4;
   const heavyLug = cnt > 0 && (state.bagSize === "large" || (state.bagSize === "mid" && cnt >= 2) || cnt >= 3);
   const taxiBeat = !vanNeeded && z.taxi.perGroup <= easyTotal;
-  const recEasy = vanNeeded || heavyLug || taxiBeat;
+  const easyModes = routeModes(z.easy.name);
+  const easyIsTaxi = easyModes.length === 1 && easyModes[0] === "taxi";
+  const showTaxiCard = !easyIsTaxi;
+  // Recommended route for this traveler count & luggage:
+  //  - too many big suitcases for a sedan trunk -> limousine/easy (or cheap if easy IS a taxi)
+  //  - taxi/ride-hail cheaper than everyone's easy ticket -> taxi
+  //  - heavy luggage otherwise -> easiest
+  //  - else cheapest
+  let recKind;
+  if (vanNeeded) recKind = easyIsTaxi ? "cheap" : "easy";
+  else if (taxiBeat) recKind = easyIsTaxi ? "easy" : "taxi";
+  else if (heavyLug) recKind = "easy";
+  else recKind = "cheap";
 
   document.getElementById("selSummaryRoute").textContent = `${airportLabel(state.airport)} → ${z.name}`;
   document.getElementById("selSummaryMeta").textContent = t("tripMeta", state.pax, bagTxt);
 
   const cheapModes = routeModes(z.cheap.name);
-  const secondModes = taxiBeat ? ["taxi"] : routeModes(z.easy.name);
+  // When a dedicated taxi card is rendered it owns the taxi filter; the easy card keeps its own transport mode(s).
+  const easyCardModesRaw = showTaxiCard ? easyModes.filter(m => m !== "taxi") : easyModes;
+  const secondModes = easyCardModesRaw.length ? easyCardModesRaw : easyModes;
+  const taxiFareSub = state.pax > 1 ? t("splitBy", state.pax, fmtWithConv(cur, z.taxi.perGroup / state.pax)) : t("taxiWholeFare");
+  const easyFareBig = easyIsTaxi ? fmtBigWithConv(cur, z.taxi.perGroup) : fmtBigWithConv(cur, easyTotal);
+  const easyFareSub = easyIsTaxi
+    ? taxiFareSub
+    : `${t("paxOne", state.pax)} · ${fmtWithConv(cur, z.easy.perPax)}${t("perPaxSuffix")}`;
+  const taxiBagHint = cnt > 0 && (heavyLug || cnt >= 2);
   const bagWarnHtml = vanNeeded
     ? `<div class="bag-warn" id="bagWarn" role="note"><span class="bag-warn-emo" aria-hidden="true">🧳</span><span>${escHtml(t("bagVanWarn", countLabel, sizeLabelShort))}</span></div>`
     : "";
@@ -7877,12 +7961,38 @@ function render() {
   const ride = RIDE_APPS[state.airport];
   const rideName = ride.label.replace(/^Open\s+/, "");
 
+  const taxiCardHtml = !showTaxiCard ? "" : `
+    <div class="card route-card" data-mode="taxi">
+      <div class="route-top">
+        <span class="tag amber">${t("taxiCardTag")}</span>
+        ${recKind === "taxi" ? `<span class="tag green">${t("recommended")}</span>` : ""}
+      </div>
+      <div class="fare-big">${fmtBigWithConv(cur, z.taxi.perGroup)}</div>
+      <p class="fare-sub">${taxiFareSub}</p>
+      <div class="route-name">${t("taxiDirect")}</div>
+      ${effortBadgeHtml(state.airport, state.zone, "taxi")}
+      ${buildTimelineSvg(state.airport, state.zone, "taxi", t("taxiDirect"), z.taxi.time)}
+      <div class="facts">
+        <div class="fact"><span>${t("travelTime")}</span><span>${z.taxi.time}</span></div>
+        <div class="fact"><span>${t("lastDeparture")}</span><span>${t("allDay")}</span></div>
+        <div class="fact"><span>${t("transfers")}</span><span>${t("doorToDoor")}</span></div>
+      </div>
+      <p class="tip-text">${taxiBeat && state.pax > 1 ? t("taxiTip", state.pax) : t("taxiCardTip")}</p>
+      ${taxiBagHint ? `<p class="bag-taxi-hint">🧳 ${escHtml(t("bagTaxiHint"))}</p>` : ""}
+      ${routeGuideHtml(state.airport, state.zone, "taxi")}
+      <div class="btn-row">
+        <a class="btn-link" href="${ride.url}" target="_blank" rel="noopener">${t("openRide", rideName)}</a>
+        <button class="cta-btn" style="margin-top:0;" onclick="showToast(t('toastAffiliate'))">${t("bookTicket")}</button>
+      </div>
+      <p class="cta-note">${t("rideNote")}</p>
+    </div>`;
+
   document.getElementById("routes").innerHTML = `
     ${bagWarnHtml}
     <div class="card route-card" data-mode="${cheapModes.join(",")}">
       <div class="route-top">
         <span class="tag green">${t("cheapest")}</span>
-        ${!recEasy ? `<span class="tag amber">${t("recommended")}</span>` : ''}
+        ${recKind === "cheap" ? `<span class="tag amber">${t("recommended")}</span>` : ''}
       </div>
       <div class="fare-big">${fmtBigWithConv(cur, cheapTotal)}</div>
       <p class="fare-sub">${t("paxOne", state.pax)} · ${fmtWithConv(cur, z.cheap.perPax)}${t("perPaxSuffix")}</p>
@@ -7900,35 +8010,38 @@ function render() {
 
     <div class="card route-card" data-mode="${secondModes.join(",")}">
       <div class="route-top">
-        <span class="tag amber">${taxiBeat ? t("taxiWinsTag") : t("easiestLuggage")}</span>
-        ${recEasy ? `<span class="tag green">${t("recommended")}</span>` : ''}
+        <span class="tag amber">${easyIsTaxi ? t("taxiWinsTag") : t("easiestLuggage")}</span>
+        ${recKind === "easy" ? `<span class="tag green">${t("recommended")}</span>` : ''}
       </div>
-      <div class="fare-big">${taxiBeat ? fmtBigWithConv(cur, z.taxi.perGroup) : fmtBigWithConv(cur, easyTotal)}</div>
-      <p class="fare-sub">${taxiBeat ? t("splitBy", state.pax, fmtWithConv(cur, z.taxi.perGroup / state.pax)) : `${t("paxOne", state.pax)} · ${fmtWithConv(cur, z.easy.perPax)}${t("perPaxSuffix")}`}</p>
-      <div class="route-name">${taxiBeat ? t("taxiDirect") : z.easy.name}</div>
-      ${effortBadgeHtml(state.airport, state.zone, taxiBeat ? "taxi" : "easy")}
-      ${buildTimelineSvg(state.airport, state.zone, taxiBeat ? "taxi" : "easy", taxiBeat ? t("taxiDirect") : z.easy.name, taxiBeat ? z.taxi.time : z.easy.time)}
+      <div class="fare-big">${easyFareBig}</div>
+      <p class="fare-sub">${easyFareSub}</p>
+      <div class="route-name">${z.easy.name}</div>
+      ${effortBadgeHtml(state.airport, state.zone, easyIsTaxi ? "taxi" : "easy")}
+      ${buildTimelineSvg(state.airport, state.zone, easyIsTaxi ? "taxi" : "easy", z.easy.name, easyIsTaxi ? z.taxi.time : z.easy.time)}
       <div class="facts">
-        <div class="fact"><span>${t("travelTime")}</span><span>${taxiBeat ? z.taxi.time : z.easy.time}</span></div>
-        <div class="fact"><span>${t("lastDeparture")}</span><span>${taxiBeat ? t("allDay") : z.easy.last}</span></div>
-        <div class="fact"><span>${t("transfers")}</span><span>${taxiBeat ? t("doorToDoor") : z.easy.transfer}</span></div>
+        <div class="fact"><span>${t("travelTime")}</span><span>${easyIsTaxi ? z.taxi.time : z.easy.time}</span></div>
+        <div class="fact"><span>${t("lastDeparture")}</span><span>${easyIsTaxi ? (z.easy.last || t("allDay")) : z.easy.last}</span></div>
+        <div class="fact"><span>${t("transfers")}</span><span>${easyIsTaxi ? (z.easy.transfer || t("doorToDoor")) : z.easy.transfer}</span></div>
       </div>
-      <p class="tip-text">${taxiBeat ? t("taxiTip", state.pax) : z.easy.tip}</p>
-      ${taxiBeat && cnt > 0 ? `<p class="bag-taxi-hint">🧳 ${escHtml(t("bagTaxiHint"))}</p>` : ""}
-      ${routeGuideHtml(state.airport, state.zone, taxiBeat ? "taxi" : "easy")}
+      <p class="tip-text">${z.easy.tip}</p>
+      ${easyIsTaxi && taxiBagHint ? `<p class="bag-taxi-hint">🧳 ${escHtml(t("bagTaxiHint"))}</p>` : ""}
+      ${routeGuideHtml(state.airport, state.zone, easyIsTaxi ? "taxi" : "easy")}
+      ${easyIsTaxi ? `
       <div class="btn-row">
         <a class="btn-link" href="${ride.url}" target="_blank" rel="noopener">${t("openRide", rideName)}</a>
         <button class="cta-btn" style="margin-top:0;" onclick="showToast(t('toastAffiliate'))">${t("bookTicket")}</button>
       </div>
-      <p class="cta-note">${t("rideNote")}</p>
+      <p class="cta-note">${t("rideNote")}</p>` : `
+      <button class="cta-btn" type="button" onclick="showToast(t('toastAffiliate'))">${t("bookTicket")}</button>`}
     </div>
+    ${taxiCardHtml}
   `;
 
   applyRouteFilter();
   state.hotelNote = "";
-  renderMapCard(z, recEasy);
-  renderDriverAndShare(z, baseZ, cur, cheapTotal, easyTotal, recEasy);
-  renderDeparture(z, recEasy);
+  renderMapCard(z, recKind);
+  renderDriverAndShare(z, baseZ, cur, cheapTotal, easyTotal, recKind);
+  renderDeparture(z, recKind);
 
   document.getElementById("nightCard").innerHTML = `
     <p class="section-label">${t("nightBackup")}</p>
@@ -8056,10 +8169,10 @@ function render() {
   syncUrl();
 }
 
-function renderDriverAndShare(z, baseZ, cur, cheapTotal, easyTotal, recEasy) {
-  const phrase = LOCAL_PHRASES[state.airport](baseZ);
+function renderDriverAndShare(z, baseZ, cur, cheapTotal, easyTotal, recKind) {
+  const phrase = LOCAL_PHRASES[state.airport](baseZ, driverPlaceName(state.airport, state.zone, baseZ));
   const subFn = PHRASE_SUB_I18N[state.lang] && PHRASE_SUB_I18N[state.lang][state.airport];
-  const subText = subFn ? subFn(baseZ) : phrase.sub;
+  const subText = subFn ? subFn(z) : phrase.sub;
   const el = document.getElementById("driverCard");
   // Stop any speech from a previous render before the button is replaced.
   if (driverSpeech.active || driverSpeech.utter) stopDriverSpeech();
@@ -8098,7 +8211,7 @@ function parseMinutes(str) {
   return m ? Number(m[1]) : 60;
 }
 
-function renderDeparture(z, recEasy) {
+function renderDeparture(z, recKind) {
   const ftInput = document.getElementById("flightTime");
   ftInput.value = state.flightTime;
   ftInput.onchange = () => {
@@ -8118,7 +8231,7 @@ function renderDeparture(z, recEasy) {
   const [fh, fm] = (state.flightTime || "14:00").split(":").map(Number);
   const flightMins = fh * 60 + fm;
   const checkinBuffer = state.flightType === "intl" ? 180 : 90;
-  const baseTravel = parseMinutes(recEasy ? z.easy.time : z.cheap.time);
+  const baseTravel = parseMinutes(recKind === "taxi" ? z.taxi.time : recKind === "easy" ? z.easy.time : z.cheap.time);
   const approxDep = flightMins - checkinBuffer - baseTravel;
   const depH = ((Math.floor(approxDep / 60) % 24) + 24) % 24;
   const rushHour = (depH >= 7 && depH <= 9) || (depH >= 17 && depH <= 19);
@@ -8158,7 +8271,7 @@ function renderDeparture(z, recEasy) {
       `DTSTART:${dtStart}`,
       `DTEND:${dtEnd}`,
       `SUMMARY:${t("icsSummary", state.airport, state.flightTime)}`,
-      `DESCRIPTION:${t("icsDesc", z.name, state.airport, recEasy ? z.easy.name : z.cheap.name)}`,
+      `DESCRIPTION:${t("icsDesc", z.name, state.airport, recKind === "taxi" ? t("taxiDirect") : recKind === "easy" ? z.easy.name : z.cheap.name)}`,
       "BEGIN:VALARM",
       "TRIGGER:-PT30M",
       "ACTION:DISPLAY",
@@ -8181,6 +8294,11 @@ render();
 setSelectorOpen(selectorOpen);
 document.getElementById("selSummary").onclick = () => setSelectorOpen(true);
 document.getElementById("selectorDone").onclick = () => setSelectorOpen(false);
+document.getElementById("selectorViewRoutes").onclick = () => {
+  if (state.tab !== "city") setTab("city", { noScroll: true, collapseSelector: false });
+  const target = document.getElementById("mapCard") || document.getElementById("routeFilter");
+  if (target && typeof target.scrollIntoView === "function") target.scrollIntoView({ behavior: "smooth", block: "start" });
+};
 document.querySelectorAll(".tab-btn").forEach(b => {
   b.addEventListener("click", () => setTab(b.dataset.tab));
   b.addEventListener("keydown", e => {
