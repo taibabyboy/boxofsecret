@@ -810,6 +810,14 @@
   .kr-surv-link { appearance: none; border: none; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; padding: 0 12px; border-radius: 999px; background: var(--card); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; line-height: 1.2; }
   .kr-surv-link-main { background: var(--key); color: var(--on-key); }
   .kr-surv-link:active { transform: scale(.97); }
+  /* ---- Country local essentials (compact, bottom of Pre-Arrival tab) ---- */
+  .local-apps-card { padding: 14px 16px; }
+  .local-apps-title { margin: 0 0 4px; font-size: 12.5px; font-weight: 700; color: var(--quiet); }
+  .local-apps-desc { margin: 0 0 10px; font-size: 12px; line-height: 1.45; color: var(--faint); }
+  .local-apps-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .local-app-chip { appearance: none; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 12px; border-radius: 999px; background: var(--fill); color: var(--text); font-size: 12.5px; font-weight: 600; line-height: 1.2; max-width: 100%; }
+  .local-app-chip::after { content: "↗"; font-size: 10px; line-height: 1; color: var(--quiet); }
+  .local-app-chip:active { transform: scale(.97); }
 </style>
 </head>
 <body>
@@ -954,6 +962,7 @@
       <button class="chip chip-sm" id="reportBtn" type="button" style="color:var(--quiet);" data-i18n="reportBtn">Report Outdated Price / Time</button>
       <p id="reportNote" style="display:none;margin:8px 0 0;font-size:12px;color:var(--quiet);line-height:1.45;" data-i18n="reportNote">When deployed on the web, this button links directly to your Google Form so travelers report fare/last-train changes for free.</p>
     </div>
+    <div class="card local-apps-card" id="localAppsCard"></div>
   </section>
 </div>
 
@@ -1798,6 +1807,39 @@ const I18N = {
     toastTtsUnsupported: "Voice playback isn't supported in this browser.",
     toastTtsError: "Couldn't play the voice. Please try again.",
     toastTtsIosSilent: "If there's no sound, turn off Silent Mode on your iPhone or open this page in Safari.",
+    localAppsTitle: "Local Essentials",
+    localAppsDesc: "Handy local apps for this country — tap to open the official page in a new tab.",
+    app_kakaoMap: "KakaoMap",
+    app_naverMap: "Naver Map",
+    app_kakaoT: "Kakao T",
+    app_catchTable: "CatchTable",
+    app_tabelog: "Tabelog",
+    app_googleMaps: "Google Maps",
+    app_goTaxi: "GO Taxi",
+    app_welcomeSuica: "Welcome Suica",
+    app_icoca: "ICOCA",
+    app_uber: "Uber",
+    app_klook: "Klook",
+    app_easyCard: "EasyCard",
+    app_grab: "Grab",
+    app_bolt: "Bolt",
+    app_citymapper: "Citymapper",
+    app_simplyGo: "SimplyGo",
+    app_xanhSm: "Xanh SM",
+    app_gojek: "Gojek",
+    app_didi: "DiDi",
+    app_ptv: "PTV",
+    app_opal: "Opal",
+    app_tflGo: "TfL Go",
+    app_bonjourRatp: "Bonjour RATP",
+    app_moovit: "Moovit",
+    app_freeNow: "FreeNow",
+    app_trenitalia: "Trenitalia",
+    app_tmb: "TMB App",
+    app_cabify: "Cabify",
+    app_lyft: "Lyft",
+    app_transit: "Transit",
+    app_compass: "Compass",
     nightBackup: "Late-Night / Early-Morning Backup",
     depTitle: "When Should I Leave? (Departure Calculator)",
     flightDeparture: "Flight Departure",
@@ -1940,6 +1982,39 @@ const I18N = {
     toastTtsUnsupported: "이 브라우저에서는 음성 재생을 지원하지 않아요.",
     toastTtsError: "음성을 재생할 수 없어요. 잠시 후 다시 시도해 주세요.",
     toastTtsIosSilent: "소리가 안 나면 아이폰 무음 모드를 끄거나 Safari로 열어 보세요",
+    localAppsTitle: "현지 필수 앱",
+    localAppsDesc: "여행 중 자주 쓰는 현지 앱이에요. 누르면 공식 페이지가 새 창으로 열려요.",
+    app_kakaoMap: "카카오맵",
+    app_naverMap: "네이버지도",
+    app_kakaoT: "카카오T",
+    app_catchTable: "캐치테이블",
+    app_tabelog: "타베로그",
+    app_googleMaps: "구글맵",
+    app_goTaxi: "GO 택시",
+    app_welcomeSuica: "Welcome Suica",
+    app_icoca: "ICOCA",
+    app_uber: "우버",
+    app_klook: "Klook",
+    app_easyCard: "이지카드",
+    app_grab: "Grab",
+    app_bolt: "Bolt",
+    app_citymapper: "Citymapper",
+    app_simplyGo: "SimplyGo",
+    app_xanhSm: "Xanh SM",
+    app_gojek: "Gojek",
+    app_didi: "DiDi",
+    app_ptv: "PTV",
+    app_opal: "오팔 카드",
+    app_tflGo: "TfL Go",
+    app_bonjourRatp: "Bonjour RATP",
+    app_moovit: "Moovit",
+    app_freeNow: "FreeNow",
+    app_trenitalia: "Trenitalia",
+    app_tmb: "TMB 앱",
+    app_cabify: "Cabify",
+    app_lyft: "Lyft",
+    app_transit: "Transit",
+    app_compass: "Compass 카드",
     nightBackup: "심야·새벽 대안",
     depTitle: "언제 출발할까? (출발 시간 계산)",
     flightDeparture: "항공편 출발 시각",
@@ -2082,6 +2157,39 @@ const I18N = {
     toastTtsUnsupported: "このブラウザは音声再生に対応していません。",
     toastTtsError: "音声を再生できませんでした。もう一度お試しください。",
     toastTtsIosSilent: "音が出ない場合は、iPhoneのサイレントモードを解除するか、Safariで開いてみてください。",
+    localAppsTitle: "現地の必須アプリ",
+    localAppsDesc: "旅先でよく使う現地アプリ。タップすると公式ページが新しいタブで開きます。",
+    app_kakaoMap: "カカオマップ",
+    app_naverMap: "NAVER地図",
+    app_kakaoT: "カカオT",
+    app_catchTable: "CatchTable",
+    app_tabelog: "食べログ",
+    app_googleMaps: "Google マップ",
+    app_goTaxi: "GO タクシー",
+    app_welcomeSuica: "Welcome Suica",
+    app_icoca: "ICOCA",
+    app_uber: "Uber",
+    app_klook: "Klook",
+    app_easyCard: "悠遊カード",
+    app_grab: "Grab",
+    app_bolt: "Bolt",
+    app_citymapper: "Citymapper",
+    app_simplyGo: "SimplyGo",
+    app_xanhSm: "Xanh SM",
+    app_gojek: "Gojek",
+    app_didi: "DiDi",
+    app_ptv: "PTV",
+    app_opal: "Opal",
+    app_tflGo: "TfL Go",
+    app_bonjourRatp: "Bonjour RATP",
+    app_moovit: "Moovit",
+    app_freeNow: "FreeNow",
+    app_trenitalia: "Trenitalia",
+    app_tmb: "TMB アプリ",
+    app_cabify: "Cabify",
+    app_lyft: "Lyft",
+    app_transit: "Transit",
+    app_compass: "Compass",
     nightBackup: "深夜・早朝の代替手段",
     depTitle: "何時に出る?（出発時刻計算）",
     flightDeparture: "フライト出発時刻",
@@ -7864,6 +7972,95 @@ function applyRouteFilter() {
   if (empty) empty.hidden = !(!isAll && shown === 0);
 }
 
+const AIRPORT_COUNTRY = {
+  ICN: "KR", GMP: "KR",
+  NRT: "JP", HND: "JP", KIX: "JP", FUK: "JP",
+  TPE: "TW", BKK: "TH", SIN: "SG", DAD: "VN", DPS: "ID",
+  MEL: "AU", SYD: "AU",
+  LHR: "GB", CDG: "FR", FCO: "IT", BCN: "ES",
+  JFK: "US", LAX: "US", YVR: "CA"
+};
+
+const LOCAL_APP_LINKS = {
+  kakaoMap: "https://map.kakao.com/",
+  naverMap: "https://map.naver.com/",
+  kakaoT: "https://www.kakaomobility.com/kakaot",
+  catchTable: "https://www.catchtable.net/",
+  tabelog: "https://tabelog.com/",
+  googleMaps: "https://www.google.com/maps/",
+  goTaxi: "https://go.mo-t.com/",
+  welcomeSuica: "https://www.jreast.co.jp/multi/wsmlp/",
+  icoca: "https://www.westjr.co.jp/global/en/howto/icoca/",
+  uber: "https://www.uber.com/",
+  klook: "https://www.klook.com/",
+  easyCard: "https://www.easycard.com.tw/en",
+  grab: "https://www.grab.com/",
+  bolt: "https://bolt.eu/",
+  citymapper: "https://citymapper.com/",
+  simplyGo: "https://simplygo.com.sg/",
+  xanhSm: "https://xanhsm.com/",
+  gojek: "https://www.gojek.com/",
+  didi: "https://web.didiglobal.com/",
+  ptv: "https://www.ptv.vic.gov.au/",
+  opal: "https://www.opal.com.au/",
+  tflGo: "https://tfl.gov.uk/plan-a-journey/tfl-go",
+  bonjourRatp: "https://www.bonjour-ratp.fr/en/",
+  moovit: "https://moovitapp.com/",
+  freeNow: "https://www.free-now.com/",
+  trenitalia: "https://www.trenitalia.com/en.html",
+  tmb: "https://www.tmb.cat/en/barcelona/tmb-app-t-mobilitat",
+  cabify: "https://cabify.com/en",
+  lyft: "https://www.lyft.com/",
+  transit: "https://transitapp.com/",
+  compass: "https://www.compasscard.ca/"
+};
+
+// Each country lists 3-5 essentials; items with `ap` only show at those airports (e.g. PTV in Melbourne, Opal in Sydney).
+const COUNTRY_LOCAL_APPS = {
+  KR: ["kakaoMap", "naverMap", "kakaoT", "catchTable"],
+  JP: ["tabelog", "googleMaps", "goTaxi", { key: "welcomeSuica", ap: ["NRT", "HND"] }, { key: "icoca", ap: ["KIX", "FUK"] }],
+  TW: ["googleMaps", "uber", "klook", "easyCard"],
+  TH: ["grab", "bolt", "googleMaps"],
+  SG: ["grab", "citymapper", "simplyGo"],
+  VN: ["grab", "xanhSm", "googleMaps"],
+  ID: ["grab", "gojek", "googleMaps"],
+  AU: ["didi", "uber", "googleMaps", { key: "ptv", ap: ["MEL"] }, { key: "opal", ap: ["SYD"] }],
+  GB: ["citymapper", "tflGo", "uber"],
+  FR: ["citymapper", "bonjourRatp", "uber", "bolt"],
+  IT: ["moovit", "freeNow", "uber", "trenitalia"],
+  ES: ["tmb", "cabify", "uber", "googleMaps"],
+  US: ["uber", "lyft", "citymapper", "googleMaps"],
+  CA: ["uber", "transit", "compass"]
+};
+
+function renderLocalApps() {
+  const el = document.getElementById("localAppsCard");
+  if (!el) return;
+  const cc = AIRPORT_COUNTRY[state.airport] || "";
+  const items = (COUNTRY_LOCAL_APPS[cc] || []).filter(item => {
+    const ap = item && item.ap;
+    return !ap || ap.includes(state.airport);
+  });
+  if (items.length === 0) {
+    el.hidden = true;
+    el.innerHTML = "";
+    return;
+  }
+  const flagMatch = String((DATA[state.airport] || {}).label || "").match(/^\S+/);
+  const flag = flagMatch ? flagMatch[0] : "📱";
+  const chips = items.map(item => {
+    const key = typeof item === "string" ? item : item.key;
+    const href = String(LOCAL_APP_LINKS[key] || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+    return `<a class="local-app-chip" href="${href}" target="_blank" rel="noopener">${t("app_" + key)}</a>`;
+  }).join("");
+  el.hidden = false;
+  el.innerHTML = `
+    <p class="local-apps-title">${flag} ${t("localAppsTitle")}</p>
+    <p class="local-apps-desc">${t("localAppsDesc")}</p>
+    <div class="local-apps-chips">${chips}</div>
+  `;
+}
+
 function render() {
   if (!REGIONS[state.region]) state.region = "east_asia";
   if (!REGIONS[state.region].airports.includes(state.airport)) {
@@ -8194,6 +8391,7 @@ function render() {
     <p class="cta-note">${t("esimNote")}</p>
   `;
 
+  renderLocalApps();
   syncUrl();
 }
 
