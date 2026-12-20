@@ -1599,7 +1599,7 @@ const PHRASE_SUB_I18N = {
     DPS: z => `${z.name}까지 부탁드립니다 (발리)`, MEL: () => `멜버른 목적지`, SYD: () => `시드니 목적지`,
     LHR: () => `런던 목적지`, CDG: () => `공식 정액 €56 우안 / €65 좌안`,
     FCO: () => `로마 성벽 안 공식 흰색 택시 정액`, BCN: () => `바르셀로나 목적지`,
-    JFK: () => `공식 NYC 옐로캡 정액 $70 + 톨비`, LAX: () => `로스앤젤레스 목적지`, YVR: () => `밴쿠버 목적지`
+    JFK: () => `공식 NYC 옐로캡 정액 $70 (톨비 별도)`, LAX: () => `로스앤젤레스 목적지`, YVR: () => `밴쿠버 목적지`
   },
   ja: {
     ICN: z => `「${z.name}」までお願いします（韓国）`, GMP: z => `「${z.name}」までお願いします（韓国）`,
@@ -1610,7 +1610,7 @@ const PHRASE_SUB_I18N = {
     DPS: z => `「${z.name}」までお願いします（バリ）`, MEL: () => `メルボルンの目的地`, SYD: () => `シドニーの目的地`,
     LHR: () => `ロンドンの目的地`, CDG: () => `公式定額 €56 右岸 / €65 左岸`,
     FCO: () => `ローマ城壁内の公式白タクシー定額`, BCN: () => `バルセロナの目的地`,
-    JFK: () => `公式NYCイエローキャブ定額 $70 + 通行料`, LAX: () => `ロサンゼルスの目的地`, YVR: () => `バンクーバーの目的地`
+    JFK: () => `公式NYCイエローキャブ定額 $70（通行料別）`, LAX: () => `ロサンゼルスの目的地`, YVR: () => `バンクーバーの目的地`
   }
 };
 
@@ -1721,7 +1721,9 @@ function convertProse(text) {
     if (!code || code === target || !RATES[code] || !RATES[target]) return match;
     const parse = (n, k) => Number(String(n).replace(/,/g, "")) * (k ? 1000 : 1);
     const c1 = fmtMoney(target, parse(num1, k1) / RATES[code] * RATES[target]);
-    const inParens = full[offset - 1] === "(" && full[offset + match.length] === ")";
+    const before = full.slice(Math.max(0, offset - 2), offset);
+    const after = full.slice(offset + match.length, offset + match.length + 2);
+    const inParens = /[（(]\s?~?$/.test(before) && /^[）)]/.test(after);
     const conv = num2 ? `${c1}–${fmtMoney(target, parse(num2, k2) / RATES[code] * RATES[target])}` : c1;
     return inParens ? `${match} ≈ ${conv}` : `${match} (≈ ${conv})`;
   });
@@ -3129,7 +3131,7 @@ function renderDriverAndShare(z, baseZ, cur, cheapTotal, easyTotal, recEasy) {
     </div>
     <div class="driver-box">
       <p class="driver-local">${phrase.main}</p>
-      <p class="driver-sub">${convertProse(subText)}</p>
+      <p class="driver-sub">${subText}</p>
     </div>
     <div id="shareBox" style="display:none;margin-top:10px;background:var(--fill);border-radius:12px;padding:12px;font-size:13px;line-height:1.45;user-select:text;-webkit-user-select:text;word-break:break-all;">
       <strong style="display:block;margin-bottom:4px;">${t("holdToCopy")}</strong>
