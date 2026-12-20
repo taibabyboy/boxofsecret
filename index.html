@@ -1703,7 +1703,7 @@ function fmtPlainWithConv(localSym, amount) {
   return `${local} (≈ ${fmtMoney(state.cur, conv)})`;
 }
 
-const PROSE_MONEY_RE = /(CAD\s?\$|US\$|A\$|C\$|NT\$|S\$|IDR\s?|Rp\.?|₩|¥|฿|₫|£|€|\$)\s?(\d[\d,]*(?:\.\d+)?)\s?([kK])?(?:\s?[–\-~]\s?(\d[\d,]*(?:\.\d+)?)\s?([kK])?)?/g;
+const PROSE_MONEY_RE = /(CAD\s?\$|US\$|A\$|C\$|NT\$|S\$|IDR\s?|Rp\.?|₩|¥|฿|₫|£|€|\$)\s?(\d[\d,]*(?:\.\d+)?)\s?([kK])?(?:\s?[–\-~]\s?(\d[\d,]*(?:\.\d+)?)\s?([kK])?)?(\+)?/g;
 
 function proseCode(sym) {
   const k = sym.replace(/\s+/g, "").replace(/\.$/, "");
@@ -1716,16 +1716,14 @@ function proseCode(sym) {
 function convertProse(text) {
   if (!text || state.cur === "LOCAL") return text;
   const target = state.cur;
-  return String(text).replace(PROSE_MONEY_RE, (match, sym, num1, k1, num2, k2) => {
+  return String(text).replace(PROSE_MONEY_RE, (match, sym, num1, k1, num2, k2, plus, offset, full) => {
     const code = proseCode(sym);
     if (!code || code === target || !RATES[code] || !RATES[target]) return match;
     const parse = (n, k) => Number(String(n).replace(/,/g, "")) * (k ? 1000 : 1);
     const c1 = fmtMoney(target, parse(num1, k1) / RATES[code] * RATES[target]);
-    if (num2) {
-      const c2 = fmtMoney(target, parse(num2, k2) / RATES[code] * RATES[target]);
-      return `${match} (≈ ${c1}–${c2})`;
-    }
-    return `${match} (≈ ${c1})`;
+    const inParens = full[offset - 1] === "(" && full[offset + match.length] === ")";
+    const conv = num2 ? `${c1}–${fmtMoney(target, parse(num2, k2) / RATES[code] * RATES[target])}` : c1;
+    return inParens ? `${match} ≈ ${conv}` : `${match} (≈ ${conv})`;
   });
 }
 
