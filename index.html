@@ -1725,9 +1725,9 @@ function convertProse(text) {
     if (!code || code === target || !RATES[code] || !RATES[target]) return match;
     const parse = (n, k) => Number(String(n).replace(/,/g, "")) * (k ? 1000 : 1);
     const c1 = fmtMoney(target, parse(num1, k1) / RATES[code] * RATES[target]);
-    const before = full.slice(Math.max(0, offset - 2), offset);
+    const before = full.slice(Math.max(0, offset - 4), offset);
     const after = full.slice(offset + match.length, offset + match.length + 2);
-    const inParens = /[（(]\s?~?$/.test(before) && /^[）)]/.test(after);
+    const inParens = /[（(]\s?(?:約|약|~|≈)?\s?$/.test(before) && /^[）)]/.test(after);
     const conv = num2 ? `${c1}–${fmtMoney(target, parse(num2, k2) / RATES[code] * RATES[target])}` : c1;
     return inParens ? `${match} ≈ ${conv}` : `${match} (≈ ${conv})`;
   });
@@ -2713,7 +2713,7 @@ const CARD_TIPS_I18N = {
       { title: "카드 1장 = 1명", text: "탑승객마다 각자 카드나 폰으로 탭 인/아웃해야 함." }
     ],
     CDG: [
-      { title: "루아시버스 폐지 (2026년 3월)", text: "오페라行 루아시버스는 폐지! RER B (€14) 또는 생드니 플레이엘 경유 신규 9517 급행버스 이용." },
+      { title: "루아시버스 폐지 (2026년 3월)", text: "오페라행 루아시버스는 폐지! RER B (€14) 또는 생드니 플레이엘 경유 신규 9517 급행버스 이용." },
       { title: "휴대폰으로 표 구매", text: "'Île-de-France Mobilités' 또는 'Bonjour RATP' 앱(아이폰/안드로이드) 이용 — €2 Navigo Easy 카드 필요 없음." },
       { title: "택시 정액 규칙", text: "야외 승강장의 공식 'Taxis Parisiens'만 이용: 우안 €56 / 좌안 €65 정액." }
     ],
