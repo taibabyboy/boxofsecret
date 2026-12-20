@@ -1797,6 +1797,7 @@ const I18N = {
     openTranslator: "🌐 Open Translator",
     toastTtsUnsupported: "Voice playback isn't supported in this browser.",
     toastTtsError: "Couldn't play the voice. Please try again.",
+    toastTtsIosSilent: "If there's no sound, turn off Silent Mode on your iPhone or open this page in Safari.",
     nightBackup: "Late-Night / Early-Morning Backup",
     depTitle: "When Should I Leave? (Departure Calculator)",
     flightDeparture: "Flight Departure",
@@ -1938,6 +1939,7 @@ const I18N = {
     openTranslator: "🌐 번역기 열기",
     toastTtsUnsupported: "이 브라우저에서는 음성 재생을 지원하지 않아요.",
     toastTtsError: "음성을 재생할 수 없어요. 잠시 후 다시 시도해 주세요.",
+    toastTtsIosSilent: "소리가 안 나면 아이폰 무음 모드를 끄거나 Safari로 열어 보세요",
     nightBackup: "심야·새벽 대안",
     depTitle: "언제 출발할까? (출발 시간 계산)",
     flightDeparture: "항공편 출발 시각",
@@ -2079,6 +2081,7 @@ const I18N = {
     openTranslator: "🌐 翻訳を開く",
     toastTtsUnsupported: "このブラウザは音声再生に対応していません。",
     toastTtsError: "音声を再生できませんでした。もう一度お試しください。",
+    toastTtsIosSilent: "音が出ない場合は、iPhoneのサイレントモードを解除するか、Safariで開いてみてください。",
     nightBackup: "深夜・早朝の代替手段",
     depTitle: "何時に出る?（出発時刻計算）",
     flightDeparture: "フライト出発時刻",
@@ -7755,6 +7758,9 @@ function resetDriverSpeech() {
 }
 
 function stopDriverSpeech() {
+  const utter = driverSpeech.utter;
+  // Mark before cancel(): cancel() may fire onerror synchronously, and a user stop must never toast.
+  if (utter) utter._userStopped = true;
   try {
     if (window.speechSynthesis && typeof window.speechSynthesis.cancel === "function") {
       window.speechSynthesis.cancel();
@@ -7762,6 +7768,8 @@ function stopDriverSpeech() {
   } catch (e) { /* ignore */ }
   resetDriverSpeech();
 }
+
+const IS_IOS_UA = /iPhone|iPad|iPod/i;
 
 function speakDriverPhrase(text, apCode) {
   const synth = window.speechSynthesis;
@@ -7775,7 +7783,14 @@ function speakDriverPhrase(text, apCode) {
     stopDriverSpeech();
     return;
   }
-  try { synth.cancel(); } catch (e) { /* ignore */ }
+  // Only cancel when the engine is actually busy: calling cancel() while idle and then
+  // speak() in the same tick makes iOS WebKit drop or mute the new utterance.
+  if (synth.speaking || synth.pending) {
+    try { synth.cancel(); } catch (e) { /* ignore */ }
+  }
+  if (synth.paused && typeof synth.resume === "function") {
+    try { synth.resume(); } catch (e) { /* ignore */ }
+  }
   const lang = AIRPORT_SPEECH_LANG[apCode] || "en-US";
   let utter;
   try {
@@ -7784,6 +7799,7 @@ function speakDriverPhrase(text, apCode) {
     showToast(t("toastTtsError"));
     return;
   }
+  // iOS Safari may return an empty getVoices() on the first tap; lang alone still works.
   utter.lang = lang;
   utter.rate = 0.92;
   let voices = [];
@@ -7794,10 +7810,21 @@ function speakDriverPhrase(text, apCode) {
   const voice = voices.find(v => norm(v) === want) || voices.find(v => norm(v).split("-")[0] === wantPrefix);
   if (voice) utter.voice = voice;
 
+  const isIOS = IS_IOS_UA.test(navigator.userAgent || "");
+  let startedAt = 0;
   const finish = (err) => {
     if (driverSpeech.utter !== utter) return;
+    const elapsed = startedAt ? (Date.now() - startedAt) : 0;
+    const silentCut = startedAt > 0 && elapsed < 180;
+    const userStopped = !!utter._userStopped;
     resetDriverSpeech();
-    if (err && err !== "canceled" && err !== "interrupted") showToast(t("toastTtsError"));
+    if (userStopped || err === "canceled" || err === "interrupted") return;
+    // iOS: speech that ends or errors almost immediately is usually silent mode or an in-app browser block.
+    if (isIOS && (err || silentCut)) {
+      showToast(t("toastTtsIosSilent"));
+      return;
+    }
+    if (err) showToast(t("toastTtsError"));
   };
   utter.onend = () => finish(null);
   utter.onerror = (ev) => finish(ev && ev.error);
@@ -7806,6 +7833,7 @@ function speakDriverPhrase(text, apCode) {
   driverSpeech.utter = utter;
   setDriverSpeakBtn(true);
   try {
+    startedAt = Date.now();
     synth.speak(utter);
   } catch (e) {
     finish("error");
