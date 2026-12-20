@@ -335,6 +335,12 @@
     border-radius: 12px;
     cursor: pointer;
     transition: transform 120ms ease-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    text-align: center;
+    text-decoration: none;
   }
   .cta-btn:active { transform: scale(.97); }
   .cta-note {
@@ -999,7 +1005,6 @@ const DATA = {
         easy: { name: "Airport Limousine 6002", perPax: 17000, time: "65 min", last: "23:05 (T1)", transfer: "Direct to Hongdae / Sinchon", tip: "Stops right at both Hongdae & Sinchon main streets. Driver loads heavy bags." },
         taxi: { perGroup: 65000, time: "55 min" },
         night: "N6000 / N6001 Night Bus runs ~00:00–04:00 to Seoul Stn / Gangnam (₩17,000), or Uber / KakaoT (~₩65,000+).",
-        affiliate: "Book AREX / Limousine QR Ticket (Affiliate)"
       },
       myeongdong: {
         name: "Myeongdong / Seoul Stn",
@@ -1007,7 +1012,6 @@ const DATA = {
         easy: { name: "Airport Limousine 6015", perPax: 17000, time: "75 min", last: "23:20 (T1)", transfer: "Direct to hotel", tip: "Drops right in front of major Myeongdong hotels." },
         taxi: { perGroup: 72000, time: "65 min" },
         night: "N6001 Night Bus to Seoul Station (~00:15–04:00), or Uber / KakaoT (~₩75,000+).",
-        affiliate: "Book AREX Express + T-money Bundle (Affiliate)"
       },
       yongsan: {
         name: "Yongsan",
@@ -1015,7 +1019,6 @@ const DATA = {
         easy: { name: "Airport Limousine 6001 / 6030", perPax: 17000, time: "70 min", last: "22:50 (T1)", transfer: "Direct", tip: "6001/6030 stops right at Yongsan Stn & Ichon/Hannam hotels." },
         taxi: { perGroup: 70000, time: "60 min" },
         night: "N6001 Night Bus to Seoul Stn + 5-min taxi to Yongsan, or Uber direct (~₩70,000+).",
-        affiliate: "Book AREX / Limousine Ticket (Affiliate)"
       },
       seongsu: {
         name: "Seongsu",
@@ -1023,7 +1026,6 @@ const DATA = {
         easy: { name: "Airport Limousine 6013", perPax: 17000, time: "85 min", last: "22:40 (T1)", transfer: "Direct to Seongsu / Konkuk", tip: "Stops near Seongsu & Konkuk Univ. Avoids rush-hour Line 2 crowds with bags." },
         taxi: { perGroup: 82000, time: "70 min" },
         night: "N6002 Night Bus to Dongdaemun/Wangsimni + short taxi, or Uber (~₩85,000+).",
-        affiliate: "Book Seoul Limousine QR Ticket (Affiliate)"
       },
       gangnam: {
         name: "Gangnam",
@@ -1031,7 +1033,6 @@ const DATA = {
         easy: { name: "Airport Limousine 6009 / 6020", perPax: 17000, time: "75 min", last: "23:10 (T1)", transfer: "Direct", tip: "Much easier than subway stairs with big luggage." },
         taxi: { perGroup: 82000, time: "70 min" },
         night: "N6000 Night Bus to Express Bus Terminal / Gangnam (~00:00–03:50), or Uber (~₩85,000+).",
-        affiliate: "Book Gangnam Limousine Bus QR (Affiliate)"
       },
       bundang: {
         name: "Bundang (Seohyeon / Pangyo)",
@@ -1040,7 +1041,6 @@ const DATA = {
         taxi: { perGroup: 90000, time: "75 min" },
         night: "Take N6000 Night Bus to Gangnam/Express Bus Terminal, then late-night taxi to Bundang.",
         luggage: "T-Locker coin lockers at Seohyeon / Pangyo stations, or T-Luggage at Suseo Stn (Line 3).",
-        affiliate: "Reserve 5300 / 5400 Bus Info (Affiliate)"
       },
       itaewon: {
         name: "Itaewon / Hannam",
@@ -1049,7 +1049,6 @@ const DATA = {
         taxi: { perGroup: 73000, time: "65 min" },
         night: "N6001 Night Bus to Seoul Stn + 10-min taxi, or Uber / KakaoT (~₩75,000+).",
         luggage: "T-Locker inside Itaewon Stn (Exit 1/4) or Hangangjin Stn; Bounce luggage spots along Itaewon-ro.",
-        affiliate: "Book Airport Limousine / eSIM (Affiliate)"
       },
       dongdaemun: {
         name: "Dongdaemun / DDP",
@@ -1058,7 +1057,6 @@ const DATA = {
         taxi: { perGroup: 78000, time: "70 min" },
         night: "N6002 Night Bus runs ~00:00–03:50 to Dongdaemun, or Uber (~₩80,000+).",
         luggage: "T-Locker at DDP Station (Lines 2/4/5) or T-Luggage Jongno 3-ga (2 stops away, 09:00–22:00).",
-        affiliate: "Book Airport Limousine QR Ticket (Affiliate)"
       },
       jamsil: {
         name: "Jamsil (Lotte World)",
@@ -1067,7 +1065,6 @@ const DATA = {
         taxi: { perGroup: 90000, time: "75 min" },
         night: "N6000 Night Bus to Gangnam + 15-min taxi to Jamsil, or Uber (~₩92,000+).",
         luggage: "T-Luggage Jamsil Stn (inside Exit 3 & 4, 09:00–22:00, from ₩2,700) — same-day airport delivery available!",
-        affiliate: "Book Jamsil Limousine / Lotte World Ticket (Affiliate)"
       }
     },
     cardTips: SEOUL_CARD_TIPS
@@ -1082,7 +1079,6 @@ const DATA = {
         easy: { name: "Uber / Taxi Direct", perPax: 22000, time: "25 min", last: "24/7", transfer: "Door-to-door", tip: "With 2+ people or big bags, a 25-min taxi is super cheap and effortless." },
         taxi: { perGroup: 22000, time: "25 min" },
         night: "AREX runs until ~23:55. After midnight, Uber / KakaoT (~₩25,000–30,000).",
-        affiliate: "Get Korea eSIM + T-money Pack (Affiliate)"
       },
       myeongdong: {
         name: "Myeongdong / Seoul Stn",
@@ -1090,7 +1086,6 @@ const DATA = {
         easy: { name: "Airport Bus 6021 / Taxi", perPax: 7500, time: "45 min", last: "22:50", transfer: "Direct", tip: "Bus 6021 goes straight to Myeongdong, or taxi (~₩28,000) for groups." },
         taxi: { perGroup: 28000, time: "35 min" },
         night: "After 23:55, Uber / KakaoT (~₩32,000).",
-        affiliate: "Get Korea eSIM + T-money Pack (Affiliate)"
       },
       yongsan: {
         name: "Yongsan",
@@ -1098,7 +1093,6 @@ const DATA = {
         easy: { name: "Uber / Taxi Direct", perPax: 26000, time: "30 min", last: "24/7", transfer: "Door-to-door", tip: "Very close to Gimpo; taxi is great with luggage." },
         taxi: { perGroup: 26000, time: "30 min" },
         night: "After midnight, Uber / KakaoT (~₩30,000).",
-        affiliate: "Get Korea eSIM + T-money Pack (Affiliate)"
       },
       seongsu: {
         name: "Seongsu",
@@ -1106,7 +1100,6 @@ const DATA = {
         easy: { name: "Line 9 Express + Line 2", perPax: 2050, time: "45 min", last: "23:30", transfer: "1 transfer (Dangsan)", tip: "Or Uber/Taxi (~₩38,000) if carrying heavy bags." },
         taxi: { perGroup: 38000, time: "45 min" },
         night: "After 23:35, Uber / KakaoT (~₩42,000).",
-        affiliate: "Get Korea eSIM + T-money Pack (Affiliate)"
       },
       gangnam: {
         name: "Gangnam",
@@ -1114,7 +1107,6 @@ const DATA = {
         easy: { name: "Airport Limousine 6000 / 6101", perPax: 7500, time: "50 min", last: "22:50", transfer: "Direct", tip: "Drops at Express Bus Terminal & Gangnam major hotels." },
         taxi: { perGroup: 36000, time: "40 min" },
         night: "After 23:45, Uber / KakaoT (~₩40,000).",
-        affiliate: "Get Korea eSIM + T-money Pack (Affiliate)"
       },
       bundang: {
         name: "Bundang (Seohyeon / Yatap)",
@@ -1123,7 +1115,6 @@ const DATA = {
         taxi: { perGroup: 52000, time: "55 min" },
         night: "After 23:10, Uber / KakaoT (~₩58,000).",
         luggage: "T-Luggage at Gimpo Airport Stn (Line 5 B1, 09:00–22:00) or T-Locker at Seohyeon.",
-        affiliate: "Get Korea eSIM + T-money Pack (Affiliate)"
       },
       itaewon: {
         name: "Itaewon / Hannam",
@@ -1132,7 +1123,6 @@ const DATA = {
         taxi: { perGroup: 30000, time: "35 min" },
         night: "After 23:45, Uber / KakaoT (~₩34,000).",
         luggage: "T-Locker inside Itaewon Stn (Exit 1/4) or T-Luggage at Gimpo Airport Stn (Line 5 B1).",
-        affiliate: "Get Korea eSIM + T-money Pack (Affiliate)"
       },
       dongdaemun: {
         name: "Dongdaemun / DDP",
@@ -1141,7 +1131,6 @@ const DATA = {
         taxi: { perGroup: 34000, time: "45 min" },
         night: "After 23:40, Uber / KakaoT (~₩38,000).",
         luggage: "T-Locker at DDP Station or T-Luggage Jongno 3-ga (09:00–22:00).",
-        affiliate: "Get Korea eSIM + T-money Pack (Affiliate)"
       },
       jamsil: {
         name: "Jamsil (Lotte World)",
@@ -1150,7 +1139,6 @@ const DATA = {
         taxi: { perGroup: 46000, time: "50 min" },
         night: "After 23:30, Uber / KakaoT (~₩50,000).",
         luggage: "T-Luggage Jamsil Stn (Exit 3 & 4, 09:00–22:00, from ₩2,700).",
-        affiliate: "Book Lotte World / eSIM Pack (Affiliate)"
       }
     },
     cardTips: SEOUL_CARD_TIPS
@@ -1165,7 +1153,6 @@ const DATA = {
         easy: { name: "Narita Express (N'EX) Direct", perPax: 3250, time: "85 min", last: "21:44", transfer: "0 transfers", tip: "Direct to Shinjuku Station with dedicated luggage racks." },
         taxi: { perGroup: 28000, time: "80 min" },
         night: "Airport Limousine Bus ends ~22:30. After 23:00, fixed-fare taxi (~¥28,000–32,000).",
-        affiliate: "Book Keisei Skyliner Discount QR (Affiliate)"
       },
       tokyo: {
         name: "Tokyo Stn / Ginza",
@@ -1173,7 +1160,6 @@ const DATA = {
         easy: { name: "Narita Express (N'EX)", perPax: 3070, time: "53 min", last: "21:44", transfer: "0 transfers", tip: "Fastest & traffic-proof straight into Tokyo Station." },
         taxi: { perGroup: 24000, time: "65 min" },
         night: "TYO-NRT bus runs until ~23:10. Late-night arrivals need taxi or airport hotel.",
-        affiliate: "Book Narita Express / Subway Pass (Affiliate)"
       },
       shibuya: {
         name: "Shibuya",
@@ -1181,7 +1167,6 @@ const DATA = {
         easy: { name: "Narita Express (N'EX) Direct", perPax: 3250, time: "78 min", last: "21:44", transfer: "0 transfers", tip: "Direct to Shibuya with big luggage space." },
         taxi: { perGroup: 28000, time: "80 min" },
         night: "Limousine Bus to Shibuya ends ~22:00. Late-night taxi ~¥28,000+.",
-        affiliate: "Book Keisei Skyliner + Subway Pass (Affiliate)"
       },
       ueno: {
         name: "Ueno / Asakusa",
@@ -1189,7 +1174,6 @@ const DATA = {
         easy: { name: "Keisei Skyliner Direct", perPax: 2570, time: "41 min", last: "22:30", transfer: "0 transfers", tip: "Fastest airport train in Japan — 41 min non-stop to Ueno." },
         taxi: { perGroup: 23000, time: "65 min" },
         night: "After 23:03, taxi (~¥25,000) or stay near Narita.",
-        affiliate: "Book Keisei Skyliner QR Ticket (Affiliate)"
       }
     },
     cardTips: TOKYO_CARD_TIPS
@@ -1204,7 +1188,6 @@ const DATA = {
         easy: { name: "Airport Limousine Bus", perPax: 1400, time: "45 min", last: "00:20", transfer: "0 transfers", tip: "Runs past midnight and drops right at Shinjuku/Shibuya hotels!" },
         taxi: { perGroup: 9500, time: "35 min" },
         night: "Late-night Limousine Bus runs until ~00:20, or fixed-fare taxi (~¥9,500–11,000).",
-        affiliate: "Book Haneda Limousine Bus / Pass (Affiliate)"
       },
       tokyo: {
         name: "Tokyo Stn / Ginza",
@@ -1212,7 +1195,6 @@ const DATA = {
         easy: { name: "Keikyu + Asakusa Line / Bus", perPax: 1200, time: "35 min", last: "23:50", transfer: "0 transfers", tip: "Or fixed-fare taxi (~¥8,000) if 3+ people." },
         taxi: { perGroup: 8000, time: "25 min" },
         night: "After 23:50, taxi is only ~25 min and ~¥8,000–9,500.",
-        affiliate: "Book Tokyo Subway Pass + eSIM (Affiliate)"
       }
     },
     cardTips: TOKYO_CARD_TIPS
@@ -1227,7 +1209,6 @@ const DATA = {
         easy: { name: "Nankai Rapi:t Limited Express", perPax: 1490, time: "34 min", last: "22:55", transfer: "0 transfers", tip: "Reserved comfy seats + big luggage space." },
         taxi: { perGroup: 19000, time: "50 min" },
         night: "Nankai Express runs until 23:55. After midnight, Limousine Bus to Osaka Stn or taxi.",
-        affiliate: "Book Nankai Rapi:t Discount Ticket (Affiliate)"
       },
       umeda: {
         name: "Umeda / Osaka Stn",
@@ -1235,7 +1216,6 @@ const DATA = {
         easy: { name: "Limousine Bus to Umeda", perPax: 1800, time: "60 min", last: "23:45", transfer: "0 transfers", tip: "Drops right at Herbis Osaka / New Hankyu Hotel." },
         taxi: { perGroup: 21000, time: "55 min" },
         night: "Limousine Bus has late runs up to ~23:45 depending on terminal.",
-        affiliate: "Book JR Haruka + ICOCA Bundle (Affiliate)"
       }
     },
     cardTips: [
@@ -1254,7 +1234,6 @@ const DATA = {
         easy: { name: "Taxi / Uber Direct", perPax: 1600, time: "12 min", last: "24/7", transfer: "Door-to-door", tip: "From International Terminal directly to Hakata, taxi is only ~¥1,500–1,800!" },
         taxi: { perGroup: 1600, time: "12 min" },
         night: "Subway ends ~23:52. Taxi is super cheap (~¥1,600–2,000) 24/7.",
-        affiliate: "Book JR Kyushu / Fukuoka Pass (Affiliate)"
       },
       tenjin: {
         name: "Tenjin",
@@ -1262,7 +1241,6 @@ const DATA = {
         easy: { name: "Taxi / Uber Direct", perPax: 2200, time: "18 min", last: "24/7", transfer: "Door-to-door", tip: "Best option for 2+ people from International Terminal." },
         taxi: { perGroup: 2200, time: "18 min" },
         night: "After 23:52, taxi is only ~¥2,200–2,600.",
-        affiliate: "Book Fukuoka Subway 1-Day Pass (Affiliate)"
       }
     },
     cardTips: [
@@ -1281,7 +1259,6 @@ const DATA = {
         easy: { name: "SkyBus Melbourne City Express", perPax: 24.60, time: "30 min", last: "24/7 (Every 15m)", transfer: "0 transfers", tip: "Runs 24/7 right outside T1/T3/T4 straight to Southern Cross." },
         taxi: { perGroup: 70, time: "30 min" },
         night: "SkyBus runs 24/7! If 3–4 people with heavy bags, Uber (~A$65–75) is cheaper than SkyBus total.",
-        affiliate: "Book SkyBus Round-Trip Saver (Affiliate)"
       },
       stkilda: {
         name: "St Kilda / Southbank",
@@ -1289,7 +1266,6 @@ const DATA = {
         easy: { name: "Uber / Rideshare Direct", perPax: 78, time: "35 min", last: "24/7", transfer: "Door-to-door", tip: "Much easier than hauling luggage onto street trams." },
         taxi: { perGroup: 78, time: "35 min" },
         night: "Uber / Taxi 24/7 (~A$75–85).",
-        affiliate: "Book SkyBus Ticket (Affiliate)"
       }
     },
     cardTips: [
@@ -1308,7 +1284,6 @@ const DATA = {
         easy: { name: "T8 Airport Link Train", perPax: 21.64, time: "18 min", last: "00:10", transfer: "0 transfers", tip: "Tap Visa/Mastercard/Apple Pay directly! A$21.64 off-peak / A$22.94 peak." },
         taxi: { perGroup: 55, time: "25 min" },
         night: "T8 runs ~05:00–00:10. With 3+ people, Uber (~A$50–60) is actually CHEAPER than 3 train tickets (A$65+)!",
-        affiliate: "Book Sydney Attraction / Opal Guide (Affiliate)"
       },
       bondi: {
         name: "Bondi Beach / Junction",
@@ -1316,7 +1291,6 @@ const DATA = {
         easy: { name: "Uber / Taxi Direct", perPax: 62, time: "30 min", last: "24/7", transfer: "Door-to-door", tip: "Worth it even for 2 people — saves 2 transfers with luggage." },
         taxi: { perGroup: 62, time: "30 min" },
         night: "Uber / Taxi 24/7 (~A$60–70).",
-        affiliate: "Book Sydney Pass / eSIM (Affiliate)"
       }
     },
     cardTips: [
@@ -1335,7 +1309,6 @@ const DATA = {
         easy: { name: "Taoyuan Airport MRT Express", perPax: 160, time: "36 min", last: "23:37", transfer: "0 transfers", tip: "Purple Express train! Tap EasyCard or contactless credit card." },
         taxi: { perGroup: 1300, time: "45 min" },
         night: "Bus 1819 runs 24/7! Or Uber / Taxi (~NT$1,200–1,500).",
-        affiliate: "Book Airport MRT + EasyCard Bundle (Affiliate)"
       },
       taipei101: {
         name: "Taipei 101 / Xinyi",
@@ -1343,7 +1316,6 @@ const DATA = {
         easy: { name: "Uber / Airport Taxi", perPax: 1400, time: "50 min", last: "24/7", transfer: "Door-to-door", tip: "With 3+ people, Uber/Taxi is convenient and affordable." },
         taxi: { perGroup: 1400, time: "50 min" },
         night: "Take 24/7 Bus 1819 to Taipei Main, then short Uber/taxi to Xinyi.",
-        affiliate: "Book Taipei MRT Pass + eSIM (Affiliate)"
       }
     },
     cardTips: [
@@ -1362,7 +1334,6 @@ const DATA = {
         easy: { name: "Grab / Bolt / Public Taxi", perPax: 400, time: "40–70 min", last: "24/7", transfer: "Door-to-door", tip: "Always tell taxi driver 'By meter' (+ ฿50 airport fee + ~฿75 tolls). With 2+ people, Grab/Taxi beats ARL!" },
         taxi: { perGroup: 400, time: "50 min" },
         night: "ARL stops at 00:00. After midnight, Grab or Public Taxi queue on Level 1 (Gate 4/7).",
-        affiliate: "Book Private Airport Transfer / eSIM (Affiliate)"
       },
       khaosan: {
         name: "Khao San / Old Town",
@@ -1370,7 +1341,6 @@ const DATA = {
         easy: { name: "Grab / Public Taxi", perPax: 420, time: "45–75 min", last: "24/7", transfer: "Door-to-door", tip: "Best choice after 8pm or with luggage." },
         taxi: { perGroup: 420, time: "55 min" },
         night: "Grab or Level 1 metered taxi 24/7.",
-        affiliate: "Book Bangkok Airport Pickup (Affiliate)"
       }
     },
     cardTips: [
@@ -1389,7 +1359,6 @@ const DATA = {
         easy: { name: "Grab / Taxi Direct", perPax: 28, time: "22 min", last: "24/7", transfer: "Door-to-door", tip: "Only 22 mins via ECP highway; great for 2–4 travelers." },
         taxi: { perGroup: 28, time: "22 min" },
         night: "MRT ends ~23:18 (last train from Changi). Grab / Taxi runs 24/7 (~S$35–42 with midnight surcharge).",
-        affiliate: "Book Singapore Tourist Pass / Changi Lounge (Affiliate)"
       },
       orchard: {
         name: "Orchard / Bugis",
@@ -1397,7 +1366,6 @@ const DATA = {
         easy: { name: "Grab / Taxi Direct", perPax: 30, time: "25 min", last: "24/7", transfer: "Door-to-door", tip: "Fast and air-conditioned straight to hotel lobby." },
         taxi: { perGroup: 30, time: "25 min" },
         night: "Grab / Taxi 24/7 (50% midnight surcharge applies 00:00–05:59).",
-        affiliate: "Book Singapore eSIM + Attractions (Affiliate)"
       }
     },
     cardTips: [
@@ -1416,7 +1384,6 @@ const DATA = {
         easy: { name: "Elizabeth Line Direct", perPax: 15.50, time: "35 min", last: "23:50", transfer: "0 transfers", tip: "Half the price of Heathrow Express (£26) and goes straight to Bond St & Tottenham Court Rd!" },
         taxi: { perGroup: 65, time: "55 min" },
         night: "Piccadilly Line runs 24h on Fri/Sat nights. Otherwise N9 Night Bus or Uber (£45–70).",
-        affiliate: "Book Heathrow Express Advance (£10) / Oyster (Affiliate)"
       },
       paddington: {
         name: "Paddington",
@@ -1424,7 +1391,6 @@ const DATA = {
         easy: { name: "Heathrow Express (Non-stop)", perPax: 26.00, time: "15 min", last: "23:25", transfer: "0 transfers", tip: "£26 walk-up, or £10 if booked 30+ days ahead! Best if rushing with big luggage." },
         taxi: { perGroup: 58, time: "50 min" },
         night: "Uber (~£45–65) or N9 Night Bus to Trafalgar Sq.",
-        affiliate: "Book Heathrow Express Advance Ticket (Affiliate)"
       }
     },
     cardTips: [
@@ -1443,7 +1409,6 @@ const DATA = {
         easy: { name: "Official Paris Taxi (Flat Rate)", perPax: 56.00, time: "45–65 min", last: "24/7", transfer: "Door-to-door", tip: "Official Right Bank flat rate is €56 (up to 4 pax!). Note: RoissyBus permanently ended March 2026." },
         taxi: { perGroup: 56, time: "50 min" },
         night: "RER B stops ~23:50. Official Taxi flat rate (€56 Right Bank / €65 Left Bank) runs 24/7 — ignore touts inside terminal!",
-        affiliate: "Book Paris Airport Private Transfer / Navigo Info (Affiliate)"
       },
       leftbank: {
         name: "Saint-Germain / Eiffel (Left Bank)",
@@ -1451,7 +1416,6 @@ const DATA = {
         easy: { name: "Official Paris Taxi (Flat Rate)", perPax: 65.00, time: "55 min", last: "24/7", transfer: "Door-to-door", tip: "Official Left Bank flat rate is €65 (cheaper than 5 train tickets, stress-free with bags!)." },
         taxi: { perGroup: 65, time: "55 min" },
         night: "Use official 'Taxis Parisiens' rank outside Arrivals (€65 flat to Left Bank).",
-        affiliate: "Book Paris Museum Pass + Transfer (Affiliate)"
       }
     },
     cardTips: [
@@ -1470,7 +1434,6 @@ const DATA = {
         easy: { name: "GrabCar Direct", perPax: 110000, time: "15 min", last: "24/7", transfer: "Door-to-door", tip: "Ignore drivers waving inside Arrivals. Walk out to Grab pickup lane (+ ₫10k airport gate fee)." },
         taxi: { perGroup: 110000, time: "15 min" },
         night: "GrabCar runs 24/7 (~₫110,000–140,000). Pre-booked Klook pickup is great for late flights.",
-        affiliate: "Book Da Nang Private Transfer / eSIM (Affiliate)"
       },
       hoian: {
         name: "Hoi An",
@@ -1478,7 +1441,6 @@ const DATA = {
         easy: { name: "GrabCar / Private Transfer", perPax: 360000, time: "45 min", last: "24/7", transfer: "Door-to-door", tip: "For 2–4 people, a private car (₫320k–380k) is cheaper and faster than shuttle!" },
         taxi: { perGroup: 360000, time: "45 min" },
         night: "GrabCar or pre-booked private car 24/7.",
-        affiliate: "Book Da Nang → Hoi An Private Car (Affiliate)"
       }
     },
     cardTips: [
@@ -1496,7 +1458,6 @@ const DATA = {
         easy: { name: "Pre-booked Private Transfer", perPax: 250000, time: "50 min", last: "24/7", transfer: "Meet & Greet", tip: "Best value after a long flight: driver waits with name sign, no haggling." },
         taxi: { perGroup: 250000, time: "50 min" },
         night: "Pre-booked private driver or Grab Lounge 24/7.",
-        affiliate: "Book Bali Airport Private Pickup (Affiliate)"
       },
       ubud: {
         name: "Ubud",
@@ -1504,12 +1465,11 @@ const DATA = {
         easy: { name: "Pre-booked Private Transfer", perPax: 380000, time: "80 min", last: "24/7", transfer: "Meet & Greet", tip: "Flat rate with AC car and luggage help." },
         taxi: { perGroup: 380000, time: "80 min" },
         night: "Pre-booked transfer recommended for midnight arrivals.",
-        affiliate: "Book DPS → Ubud Private Car (Affiliate)"
       }
     },
     cardTips: [
       { title: "Grab & Gojek", text: "Official Grab Lounge is right outside Arrivals; avoids aggressive taxi touts." },
-      { title: "Klook Airport Pickup", text: "One of the highest-converting affiliate items in Bali!" }
+      { title: "Klook Airport Pickup", text: "Pre-book a private airport pickup on Klook — handy for late arrivals, with the driver waiting in the arrivals hall." }
     ]
   },
   FCO: {
@@ -1522,7 +1482,6 @@ const DATA = {
         easy: { name: "Leonardo Express Train", perPax: 14.00, time: "32 min", last: "23:53", transfer: "0 transfers", tip: "Tap contactless card directly at FCO train gates! Every 15 min, traffic-proof." },
         taxi: { perGroup: 55, time: "45 min" },
         night: "Cotral Night Bus (€7) or Official White Taxi flat rate (€55 inside Aurelian Walls — 4 pax = cheaper than 4 train tickets!).",
-        affiliate: "Book Leonardo Express / Airport Bus (Affiliate)"
       }
     },
     cardTips: [
@@ -1540,7 +1499,6 @@ const DATA = {
         easy: { name: "Aerobús A1 / A2", perPax: 7.25, time: "35 min", last: "24/7 (Every 10m)", transfer: "0 transfers", tip: "Runs 24/7 straight to Plaça de Catalunya with luggage racks & Wi-Fi." },
         taxi: { perGroup: 38, time: "25 min" },
         night: "Aerobús runs 24/7! Or official black-and-yellow taxi (~€35–42).",
-        affiliate: "Book Aerobús 24/7 Ticket (Affiliate)"
       }
     },
     cardTips: [
@@ -1558,7 +1516,6 @@ const DATA = {
         easy: { name: "Yellow Cab (Flat Rate)", perPax: 85.00, time: "50–75 min", last: "24/7", transfer: "Door-to-door", tip: "Official Yellow Cab flat rate to Manhattan is $70 + tolls/surcharges (~$85 total, up to 4 pax)." },
         taxi: { perGroup: 85, time: "60 min" },
         night: "AirTrain + Subway runs 24/7! Late-night Yellow Cab or Uber (~$75–95).",
-        affiliate: "Book JFK Shared Shuttle / NY Pass (Affiliate)"
       }
     },
     cardTips: [
@@ -1576,7 +1533,6 @@ const DATA = {
         easy: { name: "Uber / Lyft (LAX-it)", perPax: 55.00, time: "35 min", last: "24/7", transfer: "Shuttle to LAX-it", tip: "Take the green LAX-it shuttle outside Arrivals to reach Uber/Lyft/Taxi lot." },
         taxi: { perGroup: 55, time: "35 min" },
         night: "FlyAway to Union Station & Uber from LAX-it both run 24/7.",
-        affiliate: "Book LA Metro / Attraction Pass (Affiliate)"
       },
       hollywood: {
         name: "Hollywood / Santa Monica",
@@ -1584,7 +1540,6 @@ const DATA = {
         easy: { name: "Uber / Lyft (LAX-it)", perPax: 58.00, time: "40 min", last: "24/7", transfer: "Door-to-door", tip: "LA is spread out — Uber/Lyft is usually best with bags." },
         taxi: { perGroup: 58, time: "40 min" },
         night: "Uber / Lyft 24/7 from LAX-it lot.",
-        affiliate: "Book LA Airport Private Transfer (Affiliate)"
       }
     },
     cardTips: [
@@ -1602,7 +1557,6 @@ const DATA = {
         easy: { name: "Taxi / Uber Direct", perPax: 38.00, time: "30 min", last: "24/7", transfer: "Door-to-door", tip: "Official zone-fare taxis cost ~C$36–41 flat to Downtown." },
         taxi: { perGroup: 38, time: "30 min" },
         night: "SkyTrain ends 00:56. NightBus N10 or Uber/Taxi 24/7.",
-        affiliate: "Book Vancouver City Pass / eSIM (Affiliate)"
       }
     },
     cardTips: [
@@ -1644,26 +1598,26 @@ const RIDE_APPS = {
 };
 
 const ENTRY_CHECK = {
-  ICN: { line: "Check K-ETA exemption & fill out Korea e-Arrival Card online before landing.", esim: "Korea Unlimited eSIM (Airalo / Klook · 10–20% Affiliate)" },
-  GMP: { line: "Check K-ETA exemption & fill out Korea e-Arrival Card online before landing.", esim: "Korea Unlimited eSIM (Airalo / Klook · 10–20% Affiliate)" },
-  NRT: { line: "Generate Visit Japan Web QR code (immigration + customs) before boarding.", esim: "Japan eSIM 5G Data (Airalo / Holafly · 10–20% Affiliate)" },
-  HND: { line: "Generate Visit Japan Web QR code (immigration + customs) before boarding.", esim: "Japan eSIM 5G Data (Airalo / Holafly · 10–20% Affiliate)" },
-  KIX: { line: "Generate Visit Japan Web QR code (immigration + customs) before boarding.", esim: "Japan eSIM 5G Data (Airalo / Holafly · 10–20% Affiliate)" },
-  FUK: { line: "Generate Visit Japan Web QR code (immigration + customs) before boarding.", esim: "Japan eSIM 5G Data (Airalo / Holafly · 10–20% Affiliate)" },
-  TPE: { line: "Submit Taiwan Online Arrival Card & register for the 5,000 NTD Lucky Draw.", esim: "Taiwan Chunghwa eSIM (Klook / Airalo · 10–20% Affiliate)" },
-  BKK: { line: "Complete Thailand Digital Arrival Card (TDAC) within 3 days before arrival.", esim: "Thailand AIS / dtac eSIM (Klook / Airalo · 10–20% Affiliate)" },
-  SIN: { line: "Submit free SG Arrival Card (MyICA app) within 3 days before landing.", esim: "Singapore Singtel / StarHub eSIM (10–20% Affiliate)" },
-  DAD: { line: "Check Vietnam e-Visa (up to 90 days) or 45-day visa-free passport eligibility.", esim: "Vietnam Viettel eSIM (Airalo / Klook · 10–20% Affiliate)" },
-  DPS: { line: "Pay Bali Tourism Levy (IDR 150k) & fill Electronic Customs Declaration (ECD) QR.", esim: "Indonesia Telkomsel eSIM (Airalo / Klook · 10–20% Affiliate)" },
-  MEL: { line: "Apply for Australian ETA (App) & strictly declare ALL food, wood, or meds at ABF.", esim: "Australia Optus / Telstra eSIM (Airalo · 10–20% Affiliate)" },
-  SYD: { line: "Apply for Australian ETA (App) & strictly declare ALL food, wood, or meds at ABF.", esim: "Australia Optus / Telstra eSIM (Airalo · 10–20% Affiliate)" },
-  LHR: { line: "Apply for UK ETA online before flying (mandatory for visa-exempt passports).", esim: "UK / Europe 30-Day eSIM (Airalo / Holafly · 10–20% Affiliate)" },
-  CDG: { line: "Check Schengen EES / ETIAS requirements & keep passport stamped/scanned.", esim: "Europe Multi-Country eSIM (Airalo / Holafly · 10–20% Affiliate)" },
-  FCO: { line: "Check Schengen EES / ETIAS requirements & watch belongings on city transit.", esim: "Europe Multi-Country eSIM (Airalo / Holafly · 10–20% Affiliate)" },
-  BCN: { line: "Check Schengen EES / ETIAS requirements & use official Aerobús/R2 routes.", esim: "Europe Multi-Country eSIM (Airalo / Holafly · 10–20% Affiliate)" },
-  JFK: { line: "Verify approved US ESTA before check-in; allow 60+ min for JFK immigration.", esim: "USA T-Mobile / AT&T eSIM (Airalo · 10–20% Affiliate)" },
-  LAX: { line: "Verify approved US ESTA before check-in; allow 60+ min for TBIT immigration.", esim: "USA T-Mobile / AT&T eSIM (Airalo · 10–20% Affiliate)" },
-  YVR: { line: "Apply for Canadian eTA (CAD $7) online before boarding; use ArriveCAN Express.", esim: "Canada / North America eSIM (Airalo · 10–20% Affiliate)" }
+  ICN: { line: "Check K-ETA exemption & fill out Korea e-Arrival Card online before landing.", esim: "Korea Unlimited eSIM · Book on Klook" },
+  GMP: { line: "Check K-ETA exemption & fill out Korea e-Arrival Card online before landing.", esim: "Korea Unlimited eSIM · Book on Klook" },
+  NRT: { line: "Generate Visit Japan Web QR code (immigration + customs) before boarding.", esim: "Japan 5G eSIM · Book on Klook" },
+  HND: { line: "Generate Visit Japan Web QR code (immigration + customs) before boarding.", esim: "Japan 5G eSIM · Book on Klook" },
+  KIX: { line: "Generate Visit Japan Web QR code (immigration + customs) before boarding.", esim: "Japan 5G eSIM · Book on Klook" },
+  FUK: { line: "Generate Visit Japan Web QR code (immigration + customs) before boarding.", esim: "Japan 5G eSIM · Book on Klook" },
+  TPE: { line: "Submit Taiwan Online Arrival Card & register for the 5,000 NTD Lucky Draw.", esim: "Taiwan eSIM · Book on Klook" },
+  BKK: { line: "Complete Thailand Digital Arrival Card (TDAC) within 3 days before arrival.", esim: "Thailand eSIM · Book on Klook" },
+  SIN: { line: "Submit free SG Arrival Card (MyICA app) within 3 days before landing.", esim: "Singapore eSIM · Book on Klook" },
+  DAD: { line: "Check Vietnam e-Visa (up to 90 days) or 45-day visa-free passport eligibility.", esim: "Vietnam eSIM · Book on Klook" },
+  DPS: { line: "Pay Bali Tourism Levy (IDR 150k) & fill Electronic Customs Declaration (ECD) QR.", esim: "Indonesia eSIM · Book on Klook" },
+  MEL: { line: "Apply for Australian ETA (App) & strictly declare ALL food, wood, or meds at ABF.", esim: "Australia eSIM · Book on Klook" },
+  SYD: { line: "Apply for Australian ETA (App) & strictly declare ALL food, wood, or meds at ABF.", esim: "Australia eSIM · Book on Klook" },
+  LHR: { line: "Apply for UK ETA online before flying (mandatory for visa-exempt passports).", esim: "UK 30-Day eSIM · Book on Klook" },
+  CDG: { line: "Check Schengen EES / ETIAS requirements & keep passport stamped/scanned.", esim: "Europe Multi-Country eSIM · Book on Klook" },
+  FCO: { line: "Check Schengen EES / ETIAS requirements & watch belongings on city transit.", esim: "Europe Multi-Country eSIM · Book on Klook" },
+  BCN: { line: "Check Schengen EES / ETIAS requirements & use official Aerobús/R2 routes.", esim: "Europe Multi-Country eSIM · Book on Klook" },
+  JFK: { line: "Verify approved US ESTA before check-in; allow 60+ min for JFK immigration.", esim: "USA eSIM · Book on Klook" },
+  LAX: { line: "Verify approved US ESTA before check-in; allow 60+ min for TBIT immigration.", esim: "USA eSIM · Book on Klook" },
+  YVR: { line: "Apply for Canadian eTA (CAD $7) online before boarding; use ArriveCAN Express.", esim: "Canada / North America eSIM · Book on Klook" }
 };
 
 /* Natural local-language place names spoken to a taxi driver (never mixed with English) */
@@ -1802,9 +1756,8 @@ const I18N = {
     taxiDirect: "Uber / Taxi Direct",
     allDay: "24/7",
     doorToDoor: "Door-to-door",
-    bookTicket: "Book Ticket",
-    rideNote: "Local ride app link · Ticket button = 5–8% affiliate slot",
-    toastAffiliate: "Affiliate link slot (Klook / Agoda / SkyBus)",
+    bookTicket: "Book on Klook",
+    rideNote: "Local ride app link · Klook official booking · partner link",
     showDriver: "Show Driver / Station Staff",
     shareRoute: "Share Route",
     holdToCopy: "Press & hold to copy & send:",
@@ -1857,8 +1810,7 @@ const I18N = {
     luggageStorage: "Luggage Storage & Delivery",
     transitCard: "Transit Card & Tickets",
     preArrival: "Pre-Arrival Check & Instant eSIM",
-    esimNote: "High-conversion slot: 10–20% commission per eSIM",
-    toastEsim: "eSIM affiliate slot (Airalo / Holafly / Klook)",
+    esimNote: "Book on Klook before you fly and activate on arrival · partner link",
     somethingChanged: "Something Changed?",
     reportBtn: "Report Outdated Price / Time",
     reportNote: "When deployed on the web, this button links directly to your Google Form so travelers report fare/last-train changes for free.",
@@ -1977,9 +1929,8 @@ const I18N = {
     taxiDirect: "우버 / 택시 직행",
     allDay: "24시간",
     doorToDoor: "문전까지",
-    bookTicket: "티켓 예약",
-    rideNote: "현지 호출 앱 링크 · 티켓 버튼 = 5–8% 제휴 슬롯",
-    toastAffiliate: "제휴 링크 슬롯 (Klook / Agoda / SkyBus)",
+    bookTicket: "클룩에서 예매",
+    rideNote: "현지 호출 앱 링크 · 클룩 공식 예매 · 파트너 링크",
     showDriver: "기사님·역무원에게 보여주세요",
     shareRoute: "경로 공유",
     holdToCopy: "길게 눌러 복사·전송:",
@@ -2032,8 +1983,7 @@ const I18N = {
     luggageStorage: "짐 보관·배송",
     transitCard: "교통카드·승차권",
     preArrival: "입국 전 확인·eSIM 바로 받기",
-    esimNote: "전환율 높은 슬롯: eSIM당 10–20% 수수료",
-    toastEsim: "eSIM 제휴 슬롯 (Airalo / Holafly / Klook)",
+    esimNote: "출국 전 클룩에서 예약하고 도착 후 바로 개통 · 파트너 링크",
     somethingChanged: "정보가 바뀌었나요?",
     reportBtn: "오래된 요금·시간 제보",
     reportNote: "웹에 배포되면 이 버튼이 Google Form으로 바로 연결되어 여행자들이 요금·막차 변경 정보를 무료로 제보합니다.",
@@ -2152,9 +2102,8 @@ const I18N = {
     taxiDirect: "Uber / タクシー直行",
     allDay: "24時間",
     doorToDoor: "ドアツードア",
-    bookTicket: "チケット予約",
-    rideNote: "現地配車アプリへのリンク・チケットボタンは5–8%のアフィリエイト枠",
-    toastAffiliate: "提携リンク枠（Klook / Agoda / SkyBus）",
+    bookTicket: "Klookで予約",
+    rideNote: "現地配車アプリへのリンク・Klook公式予約・パートナーリンク",
     showDriver: "運転手・駅員に見せてください",
     shareRoute: "ルート共有",
     holdToCopy: "長押ししてコピー・送信:",
@@ -2207,8 +2156,7 @@ const I18N = {
     luggageStorage: "荷物預かり・配送",
     transitCard: "交通ICカード・チケット",
     preArrival: "入国前チェック・eSIM即時購入",
-    esimNote: "成約率の高い枠：eSIM1件あたり10–20%の報酬",
-    toastEsim: "eSIM提携枠（Airalo / Holafly / Klook）",
+    esimNote: "搭乗前にKlookで予約し、到着後すぐ開通・パートナーリンク",
     somethingChanged: "情報が変わった？",
     reportBtn: "古い料金・時刻を報告",
     reportNote: "Webに公開されると、このボタンはGoogle Formに直接つながり、旅行者が運賃・終電の変更を無料で報告できます。",
@@ -6745,7 +6693,7 @@ const CARD_TIPS_I18N = {
     ],
     DPS: [
       { title: "Grab & Gojek", text: "공식 Grab 라운지가 도착장 바로 밖; 적극적인 택시 호객꾼을 피할 수 있음." },
-      { title: "Klook 공항 픽업", text: "발리에서 전환율이 가장 높은 제휴 상품 중 하나!" }
+      { title: "클룩 공항 픽업", text: "클룩에서 공항 픽업을 미리 예약해 두면 늦은 도착에도 편해요. 도착 홀에서 기사님이 마중 나옵니다." }
     ],
     FCO: [
       { title: "공식 흰색 택시 = €55 정액", text: "공식 승강장의 흰색 택시만 이용; 로마 중심부까지 €55 정액 (터미널 안 호객꾼은 무시)." },
@@ -6840,7 +6788,7 @@ const CARD_TIPS_I18N = {
     ],
     DPS: [
       { title: "Grab & Gojek", text: "公式Grabラウンジは到着ロビーすぐ外。しつこいタクシーの客引きを避けられる。" },
-      { title: "Klook空港送迎", text: "バリで最も成約率の高い提携商品のひとつ！" }
+      { title: "Klook空港送迎", text: "Klookで空港送迎を事前予約しておくと深夜到着でも安心。到着ロビーでドライバーが待っています。" }
     ],
     FCO: [
       { title: "公式白タクシー＝€55定額", text: "公式乗り場の白タクシーのみ利用。ローマ中心部まで€55定額（ターミナル内の客引きは無視）。" },
@@ -6904,9 +6852,9 @@ const KR_GUIDE_I18N = {
     surv3Phrase: "기사님, 전화 연결이 안 돼요. 표시된 픽업 위치에 있습니다.",
     surv3PhraseGloss: "“I can't take calls — I'm at the pickup pin.”",
     surv4Title: "KTX weekend sellouts & booking",
-    surv4Text: "Weekend KTX trains sell out early. Book ahead on the official English site (letskorail.com), or use a KTX booking slot such as Klook.",
+    surv4Text: "Weekend KTX trains sell out early. Book ahead on the official English site (letskorail.com), or check Klook for KTX tickets.",
     surv4Link: "letskorail.com (official, EN)",
-    surv4Aff: "Klook KTX (affiliate)",
+    surv4Aff: "Book KTX on Klook",
     surv5Title: "Cash buffer for traditional markets & street stalls",
     surv5Text: "Cards work almost everywhere, but keep about ₩100,000 in cash for 4 days (₩25,000 a day) for traditional markets, street food and T-money top-ups."
   },
@@ -6945,9 +6893,9 @@ const KR_GUIDE_I18N = {
     surv3Phrase: "기사님, 전화 연결이 안 돼요. 표시된 픽업 위치에 있습니다.",
     surv3PhraseGloss: "",
     surv4Title: "KTX 주말 매진 & 예매",
-    surv4Text: "주말 KTX는 일찍 매진돼요. 영문 공식 사이트(letskorail.com)에서 미리 예매하거나, KTX 예매 슬롯(클룩 제휴)을 이용하세요.",
+    surv4Text: "주말 KTX는 일찍 매진돼요. 영문 공식 사이트(letskorail.com)에서 미리 예매하거나 클룩에서 KTX 티켓을 확인하세요.",
     surv4Link: "letskorail.com 영문 공식 예매",
-    surv4Aff: "클룩 KTX (제휴)",
+    surv4Aff: "클룩에서 KTX 예매",
     surv5Title: "전통시장·노점 현금 버퍼",
     surv5Text: "카드가 대부분 되지만 전통시장·길거리 음식·티머니 충전용으로 4일 기준 약 ₩100,000(하루 ₩25,000) 정도 현금을 준비하세요."
   },
@@ -6986,9 +6934,9 @@ const KR_GUIDE_I18N = {
     surv3Phrase: "기사님, 전화 연결이 안 돼요. 표시된 픽업 위치에 있습니다.",
     surv3PhraseGloss: "「電話に出られません。ピックアップ位置にいます」",
     surv4Title: "KTX週末は満席＆予約",
-    surv4Text: "週末のKTXは早く満席になります。英語公式サイト（letskorail.com）で早めに予約するか、KlookなどのKTX予約枠を利用しましょう。",
+    surv4Text: "週末のKTXは早く満席になります。英語公式サイト（letskorail.com）で早めに予約するか、KlookでKTXチケットを確認しましょう。",
     surv4Link: "letskorail.com 英語公式予約",
-    surv4Aff: "Klook KTX（提携）",
+    surv4Aff: "KlookでKTX予約",
     surv5Title: "伝統市場・屋台用の現金バッファー",
     surv5Text: "カードはほぼ使えますが、伝統市場・屋台・T-moneyチャージ用に4日分で約₩100,000（1日₩25,000）の現金を用意しておきましょう。"
   }
@@ -7004,48 +6952,48 @@ function krGuideFor() {
 
 const ENTRY_I18N = {
   ko: {
-    ICN: { line: "K-ETA 면제 여부 확인 & 입국 전 온라인으로 한국 전자입국신고서 작성.", esim: "한국 무제한 eSIM (Airalo / Klook · 10–20% 제휴)" },
-    GMP: { line: "K-ETA 면제 여부 확인 & 입국 전 온라인으로 한국 전자입국신고서 작성.", esim: "한국 무제한 eSIM (Airalo / Klook · 10–20% 제휴)" },
-    NRT: { line: "탑승 전 Visit Japan Web QR 코드 발급 (입국심사 + 세관).", esim: "일본 eSIM 5G 데이터 (Airalo / Holafly · 10–20% 제휴)" },
-    HND: { line: "탑승 전 Visit Japan Web QR 코드 발급 (입국심사 + 세관).", esim: "일본 eSIM 5G 데이터 (Airalo / Holafly · 10–20% 제휴)" },
-    KIX: { line: "탑승 전 Visit Japan Web QR 코드 발급 (입국심사 + 세관).", esim: "일본 eSIM 5G 데이터 (Airalo / Holafly · 10–20% 제휴)" },
-    FUK: { line: "탑승 전 Visit Japan Web QR 코드 발급 (입국심사 + 세관).", esim: "일본 eSIM 5G 데이터 (Airalo / Holafly · 10–20% 제휴)" },
-    TPE: { line: "대만 온라인 입국신고서 제출 & 5,000 NTD 럭키드로우 등록.", esim: "대만 중화전신 eSIM (Klook / Airalo · 10–20% 제휴)" },
-    BKK: { line: "도착 3일 전까지 태국 디지털 입국카드 (TDAC) 작성.", esim: "태국 AIS / dtac eSIM (Klook / Airalo · 10–20% 제휴)" },
-    SIN: { line: "입국 3일 전까지 무료 SG Arrival Card (MyICA 앱) 제출.", esim: "싱가포르 Singtel / StarHub eSIM (10–20% 제휴)" },
-    DAD: { line: "베트남 e-비자(최대 90일) 또는 45일 무비자 여권 자격 확인.", esim: "베트남 Viettel eSIM (Airalo / Klook · 10–20% 제휴)" },
-    DPS: { line: "발리 관광세 (IDR 150k) 납부 & 전자세관신고서 (ECD) QR 작성.", esim: "인도네시아 Telkomsel eSIM (Airalo / Klook · 10–20% 제휴)" },
-    MEL: { line: "호주 ETA (앱) 신청 & ABF에서 음식·나무·약품 전부 반드시 신고.", esim: "호주 Optus / Telstra eSIM (Airalo · 10–20% 제휴)" },
-    SYD: { line: "호주 ETA (앱) 신청 & ABF에서 음식·나무·약품 전부 반드시 신고.", esim: "호주 Optus / Telstra eSIM (Airalo · 10–20% 제휴)" },
-    LHR: { line: "탑승 전 온라인으로 영국 ETA 신청 (무비자 여권 필수).", esim: "영국 / 유럽 30일 eSIM (Airalo / Holafly · 10–20% 제휴)" },
-    CDG: { line: "솅겐 EES / ETIAS 요건 확인 & 여권 스탬프·스캔 확인.", esim: "유럽 멀티컨트리 eSIM (Airalo / Holafly · 10–20% 제휴)" },
-    FCO: { line: "솅겐 EES / ETIAS 요건 확인 & 시내 대중교통에서 소지품 조심.", esim: "유럽 멀티컨트리 eSIM (Airalo / Holafly · 10–20% 제휴)" },
-    BCN: { line: "솅겐 EES / ETIAS 요건 확인 & 공식 에어로버스/R2 노선 이용.", esim: "유럽 멀티컨트리 eSIM (Airalo / Holafly · 10–20% 제휴)" },
-    JFK: { line: "체크인 전 승인된 미국 ESTA 확인; JFK 입국심사 60분 이상 여유 두기.", esim: "미국 T-Mobile / AT&T eSIM (Airalo · 10–20% 제휴)" },
-    LAX: { line: "체크인 전 승인된 미국 ESTA 확인; TBIT 입국심사 60분 이상 여유 두기.", esim: "미국 T-Mobile / AT&T eSIM (Airalo · 10–20% 제휴)" },
-    YVR: { line: "탑승 전 온라인으로 캐나다 eTA (CAD $7) 신청; ArriveCAN Express 이용.", esim: "캐나다 / 북미 eSIM (Airalo · 10–20% 제휴)" }
+    ICN: { line: "K-ETA 면제 여부 확인 & 입국 전 온라인으로 한국 전자입국신고서 작성.", esim: "한국 무제한 eSIM · 클룩에서 예약" },
+    GMP: { line: "K-ETA 면제 여부 확인 & 입국 전 온라인으로 한국 전자입국신고서 작성.", esim: "한국 무제한 eSIM · 클룩에서 예약" },
+    NRT: { line: "탑승 전 Visit Japan Web QR 코드 발급 (입국심사 + 세관).", esim: "일본 5G eSIM · 클룩에서 예약" },
+    HND: { line: "탑승 전 Visit Japan Web QR 코드 발급 (입국심사 + 세관).", esim: "일본 5G eSIM · 클룩에서 예약" },
+    KIX: { line: "탑승 전 Visit Japan Web QR 코드 발급 (입국심사 + 세관).", esim: "일본 5G eSIM · 클룩에서 예약" },
+    FUK: { line: "탑승 전 Visit Japan Web QR 코드 발급 (입국심사 + 세관).", esim: "일본 5G eSIM · 클룩에서 예약" },
+    TPE: { line: "대만 온라인 입국신고서 제출 & 5,000 NTD 럭키드로우 등록.", esim: "대만 eSIM · 클룩에서 예약" },
+    BKK: { line: "도착 3일 전까지 태국 디지털 입국카드 (TDAC) 작성.", esim: "태국 eSIM · 클룩에서 예약" },
+    SIN: { line: "입국 3일 전까지 무료 SG Arrival Card (MyICA 앱) 제출.", esim: "싱가포르 eSIM · 클룩에서 예약" },
+    DAD: { line: "베트남 e-비자(최대 90일) 또는 45일 무비자 여권 자격 확인.", esim: "베트남 eSIM · 클룩에서 예약" },
+    DPS: { line: "발리 관광세 (IDR 150k) 납부 & 전자세관신고서 (ECD) QR 작성.", esim: "인도네시아 eSIM · 클룩에서 예약" },
+    MEL: { line: "호주 ETA (앱) 신청 & ABF에서 음식·나무·약품 전부 반드시 신고.", esim: "호주 eSIM · 클룩에서 예약" },
+    SYD: { line: "호주 ETA (앱) 신청 & ABF에서 음식·나무·약품 전부 반드시 신고.", esim: "호주 eSIM · 클룩에서 예약" },
+    LHR: { line: "탑승 전 온라인으로 영국 ETA 신청 (무비자 여권 필수).", esim: "영국 30일 eSIM · 클룩에서 예약" },
+    CDG: { line: "솅겐 EES / ETIAS 요건 확인 & 여권 스탬프·스캔 확인.", esim: "유럽 멀티컨트리 eSIM · 클룩에서 예약" },
+    FCO: { line: "솅겐 EES / ETIAS 요건 확인 & 시내 대중교통에서 소지품 조심.", esim: "유럽 멀티컨트리 eSIM · 클룩에서 예약" },
+    BCN: { line: "솅겐 EES / ETIAS 요건 확인 & 공식 에어로버스/R2 노선 이용.", esim: "유럽 멀티컨트리 eSIM · 클룩에서 예약" },
+    JFK: { line: "체크인 전 승인된 미국 ESTA 확인; JFK 입국심사 60분 이상 여유 두기.", esim: "미국 eSIM · 클룩에서 예약" },
+    LAX: { line: "체크인 전 승인된 미국 ESTA 확인; TBIT 입국심사 60분 이상 여유 두기.", esim: "미국 eSIM · 클룩에서 예약" },
+    YVR: { line: "탑승 전 온라인으로 캐나다 eTA (CAD $7) 신청; ArriveCAN Express 이용.", esim: "캐나다 / 북미 eSIM · 클룩에서 예약" }
   },
   ja: {
-    ICN: { line: "K-ETA免除の確認と、搭乗前に韓国e-Arrival Cardをオンラインで記入。", esim: "韓国無制限eSIM（Airalo / Klook・10〜20%提携）" },
-    GMP: { line: "K-ETA免除の確認と、搭乗前に韓国e-Arrival Cardをオンラインで記入。", esim: "韓国無制限eSIM（Airalo / Klook・10〜20%提携）" },
-    NRT: { line: "搭乗前にVisit Japan WebのQRコードを作成（入国審査＋税関）。", esim: "日本eSIM 5Gデータ（Airalo / Holafly・10〜20%提携）" },
-    HND: { line: "搭乗前にVisit Japan WebのQRコードを作成（入国審査＋税関）。", esim: "日本eSIM 5Gデータ（Airalo / Holafly・10〜20%提携）" },
-    KIX: { line: "搭乗前にVisit Japan WebのQRコードを作成（入国審査＋税関）。", esim: "日本eSIM 5Gデータ（Airalo / Holafly・10〜20%提携）" },
-    FUK: { line: "搭乗前にVisit Japan WebのQRコードを作成（入国審査＋税関）。", esim: "日本eSIM 5Gデータ（Airalo / Holafly・10〜20%提携）" },
-    TPE: { line: "台湾オンライン到着カードを提出し、5,000 NTDラッキードローに登録。", esim: "台湾中華電信eSIM（Klook / Airalo・10〜20%提携）" },
-    BKK: { line: "到着3日前までにタイ・デジタル到着カード（TDAC）を記入。", esim: "タイAIS / dtac eSIM（Klook / Airalo・10〜20%提携）" },
-    SIN: { line: "到着3日前までに無料のSG Arrival Card（MyICAアプリ）を提出。", esim: "シンガポールSingtel / StarHub eSIM（10〜20%提携）" },
-    DAD: { line: "ベトナムeビザ（最長90日）または45日間ビザ免除のパスポート資格を確認。", esim: "ベトナムViettel eSIM（Airalo / Klook・10〜20%提携）" },
-    DPS: { line: "バリ観光税（IDR 150k）を支払い、電子税関申告（ECD）QRを作成。", esim: "インドネシアTelkomsel eSIM（Airalo / Klook・10〜20%提携）" },
-    MEL: { line: "オーストラリアETA（アプリ）を申請し、食品・木製品・薬はABFで必ず申告。", esim: "オーストラリアOptus / Telstra eSIM（Airalo・10〜20%提携）" },
-    SYD: { line: "オーストラリアETA（アプリ）を申請し、食品・木製品・薬はABFで必ず申告。", esim: "オーストラリアOptus / Telstra eSIM（Airalo・10〜20%提携）" },
-    LHR: { line: "搭乗前に英国ETAをオンライン申請（ビザ免除パスポートは必須）。", esim: "英国・ヨーロッパ30日eSIM（Airalo / Holafly・10〜20%提携）" },
-    CDG: { line: "シェンゲンEES / ETIASの要件を確認し、パスポートのスタンプ・スキャンを確認。", esim: "ヨーロッパ周遊eSIM（Airalo / Holafly・10〜20%提携）" },
-    FCO: { line: "シェンゲンEES / ETIASの要件を確認し、市内交通では持ち物に注意。", esim: "ヨーロッパ周遊eSIM（Airalo / Holafly・10〜20%提携）" },
-    BCN: { line: "シェンゲンEES / ETIASの要件を確認し、公式アエロバス/R2ルートを利用。", esim: "ヨーロッパ周遊eSIM（Airalo / Holafly・10〜20%提携）" },
-    JFK: { line: "チェックイン前に承認済み米国ESTAを確認。JFKの入国審査は60分以上見込む。", esim: "米国T-Mobile / AT&T eSIM（Airalo・10〜20%提携）" },
-    LAX: { line: "チェックイン前に承認済み米国ESTAを確認。TBITの入国審査は60分以上見込む。", esim: "米国T-Mobile / AT&T eSIM（Airalo・10〜20%提携）" },
-    YVR: { line: "搭乗前にカナダeTA（CAD $7）をオンライン申請。ArriveCAN Expressを利用。", esim: "カナダ・北米eSIM（Airalo・10〜20%提携）" }
+    ICN: { line: "K-ETA免除の確認と、搭乗前に韓国e-Arrival Cardをオンラインで記入。", esim: "韓国無制限eSIM・Klookで予約" },
+    GMP: { line: "K-ETA免除の確認と、搭乗前に韓国e-Arrival Cardをオンラインで記入。", esim: "韓国無制限eSIM・Klookで予約" },
+    NRT: { line: "搭乗前にVisit Japan WebのQRコードを作成（入国審査＋税関）。", esim: "日本5G eSIM・Klookで予約" },
+    HND: { line: "搭乗前にVisit Japan WebのQRコードを作成（入国審査＋税関）。", esim: "日本5G eSIM・Klookで予約" },
+    KIX: { line: "搭乗前にVisit Japan WebのQRコードを作成（入国審査＋税関）。", esim: "日本5G eSIM・Klookで予約" },
+    FUK: { line: "搭乗前にVisit Japan WebのQRコードを作成（入国審査＋税関）。", esim: "日本5G eSIM・Klookで予約" },
+    TPE: { line: "台湾オンライン到着カードを提出し、5,000 NTDラッキードローに登録。", esim: "台湾eSIM・Klookで予約" },
+    BKK: { line: "到着3日前までにタイ・デジタル到着カード（TDAC）を記入。", esim: "タイeSIM・Klookで予約" },
+    SIN: { line: "到着3日前までに無料のSG Arrival Card（MyICAアプリ）を提出。", esim: "シンガポールeSIM・Klookで予約" },
+    DAD: { line: "ベトナムeビザ（最長90日）または45日間ビザ免除のパスポート資格を確認。", esim: "ベトナムeSIM・Klookで予約" },
+    DPS: { line: "バリ観光税（IDR 150k）を支払い、電子税関申告（ECD）QRを作成。", esim: "インドネシアeSIM・Klookで予約" },
+    MEL: { line: "オーストラリアETA（アプリ）を申請し、食品・木製品・薬はABFで必ず申告。", esim: "オーストラリアeSIM・Klookで予約" },
+    SYD: { line: "オーストラリアETA（アプリ）を申請し、食品・木製品・薬はABFで必ず申告。", esim: "オーストラリアeSIM・Klookで予約" },
+    LHR: { line: "搭乗前に英国ETAをオンライン申請（ビザ免除パスポートは必須）。", esim: "英国30日eSIM・Klookで予約" },
+    CDG: { line: "シェンゲンEES / ETIASの要件を確認し、パスポートのスタンプ・スキャンを確認。", esim: "ヨーロッパ周遊eSIM・Klookで予約" },
+    FCO: { line: "シェンゲンEES / ETIASの要件を確認し、市内交通では持ち物に注意。", esim: "ヨーロッパ周遊eSIM・Klookで予約" },
+    BCN: { line: "シェンゲンEES / ETIASの要件を確認し、公式アエロバス/R2ルートを利用。", esim: "ヨーロッパ周遊eSIM・Klookで予約" },
+    JFK: { line: "チェックイン前に承認済み米国ESTAを確認。JFKの入国審査は60分以上見込む。", esim: "米国eSIM・Klookで予約" },
+    LAX: { line: "チェックイン前に承認済み米国ESTAを確認。TBITの入国審査は60分以上見込む。", esim: "米国eSIM・Klookで予約" },
+    YVR: { line: "搭乗前にカナダeTA（CAD $7）をオンライン申請。ArriveCAN Expressを利用。", esim: "カナダ・北米eSIM・Klookで予約" }
   }
 };
 
@@ -7999,7 +7947,7 @@ const LOCAL_APP_LINKS = {
   welcomeSuica: "https://www.jreast.co.jp/multi/wsmlp/",
   icoca: "https://www.westjr.co.jp/global/en/howto/icoca/",
   uber: "https://www.uber.com/",
-  klook: "https://www.klook.com/",
+  klook: "https://www.klook.com/?aid=149336",
   easyCard: "https://www.easycard.com.tw/en",
   grab: "https://www.grab.com/",
   bolt: "https://bolt.eu/",
@@ -8021,6 +7969,376 @@ const LOCAL_APP_LINKS = {
   transit: "https://transitapp.com/",
   compass: "https://www.compasscard.ca/"
 };
+
+/* ---- Klook official booking links (partner id aid=149336) ---- */
+const KLOOK_AID = "149336";
+const KLOOK_KTX_URL = "https://www.klook.com/korea-rail/?aid=149336";
+const KLOOK_QUERIES = {
+  "ICN": {
+    "hongdae": {
+      "en": "Incheon Airport AREX ticket",
+      "ko": "인천공항 공항철도 AREX 티켓",
+      "ja": "仁川空港 AREX チケット"
+    },
+    "myeongdong": {
+      "en": "Incheon Airport AREX Express ticket",
+      "ko": "인천공항 AREX 직통열차 티켓",
+      "ja": "仁川空港 AREX 直通列車 チケット"
+    },
+    "yongsan": {
+      "en": "Incheon Airport limousine bus ticket",
+      "ko": "인천공항 리무진 버스 티켓",
+      "ja": "仁川空港 リムジンバス チケット"
+    },
+    "seongsu": {
+      "en": "Seoul airport limousine bus ticket",
+      "ko": "서울 공항 리무진 버스 티켓",
+      "ja": "ソウル 空港リムジンバス チケット"
+    },
+    "gangnam": {
+      "en": "Incheon Airport Gangnam limousine bus",
+      "ko": "인천공항 강남 리무진 버스",
+      "ja": "仁川空港 江南 リムジンバス"
+    },
+    "bundang": {
+      "en": "Incheon Airport private transfer",
+      "ko": "인천공항 프라이빗 공항 픽업",
+      "ja": "仁川空港 プライベート送迎"
+    },
+    "itaewon": {
+      "en": "Incheon Airport limousine bus ticket",
+      "ko": "인천공항 리무진 버스 티켓",
+      "ja": "仁川空港 リムジンバス チケット"
+    },
+    "dongdaemun": {
+      "en": "Incheon Airport limousine bus ticket",
+      "ko": "인천공항 리무진 버스 티켓",
+      "ja": "仁川空港 リムジンバス チケット"
+    },
+    "jamsil": {
+      "en": "Incheon Airport limousine bus ticket",
+      "ko": "인천공항 리무진 버스 티켓",
+      "ja": "仁川空港 リムジンバス チケット"
+    }
+  },
+  "GMP": {
+    "hongdae": {
+      "en": "Korea eSIM T-money",
+      "ko": "한국 eSIM 티머니",
+      "ja": "韓国 eSIM T-money"
+    },
+    "myeongdong": {
+      "en": "Korea eSIM T-money",
+      "ko": "한국 eSIM 티머니",
+      "ja": "韓国 eSIM T-money"
+    },
+    "yongsan": {
+      "en": "Korea eSIM T-money",
+      "ko": "한국 eSIM 티머니",
+      "ja": "韓国 eSIM T-money"
+    },
+    "seongsu": {
+      "en": "Korea eSIM T-money",
+      "ko": "한국 eSIM 티머니",
+      "ja": "韓国 eSIM T-money"
+    },
+    "gangnam": {
+      "en": "Korea eSIM T-money",
+      "ko": "한국 eSIM 티머니",
+      "ja": "韓国 eSIM T-money"
+    },
+    "bundang": {
+      "en": "Korea eSIM T-money",
+      "ko": "한국 eSIM 티머니",
+      "ja": "韓国 eSIM T-money"
+    },
+    "itaewon": {
+      "en": "Korea eSIM T-money",
+      "ko": "한국 eSIM 티머니",
+      "ja": "韓国 eSIM T-money"
+    },
+    "dongdaemun": {
+      "en": "Korea eSIM T-money",
+      "ko": "한국 eSIM 티머니",
+      "ja": "韓国 eSIM T-money"
+    },
+    "jamsil": {
+      "en": "Lotte World ticket",
+      "ko": "롯데월드 입장권",
+      "ja": "ロッテワールド チケット"
+    }
+  },
+  "NRT": {
+    "shinjuku": {
+      "en": "Keisei Skyliner ticket",
+      "ko": "게이세이 스카이라이너 티켓",
+      "ja": "京成スカイライナー チケット"
+    },
+    "tokyo": {
+      "en": "Narita Express ticket",
+      "ko": "나리타 익스프레스 티켓",
+      "ja": "成田エクスプレス チケット"
+    },
+    "shibuya": {
+      "en": "Keisei Skyliner ticket",
+      "ko": "게이세이 스카이라이너 티켓",
+      "ja": "京成スカイライナー チケット"
+    },
+    "ueno": {
+      "en": "Keisei Skyliner ticket",
+      "ko": "게이세이 스카이라이너 티켓",
+      "ja": "京成スカイライナー チケット"
+    }
+  },
+  "HND": {
+    "shinjuku": {
+      "en": "Haneda Airport limousine bus ticket",
+      "ko": "하네다공항 리무진 버스 티켓",
+      "ja": "羽田空港 リムジンバス チケット"
+    },
+    "tokyo": {
+      "en": "Tokyo Subway Ticket",
+      "ko": "도쿄 지하철 티켓",
+      "ja": "東京メトロ 24時間券"
+    }
+  },
+  "KIX": {
+    "namba": {
+      "en": "Nankai Rapi:t ticket",
+      "ko": "난카이 라피트 티켓",
+      "ja": "南海ラピート チケット"
+    },
+    "umeda": {
+      "en": "JR Haruka ICOCA",
+      "ko": "JR 하루카 ICOCA",
+      "ja": "JR はるか ICOCA"
+    }
+  },
+  "FUK": {
+    "hakata": {
+      "en": "JR Kyushu rail pass",
+      "ko": "JR 큐슈 레일 패스",
+      "ja": "JR九州レールパス"
+    },
+    "tenjin": {
+      "en": "Fukuoka subway pass",
+      "ko": "후쿠오카 지하철 패스",
+      "ja": "福岡 地下鉄 1日乗車券"
+    }
+  },
+  "MEL": {
+    "cbd": {
+      "en": "Melbourne SkyBus ticket",
+      "ko": "멜버른 스카이버스 티켓",
+      "ja": "メルボルン スカイバス チケット"
+    },
+    "stkilda": {
+      "en": "Melbourne SkyBus ticket",
+      "ko": "멜버른 스카이버스 티켓",
+      "ja": "メルボルン スカイバス チケット"
+    }
+  },
+  "SYD": {
+    "cbd": {
+      "en": "Sydney attraction pass",
+      "ko": "시드니 어트랙션 패스",
+      "ja": "シドニー 観光パス"
+    },
+    "bondi": {
+      "en": "Sydney attraction pass",
+      "ko": "시드니 어트랙션 패스",
+      "ja": "シドニー 観光パス"
+    }
+  },
+  "TPE": {
+    "taipei_main": {
+      "en": "Taoyuan Airport MRT EasyCard",
+      "ko": "타오위안 공항 MRT 이지카드",
+      "ja": "桃園空港 MRT 悠遊カード"
+    },
+    "taipei101": {
+      "en": "Taipei MRT pass",
+      "ko": "타이베이 MRT 패스",
+      "ja": "台北 MRT パス"
+    }
+  },
+  "BKK": {
+    "siam": {
+      "en": "Bangkok airport transfer",
+      "ko": "방콕 공항 픽업",
+      "ja": "バンコク 空港送迎"
+    },
+    "khaosan": {
+      "en": "Bangkok airport transfer",
+      "ko": "방콕 공항 픽업",
+      "ja": "バンコク 空港送迎"
+    }
+  },
+  "SIN": {
+    "marina": {
+      "en": "Singapore Tourist Pass",
+      "ko": "싱가포르 관광 패스",
+      "ja": "シンガポール 観光パス"
+    },
+    "orchard": {
+      "en": "Singapore eSIM",
+      "ko": "싱가포르 eSIM",
+      "ja": "シンガポール eSIM"
+    }
+  },
+  "LHR": {
+    "central": {
+      "en": "Heathrow Express ticket",
+      "ko": "히스로 익스프레스 티켓",
+      "ja": "ヒースロー・エクスプレス チケット"
+    },
+    "paddington": {
+      "en": "Heathrow Express ticket",
+      "ko": "히스로 익스프레스 티켓",
+      "ja": "ヒースロー・エクスプレス チケット"
+    }
+  },
+  "CDG": {
+    "central": {
+      "en": "Paris airport transfer",
+      "ko": "파리 공항 픽업",
+      "ja": "パリ 空港送迎"
+    },
+    "leftbank": {
+      "en": "Paris museum pass",
+      "ko": "파리 뮤지엄 패스",
+      "ja": "パリ ミュージアムパス"
+    }
+  },
+  "DAD": {
+    "mykhe": {
+      "en": "Da Nang airport transfer",
+      "ko": "다낭 공항 픽업",
+      "ja": "ダナン 空港送迎"
+    },
+    "hoian": {
+      "en": "Da Nang Hoi An private car",
+      "ko": "다낭 호이안 프라이빗 차량",
+      "ja": "ダナン ホイアン 専用車"
+    }
+  },
+  "DPS": {
+    "canggu": {
+      "en": "Bali airport transfer",
+      "ko": "발리 공항 픽업",
+      "ja": "バリ 空港送迎"
+    },
+    "ubud": {
+      "en": "Bali airport transfer",
+      "ko": "발리 공항 픽업",
+      "ja": "バリ 空港送迎"
+    }
+  },
+  "FCO": {
+    "termini": {
+      "en": "Leonardo Express ticket",
+      "ko": "레오나르도 익스프레스 티켓",
+      "ja": "レオナルド・エクスプレス チケット"
+    }
+  },
+  "BCN": {
+    "catalunya": {
+      "en": "Aerobus Barcelona ticket",
+      "ko": "바르셀로나 에어로버스 티켓",
+      "ja": "バルセロナ エアロバス チケット"
+    }
+  },
+  "JFK": {
+    "manhattan": {
+      "en": "JFK airport transfer",
+      "ko": "JFK 공항 픽업",
+      "ja": "JFK 空港送迎"
+    }
+  },
+  "LAX": {
+    "downtown": {
+      "en": "Los Angeles airport transfer",
+      "ko": "LA 공항 픽업",
+      "ja": "LA 空港送迎"
+    },
+    "hollywood": {
+      "en": "Los Angeles airport transfer",
+      "ko": "LA 공항 픽업",
+      "ja": "LA 空港送迎"
+    }
+  },
+  "YVR": {
+    "downtown": {
+      "en": "Vancouver attraction pass",
+      "ko": "밴쿠버 어트랙션 패스",
+      "ja": "バンクーバー 観光パス"
+    }
+  }
+};
+const KLOOK_ESIM_QUERIES = {
+  "en": {
+    "KR": "Korea eSIM",
+    "JP": "Japan eSIM",
+    "TW": "Taiwan eSIM",
+    "TH": "Thailand eSIM",
+    "SG": "Singapore eSIM",
+    "VN": "Vietnam eSIM",
+    "ID": "Indonesia eSIM",
+    "AU": "Australia eSIM",
+    "GB": "UK eSIM",
+    "EU": "Europe eSIM",
+    "US": "USA eSIM",
+    "CA": "Canada eSIM"
+  },
+  "ko": {
+    "KR": "한국 eSIM",
+    "JP": "일본 eSIM",
+    "TW": "대만 eSIM",
+    "TH": "태국 eSIM",
+    "SG": "싱가포르 eSIM",
+    "VN": "베트남 eSIM",
+    "ID": "인도네시아 eSIM",
+    "AU": "호주 eSIM",
+    "GB": "영국 eSIM",
+    "EU": "유럽 eSIM",
+    "US": "미국 eSIM",
+    "CA": "캐나다 eSIM"
+  },
+  "ja": {
+    "KR": "韓国 eSIM",
+    "JP": "日本 eSIM",
+    "TW": "台湾 eSIM",
+    "TH": "タイ eSIM",
+    "SG": "シンガポール eSIM",
+    "VN": "ベトナム eSIM",
+    "ID": "インドネシア eSIM",
+    "AU": "オーストラリア eSIM",
+    "GB": "イギリス eSIM",
+    "EU": "ヨーロッパ eSIM",
+    "US": "アメリカ eSIM",
+    "CA": "カナダ eSIM"
+  }
+};
+const KLOOK_EU_COUNTRIES = { FR: 1, IT: 1, ES: 1 };
+function klookSearchUrl(query) {
+  return "https://www.klook.com/search/?query=" + encodeURIComponent(query) + "&aid=" + KLOOK_AID;
+}
+function klookZoneUrl(apCode, zoneKey) {
+  const row = KLOOK_QUERIES[apCode] && KLOOK_QUERIES[apCode][zoneKey];
+  const query = row ? (row[state.lang] || row.en) : (airportLabel(apCode) + " airport transfer");
+  return klookSearchUrl(query);
+}
+function klookEsimUrl(apCode) {
+  const cc = AIRPORT_COUNTRY[apCode] || "";
+  const key = KLOOK_EU_COUNTRIES[cc] ? "EU" : cc;
+  const dict = KLOOK_ESIM_QUERIES[state.lang] || KLOOK_ESIM_QUERIES.en;
+  const query = dict[key] || KLOOK_ESIM_QUERIES.en[key] || "eSIM";
+  return klookSearchUrl(query);
+}
+function attrUrl(u) {
+  return String(u).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+}
+
 
 // Each country lists 3-5 essentials; items with `ap` only show at those airports (e.g. PTV in Melbourne, Opal in Sydney).
 const COUNTRY_LOCAL_APPS = {
@@ -8058,7 +8376,8 @@ function renderLocalApps() {
   const chips = items.map(item => {
     const key = typeof item === "string" ? item : item.key;
     const href = String(LOCAL_APP_LINKS[key] || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-    return `<a class="local-app-chip" href="${href}" target="_blank" rel="noopener">${t("app_" + key)}</a>`;
+    const rel = key === "klook" ? "noopener sponsored" : "noopener";
+    return `<a class="local-app-chip" href="${href}" target="_blank" rel="${rel}">${t("app_" + key)}</a>`;
   }).join("");
   el.hidden = false;
   el.innerHTML = `
@@ -8192,6 +8511,7 @@ function render() {
 
   const ride = RIDE_APPS[state.airport];
   const rideName = ride.label.replace(/^Open\s+/, "");
+  const klookUrlAttr = attrUrl(klookZoneUrl(state.airport, state.zone));
 
   const taxiCardHtml = !showTaxiCard ? "" : `
     <div class="card route-card" data-mode="taxi">
@@ -8214,7 +8534,7 @@ function render() {
       ${routeGuideHtml(state.airport, state.zone, "taxi")}
       <div class="btn-row">
         <a class="btn-link" href="${ride.url}" target="_blank" rel="noopener">${t("openRide", rideName)}</a>
-        <button class="cta-btn" style="margin-top:0;" onclick="showToast(t('toastAffiliate'))">${t("bookTicket")}</button>
+        <a class="cta-btn" style="margin-top:0;" href="${klookUrlAttr}" target="_blank" rel="noopener sponsored">${t("bookTicket")}</a>
       </div>
       <p class="cta-note">${t("rideNote")}</p>
     </div>`;
@@ -8261,10 +8581,10 @@ function render() {
       ${easyIsTaxi ? `
       <div class="btn-row">
         <a class="btn-link" href="${ride.url}" target="_blank" rel="noopener">${t("openRide", rideName)}</a>
-        <button class="cta-btn" style="margin-top:0;" onclick="showToast(t('toastAffiliate'))">${t("bookTicket")}</button>
+        <a class="cta-btn" style="margin-top:0;" href="${klookUrlAttr}" target="_blank" rel="noopener sponsored">${t("bookTicket")}</a>
       </div>
       <p class="cta-note">${t("rideNote")}</p>` : `
-      <button class="cta-btn" type="button" onclick="showToast(t('toastAffiliate'))">${t("bookTicket")}</button>`}
+      <a class="cta-btn" href="${klookUrlAttr}" target="_blank" rel="noopener sponsored">${t("bookTicket")}</a>`}
     </div>
     ${taxiCardHtml}
   `;
@@ -8372,7 +8692,7 @@ function render() {
           <p class="kr-surv-text">${convertProse(kg.surv4Text)}</p>
           <div class="kr-surv-links">
             <a class="kr-surv-link kr-surv-link-main" href="https://www.letskorail.com" target="_blank" rel="noopener">${kg.surv4Link}</a>
-            <button class="kr-surv-link" type="button" onclick="showToast(t('toastAffiliate'))">${kg.surv4Aff}</button>
+            <a class="kr-surv-link" href="${KLOOK_KTX_URL}" target="_blank" rel="noopener sponsored">${kg.surv4Aff}</a>
           </div>
         </div>
       </li>
@@ -8394,7 +8714,7 @@ function render() {
   document.getElementById("entryCard").innerHTML = `
     <p class="section-label">${t("preArrival")}</p>
     <p style="margin:0;font-size:14px;line-height:1.5;">${convertProse(ec.line)}</p>
-    <button class="cta-btn" type="button" onclick="showToast(t('toastEsim'))">${ec.esim}</button>
+    <a class="cta-btn" href="${attrUrl(klookEsimUrl(state.airport))}" target="_blank" rel="noopener sponsored">${ec.esim}</a>
     <p class="cta-note">${t("esimNote")}</p>
   `;
 
