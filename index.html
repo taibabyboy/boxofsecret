@@ -751,6 +751,39 @@
   .tl-label { fill: var(--quiet); font-weight: 600; }
   .tl-label-strong { fill: var(--text); }
   .tl-time { fill: var(--quiet); font-weight: 600; }
+  /* ---- Korea transit guide (T-money detail + 3-card comparison) ---- */
+  .kr-guide-head { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 14px; font-weight: 700; line-height: 1.3; }
+  .kr-guide-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .kr-guide-list li { background: var(--fill); border-radius: 12px; padding: 11px 13px; font-size: 13.5px; line-height: 1.5; }
+  .kr-guide-list strong { display: block; font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+  .kr-compare-head { margin: 16px 0 8px; font-size: 14px; font-weight: 700; line-height: 1.35; }
+  .kr-pass-grid { display: grid; gap: 8px; }
+  .kr-pass { background: var(--fill); border-radius: 14px; padding: 12px 13px; min-width: 0; }
+  .kr-pass-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+  .kr-pass-name { font-size: 14px; font-weight: 700; line-height: 1.3; }
+  .kr-pass-tag { display: inline-flex; align-items: center; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--green-bg); color: var(--green); line-height: 1.3; }
+  .kr-pass-price { margin: 6px 0 0; font-size: 13.5px; font-weight: 700; line-height: 1.4; }
+  .kr-pass-body { margin: 5px 0 0; font-size: 13px; line-height: 1.5; color: var(--quiet); }
+  .kr-pass-warn { margin: 8px 0 0; background: var(--amber-bg); color: var(--amber); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; font-weight: 600; line-height: 1.45; }
+  .kr-pass-warn strong { font-weight: 700; }
+  .kr-taxi-note { margin: 12px 0 0; font-size: 12.5px; color: var(--quiet); line-height: 1.45; }
+
+  /* ---- Korea Survival Guide TOP 5 ---- */
+  .kr-surv-sub { margin: -2px 0 10px; font-size: 12px; color: var(--quiet); line-height: 1.45; }
+  .kr-surv-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .kr-surv-item { display: flex; gap: 10px; align-items: flex-start; background: var(--fill); border-radius: 14px; padding: 12px 13px; }
+  .kr-surv-num { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--key); color: var(--on-key); font-size: 12.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .kr-surv-body { min-width: 0; flex: 1; }
+  .kr-surv-title { margin: 0; font-size: 13.5px; font-weight: 700; line-height: 1.35; }
+  .kr-surv-text { margin: 4px 0 0; font-size: 13px; line-height: 1.5; }
+  .kr-phrase { margin-top: 8px; background: var(--card); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; line-height: 1.45; }
+  .kr-phrase-label { display: block; font-size: 11px; font-weight: 700; color: var(--quiet); margin-bottom: 2px; }
+  .kr-phrase-text { display: block; font-weight: 700; }
+  .kr-phrase-gloss { display: block; margin-top: 2px; color: var(--quiet); }
+  .kr-surv-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .kr-surv-link { appearance: none; border: none; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; padding: 0 12px; border-radius: 999px; background: var(--card); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; line-height: 1.2; }
+  .kr-surv-link-main { background: var(--key); color: var(--on-key); }
+  .kr-surv-link:active { transform: scale(.97); }
 </style>
 </head>
 <body>
@@ -886,6 +919,7 @@
 
   <section class="tab-panel" id="panel-pre" data-tab="pre" role="tabpanel" aria-labelledby="tab-pre">
     <div class="card" id="entryCard"></div>
+    <div class="card" id="krSurvival" hidden></div>
     <div class="card" style="text-align:center;">
       <p class="section-label" style="margin-bottom:8px;" data-i18n="somethingChanged">Something Changed?</p>
       <button class="chip chip-sm" id="reportBtn" type="button" style="color:var(--quiet);" data-i18n="reportBtn">Report Outdated Price / Time</button>
@@ -2243,7 +2277,7 @@ function fmtPlainWithConv(localSym, amount) {
   return `${local} (≈ ${fmtMoney(state.cur, conv)})`;
 }
 
-const PROSE_MONEY_RE = /(CAD\s?\$|US\$|A\$|C\$|NT\$|S\$|IDR\s?|Rp\.?|₩|¥|฿|₫|£|€|\$)\s?(\d[\d,]*(?:\.\d+)?)\s?([kK])?(?:\s?[–\-~]\s?(\d[\d,]*(?:\.\d+)?)\s?([kK])?)?(\+)?/g;
+const PROSE_MONEY_RE = /(CAD\s?\$|US\$|A\$|C\$|NT\$|S\$|IDR\s?|Rp\.?|₩|¥|฿|₫|£|€|\$)\s?(\d(?:[\d,]*\d)?(?:\.\d+)?)(?:\s?([kK]))?(?:\s?[–\-~]\s?(\d(?:[\d,]*\d)?(?:\.\d+)?)(?:\s?([kK]))?)?(\+)?/g;
 
 function proseCode(sym) {
   const k = sym.replace(/\s+/g, "").replace(/\.$/, "");
@@ -6649,6 +6683,143 @@ const CARD_TIPS_I18N = {
   }
 };
 
+/* ---- Korea-only transit guide (T-money detail + 3-card comparison) & Survival Guide TOP 5 ---- */
+const KR_AIRPORTS = ["ICN", "GMP"];
+
+const KR_GUIDE_I18N = {
+  en: {
+    tmoneyHead: "T-money: Practical Guide",
+    buyTitle: "Buy & top up",
+    buyText: "Buy at airport convenience stores (GS25 · CU · 7-Eleven) or station vending machines. Card cost ₩3,000–5,000, and one card per person is required. Top-ups are KRW cash by default — withdraw at least ₩20,000–30,000 from an airport Global ATM.",
+    tapTitle: "Tap on AND off the bus",
+    tapText: "Tap your card when boarding and again when getting off. If you skip the exit tap, your transfer discount disappears and the base fare is charged again the next time you board.",
+    compareHead: "At a Glance: T-money vs Climate Card vs WOWPASS",
+    passTmoneyName: "T-money",
+    passTmoneyTag: "Best: 1–2 rides/day · outside Seoul",
+    passTmoneyPrice: "Card ₩3,000–5,000 · usable nationwide",
+    passTmoneyBody: "Nationwide subway, buses, taxis and convenience stores. Recommended if you ride 1–2 times a day or travel outside Seoul (Incheon, Suwon, Busan, etc.).",
+    passClimateName: "Climate Card (Short-Term Pass)",
+    passClimateTag: "Best: 4+ rides/day in Seoul",
+    passClimatePrice: "1-day ₩5,000 / 7-day ₩20,000 (+ ₩3,000 card)",
+    passClimateBody: "Unlimited Seoul subway & buses for the pass period. Worth it if you take 4 or more rides a day within Seoul.",
+    passClimateWarn: "Activated at 9 PM, day 1 still ends at the ~4 AM first train. AREX from Incheon Airport, Shinbundang Line, GTX and regional express buses are not covered.",
+    passWowName: "WOWPASS",
+    passWowTag: "FX exchange + prepaid card",
+    passWowPrice: "Top up foreign cash at airport kiosks",
+    passWowBody: "A visitor prepaid card: exchange foreign cash into KRW at airport kiosks, then use one card for shopping, dining and transit.",
+    passWowWarn: "The shopping balance and the T-money transit balance are separate. Exchanging at the airport kiosk alone won't get you through the gate — transfer to the transit balance via the app's NFC transfer or top up at a convenience store with cash.",
+    warnLabel: "Caution:",
+    taxiNote: "🚕 Taxi app: Uber (accepts foreign cards) or KakaoT.",
+    survTitle: "Korea Survival Guide — Top 5",
+    survSub: "The top 5 real traveler pain points from Reddit r/koreatravel",
+    surv1Title: "Subway: opposite-platform gates & exit numbers",
+    surv1Text: "At many stations the two directions split before the ticket gates, and the exit number matters. In KakaoMap, check the direction (next station name) and the exit number before you go down.",
+    surv2Title: "Kiosk foreign-card declines & Korean phone verification",
+    surv2Text: "If your foreign card fails at an unmanned kiosk, ask to pay at the counter. Queues, delivery and ordering often need a Korean phone number — use foreigner-friendly apps such as CatchTable Global and Shuttle.",
+    surv3Title: "KakaoT: the driver can't call you (data-only eSIM)",
+    surv3Text: "With a data-only eSIM you can't answer the driver's call. Drop the pickup pin precisely, and keep a short phrase ready to show or message the driver.",
+    surv3PhraseLabel: "Show the driver (Korean)",
+    surv3Phrase: "기사님, 전화 연결이 안 돼요. 표시된 픽업 위치에 있습니다.",
+    surv3PhraseGloss: "“I can't take calls — I'm at the pickup pin.”",
+    surv4Title: "KTX weekend sellouts & booking",
+    surv4Text: "Weekend KTX trains sell out early. Book ahead on the official English site (letskorail.com), or use a KTX booking slot such as Klook.",
+    surv4Link: "letskorail.com (official, EN)",
+    surv4Aff: "Klook KTX (affiliate)",
+    surv5Title: "Cash buffer for traditional markets & street stalls",
+    surv5Text: "Cards work almost everywhere, but keep about ₩100,000 in cash for 4 days (₩25,000 a day) for traditional markets, street food and T-money top-ups."
+  },
+  ko: {
+    tmoneyHead: "티머니 실전 가이드",
+    buyTitle: "구매 · 충전",
+    buyText: "공항 편의점(GS25 · CU · 세븐일레븐)이나 역 자판기에서 구매. 카드값 ₩3,000~5,000, 1인 1카드 필수. 충전은 원화 현금이 기본이니 공항 Global ATM에서 최소 ₩20,000~30,000은 인출해 두세요.",
+    tapTitle: "버스 승·하차 태그 필수",
+    tapText: "버스에 탈 때와 내릴 때 모두 태그하세요. 내릴 때 안 찍으면 환승 할인이 사라지고, 다음 탑승 때 기본요금이 다시 붙습니다.",
+    compareHead: "한눈에 비교: 티머니 vs 기후동행카드 vs 와우패스",
+    passTmoneyName: "티머니 (T-money)",
+    passTmoneyTag: "추천: 하루 1~2회 · 서울 밖",
+    passTmoneyPrice: "카드값 ₩3,000~5,000 · 전국 사용",
+    passTmoneyBody: "전국 지하철·버스·택시·편의점에서 사용 가능. 하루 1~2회 정도 타거나 서울 밖(인천·수원·부산 등)으로 이동한다면 가장 무난해요.",
+    passClimateName: "기후동행카드 (단기권)",
+    passClimateTag: "추천: 하루 4회 이상 서울 내",
+    passClimatePrice: "1일 ₩5,000 / 7일 ₩20,000 (+ 카드값 ₩3,000)",
+    passClimateBody: "서울 지하철·버스를 무제한으로 타는 단기권. 하루 4회 이상 서울 안에서 이동하면 이득이에요.",
+    passClimateWarn: "밤 9시에 켜도 새벽 4시 첫차에 1일차가 종료돼요. 인천공항 출발 AREX, 신분당선, GTX, 광역버스는 제외.",
+    passWowName: "와우패스 (WOWPASS)",
+    passWowTag: "외화 환전 + 결제",
+    passWowPrice: "공항 키오스크에서 외화 충전",
+    passWowBody: "공항 키오스크에서 외화를 원화로 환전해 충전하는 외국인용 선불카드. 쇼핑·식당 결제와 교통카드를 한 장으로 쓸 수 있어요.",
+    passWowWarn: "쇼핑 잔액과 티머니 교통 잔액이 분리돼 있어요. 공항 키오스크에서 환전만 하고 개찰구에 찍으면 거절됩니다. 앱 NFC로 교통 잔액을 이체하거나 편의점에서 현금으로 충전하세요.",
+    warnLabel: "주의:",
+    taxiNote: "🚕 택시 앱: 우버(해외 카드 지원) 또는 카카오T",
+    survTitle: "한국 여행자 생존 팁 TOP 5",
+    survSub: "레딧 r/koreatravel 실제 여행자 불편 TOP 5",
+    surv1Title: "지하철 반대편 개찰구 & 출구 번호",
+    surv1Text: "개찰구 전부터 방향이 나뉘는 역이 많고, 출구 번호가 중요해요. 카카오맵에서 '방면(다음 역명)'과 '출구 번호'를 먼저 확인하세요.",
+    surv2Title: "키오스크 해외카드 거절 & 한국 번호 인증",
+    surv2Text: "무인 키오스크에서 해외카드 결제가 실패하면 카운터에서 결제하겠다고 말하세요. 식당 줄서기·배달·주문은 한국 번호가 필요하니 캐치테이블 글로벌(CatchTable Global)·셔틀(Shuttle) 같은 외국인용 앱을 활용하세요.",
+    surv3Title: "카카오T 호출 시 전화 불통 (데이터 전용 eSIM)",
+    surv3Text: "데이터 전용 eSIM이면 기사님 전화를 받을 수 없어요. 픽업 핀을 정확히 찍고, 기사님께 보여 주거나 메시지로 보낼 짧은 문구를 준비하세요.",
+    surv3PhraseLabel: "기사님께 한마디",
+    surv3Phrase: "기사님, 전화 연결이 안 돼요. 표시된 픽업 위치에 있습니다.",
+    surv3PhraseGloss: "",
+    surv4Title: "KTX 주말 매진 & 예매",
+    surv4Text: "주말 KTX는 일찍 매진돼요. 영문 공식 사이트(letskorail.com)에서 미리 예매하거나, KTX 예매 슬롯(클룩 제휴)을 이용하세요.",
+    surv4Link: "letskorail.com 영문 공식 예매",
+    surv4Aff: "클룩 KTX (제휴)",
+    surv5Title: "전통시장·노점 현금 버퍼",
+    surv5Text: "카드가 대부분 되지만 전통시장·길거리 음식·티머니 충전용으로 4일 기준 약 ₩100,000(하루 ₩25,000) 정도 현금을 준비하세요."
+  },
+  ja: {
+    tmoneyHead: "T-money 実践ガイド",
+    buyTitle: "購入・チャージ",
+    buyText: "空港のコンビニ（GS25・CU・セブンイレブン）や駅の自販機で購入。カード代 ₩3,000–5,000、1人1枚必須。チャージは₩現金が基本なので、空港のGlobal ATMで最低₩20,000–30,000は引き出しておきましょう。",
+    tapTitle: "バスは乗車・降車タグ必須",
+    tapText: "バスは乗車時と降車時の両方でタッチ。降車時にタッチしないと乗換割引が消え、次の乗車で基本運賃が再加算されます。",
+    compareHead: "ひと目で比較：T-money vs 気候同行カード vs WOWPASS",
+    passTmoneyName: "T-money（ティーマネー）",
+    passTmoneyTag: "おすすめ：1日1〜2回・ソウル圏外",
+    passTmoneyPrice: "カード代 ₩3,000–5,000・全国利用可",
+    passTmoneyBody: "全国の地下鉄・バス・タクシー・コンビニで利用可能。1日1〜2回程度の乗車や、ソウル圏外（仁川・水原・釜山など）への移動ならこれが一番無難。",
+    passClimateName: "気候同行カード（短期券）",
+    passClimateTag: "おすすめ：ソウル市内1日4回以上",
+    passClimatePrice: "1日 ₩5,000 / 7日 ₩20,000（+カード代 ₩3,000）",
+    passClimateBody: "ソウル地下鉄・バスが乗り放題の短期券。ソウル市内を1日4回以上乗るならお得。",
+    passClimateWarn: "21時に有効化しても深夜4時の初電で1日目が終了。仁川空港発のAREX、新盆唐線、GTX、広域バスは対象外。",
+    passWowName: "WOWPASS（ワウパス）",
+    passWowTag: "外貨両替＋プリペイド",
+    passWowPrice: "空港キオスクで外貨チャージ",
+    passWowBody: "空港キオスクで外貨を₩に両替してチャージする外国人向けプリペイドカード。買い物・飲食の支払いと交通カードが1枚で済みます。",
+    passWowWarn: "ショッピング残高とT-money交通残高は別管理。空港キオスクで両替しただけでは改札で拒否されます。アプリのNFCで交通残高へ移すか、コンビニで現金チャージを。",
+    warnLabel: "注意：",
+    taxiNote: "🚕 タクシーアプリ：Uber（海外カードOK）またはカカオT",
+    survTitle: "韓国旅行者サバイバルTIPS TOP 5",
+    survSub: "Reddit r/koreatravel で旅行者が実際に困ったTOP 5",
+    surv1Title: "地下鉄：反対側の改札＆出口番号",
+    surv1Text: "改札前から方面が分かれる駅が多く、出口番号も重要。カカオマップで「方面（次の駅名）」と「出口番号」を先に確認しましょう。",
+    surv2Title: "キオスクの海外カード拒否＆韓国番号認証",
+    surv2Text: "無人キオスクで海外カードの決済が失敗したら、カウンターで支払う旨を伝えましょう。行列・デリバリー・注文には韓国番号が必要なことが多いので、CatchTable GlobalやShuttleなど外国人向けアプリを活用。",
+    surv3Title: "カカオT：電話がつながらない（データ専用eSIM）",
+    surv3Text: "データ専用eSIMだとドライバーの電話に出られません。ピックアップピンを正確に設定し、ドライバーに見せる・送る短いフレーズを用意しましょう。",
+    surv3PhraseLabel: "ドライバーに見せる（韓国語）",
+    surv3Phrase: "기사님, 전화 연결이 안 돼요. 표시된 픽업 위치에 있습니다.",
+    surv3PhraseGloss: "「電話に出られません。ピックアップ位置にいます」",
+    surv4Title: "KTX週末は満席＆予約",
+    surv4Text: "週末のKTXは早く満席になります。英語公式サイト（letskorail.com）で早めに予約するか、KlookなどのKTX予約枠を利用しましょう。",
+    surv4Link: "letskorail.com 英語公式予約",
+    surv4Aff: "Klook KTX（提携）",
+    surv5Title: "伝統市場・屋台用の現金バッファー",
+    surv5Text: "カードはほぼ使えますが、伝統市場・屋台・T-moneyチャージ用に4日分で約₩100,000（1日₩25,000）の現金を用意しておきましょう。"
+  }
+};
+
+function isKoreaAirport(apCode) {
+  return KR_AIRPORTS.indexOf(apCode) !== -1;
+}
+
+function krGuideFor() {
+  return KR_GUIDE_I18N[state.lang] || KR_GUIDE_I18N.en;
+}
+
 const ENTRY_I18N = {
   ko: {
     ICN: { line: "K-ETA 면제 여부 확인 & 입국 전 온라인으로 한국 전자입국신고서 작성.", esim: "한국 무제한 eSIM (Airalo / Klook · 10–20% 제휴)" },
@@ -7749,13 +7920,105 @@ function render() {
     <p style="margin:0;font-size:14px;line-height:1.55;">${convertProse(luggageText)}</p>
   `;
 
+  const isKr = isKoreaAirport(state.airport);
+  const kg = krGuideFor();
   const tips = cardTipsFor(state.airport);
-  document.getElementById("cardSetup").innerHTML = `
+  document.getElementById("cardSetup").innerHTML = isKr
+    ? `
+    <p class="section-label">${t("transitCard")}</p>
+    <div class="kr-guide" data-kr-guide="tmoney">
+      <p class="kr-guide-head"><span aria-hidden="true">💳</span> ${kg.tmoneyHead}</p>
+      <ul class="kr-guide-list">
+        <li><strong>${kg.buyTitle}</strong>${convertProse(kg.buyText)}</li>
+        <li><strong>${kg.tapTitle}</strong>${convertProse(kg.tapText)}</li>
+      </ul>
+      <p class="kr-compare-head">${kg.compareHead}</p>
+      <div class="kr-pass-grid">
+        <article class="kr-pass" data-pass="tmoney">
+          <div class="kr-pass-top"><span class="kr-pass-name">${kg.passTmoneyName}</span><span class="kr-pass-tag">${kg.passTmoneyTag}</span></div>
+          <p class="kr-pass-price">${convertProse(kg.passTmoneyPrice)}</p>
+          <p class="kr-pass-body">${convertProse(kg.passTmoneyBody)}</p>
+        </article>
+        <article class="kr-pass" data-pass="climate">
+          <div class="kr-pass-top"><span class="kr-pass-name">${kg.passClimateName}</span><span class="kr-pass-tag">${kg.passClimateTag}</span></div>
+          <p class="kr-pass-price">${convertProse(kg.passClimatePrice)}</p>
+          <p class="kr-pass-body">${convertProse(kg.passClimateBody)}</p>
+          <p class="kr-pass-warn"><strong>⚠️ ${kg.warnLabel}</strong> ${convertProse(kg.passClimateWarn)}</p>
+        </article>
+        <article class="kr-pass" data-pass="wowpass">
+          <div class="kr-pass-top"><span class="kr-pass-name">${kg.passWowName}</span><span class="kr-pass-tag">${kg.passWowTag}</span></div>
+          <p class="kr-pass-price">${convertProse(kg.passWowPrice)}</p>
+          <p class="kr-pass-body">${convertProse(kg.passWowBody)}</p>
+          <p class="kr-pass-warn"><strong>⚠️ ${kg.warnLabel}</strong> ${convertProse(kg.passWowWarn)}</p>
+        </article>
+      </div>
+      <p class="kr-taxi-note">${convertProse(kg.taxiNote)}</p>
+    </div>
+  `
+    : `
     <p class="section-label">${t("transitCard")}</p>
     <ul class="list-items">
       ${tips.map(c => `<li><strong>${c.title}</strong>${convertProse(c.text)}</li>`).join("")}
     </ul>
   `;
+
+  const krSurv = document.getElementById("krSurvival");
+  if (isKr) {
+    krSurv.hidden = false;
+    krSurv.innerHTML = `
+    <p class="section-label">${kg.survTitle}</p>
+    <p class="kr-surv-sub">${kg.survSub}</p>
+    <ol class="kr-surv-list" data-kr-survival="top5">
+      <li class="kr-surv-item">
+        <span class="kr-surv-num" aria-hidden="true">1</span>
+        <div class="kr-surv-body">
+          <h3 class="kr-surv-title">${kg.surv1Title}</h3>
+          <p class="kr-surv-text">${convertProse(kg.surv1Text)}</p>
+        </div>
+      </li>
+      <li class="kr-surv-item">
+        <span class="kr-surv-num" aria-hidden="true">2</span>
+        <div class="kr-surv-body">
+          <h3 class="kr-surv-title">${kg.surv2Title}</h3>
+          <p class="kr-surv-text">${convertProse(kg.surv2Text)}</p>
+        </div>
+      </li>
+      <li class="kr-surv-item">
+        <span class="kr-surv-num" aria-hidden="true">3</span>
+        <div class="kr-surv-body">
+          <h3 class="kr-surv-title">${kg.surv3Title}</h3>
+          <p class="kr-surv-text">${convertProse(kg.surv3Text)}</p>
+          <div class="kr-phrase">
+            <span class="kr-phrase-label">${kg.surv3PhraseLabel}</span>
+            <span class="kr-phrase-text">${kg.surv3Phrase}</span>
+            ${kg.surv3PhraseGloss ? `<span class="kr-phrase-gloss">${kg.surv3PhraseGloss}</span>` : ""}
+          </div>
+        </div>
+      </li>
+      <li class="kr-surv-item">
+        <span class="kr-surv-num" aria-hidden="true">4</span>
+        <div class="kr-surv-body">
+          <h3 class="kr-surv-title">${kg.surv4Title}</h3>
+          <p class="kr-surv-text">${convertProse(kg.surv4Text)}</p>
+          <div class="kr-surv-links">
+            <a class="kr-surv-link kr-surv-link-main" href="https://www.letskorail.com" target="_blank" rel="noopener">${kg.surv4Link}</a>
+            <button class="kr-surv-link" type="button" onclick="showToast(t('toastAffiliate'))">${kg.surv4Aff}</button>
+          </div>
+        </div>
+      </li>
+      <li class="kr-surv-item">
+        <span class="kr-surv-num" aria-hidden="true">5</span>
+        <div class="kr-surv-body">
+          <h3 class="kr-surv-title">${kg.surv5Title}</h3>
+          <p class="kr-surv-text">${convertProse(kg.surv5Text)}</p>
+        </div>
+      </li>
+    </ol>
+  `;
+  } else {
+    krSurv.hidden = true;
+    krSurv.innerHTML = "";
+  }
 
   const ec = entryFor(state.airport);
   document.getElementById("entryCard").innerHTML = `
