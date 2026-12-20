@@ -230,6 +230,90 @@
     line-height: 1.5;
     color: var(--quiet);
   }
+  .howto { margin-top: 12px; }
+  .howto-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    appearance: none;
+    border: none;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 120ms ease-out;
+  }
+  .howto-toggle:active { transform: scale(.985); }
+  .howto-toggle:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .howto-title { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+  .howto-chev {
+    flex: none;
+    font-size: 13px;
+    line-height: 1;
+    color: var(--quiet);
+    transition: transform 200ms ease;
+  }
+  .howto.open .howto-chev { transform: rotate(180deg); }
+  .howto-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 240ms ease;
+  }
+  .howto-inner { overflow: hidden; min-height: 0; }
+  .howto.open .howto-panel { grid-template-rows: 1fr; }
+  .howto-steps {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .howto-steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .step-num {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: var(--key);
+    color: var(--on-key);
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .step-txt { min-width: 0; }
+  .step-txt strong {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    color: var(--quiet);
+    margin-bottom: 1px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .howto-panel { transition: none; }
+    .howto-chev { transition: none; }
+  }
   .cta-btn {
     margin-top: 12px;
     width: 100%;
@@ -1421,7 +1505,8 @@ const I18N = {
     luggageDefaultKr: "T-Luggage staffed storage (09:00–22:00, from ₩2,700/3h) at Seoul Stn, Hongik Univ., Myeongdong, Gangnam, Jamsil & Gimpo Airport; T-Locker coin lockers at most stations.",
     luggageDefaultOther: "Station coin lockers available at major hubs; use Bounce / ecbo cloak apps to reserve shop storage near hotels.",
     shareSummary: (ap, zone, pax, cheapName, cheapFare, easyName, easyFare) => `[${ap} → ${zone} (${pax} pax)] Cheapest: ${cheapName} (${cheapFare}) · Easiest: ${easyName} (${easyFare})`,
-    openRide: (name) => `Open ${name}`
+    openRide: (name) => `Open ${name}`,
+    howToRide: (n) => `How to ride (${n} steps)`
   },
   ko: {
     pageTitle: "공항 → 시내 치트시트",
@@ -1494,7 +1579,8 @@ const I18N = {
     luggageDefaultKr: "서울역·홍대입구·명동·강남·잠실·김포공항의 T-Luggage 유인 보관 (09:00–22:00, 3시간 ₩2,700부터); 대부분 역에 T-Locker 코인락커.",
     luggageDefaultOther: "주요 허브역에 코인락커 있음; 호텔 근처 상점 보관은 Bounce / ecbo cloak 앱으로 예약.",
     shareSummary: (ap, zone, pax, cheapName, cheapFare, easyName, easyFare) => `[${ap} → ${zone} (${pax}명)] 최저가: ${cheapName} (${cheapFare}) · 가장 쉬움: ${easyName} (${easyFare})`,
-    openRide: (name) => `${name} 열기`
+    openRide: (name) => `${name} 열기`,
+    howToRide: (n) => `타는 법 자세히 (${n}단계)`
   },
   ja: {
     pageTitle: "空港 → 市内チートシート",
@@ -1567,7 +1653,8 @@ const I18N = {
     luggageDefaultKr: "ソウル駅・弘大入口・明洞・江南・蚕室・金浦空港のT-Luggage有人預かり（09:00–22:00、3時間₩2,700〜）。ほとんどの駅にT-Lockerコインロッカーあり。",
     luggageDefaultOther: "主要駅にコインロッカーあり。ホテル近くの店舗預かりはBounce / ecbo cloakアプリで予約。",
     shareSummary: (ap, zone, pax, cheapName, cheapFare, easyName, easyFare) => `[${ap} → ${zone}（${pax}人）] 最安: ${cheapName} (${cheapFare}) · 一番楽: ${easyName} (${easyFare})`,
-    openRide: (name) => `${name}を開く`
+    openRide: (name) => `${name}を開く`,
+    howToRide: (n) => `乗り方・行き方 (${n}ステップ)`
   }
 };
 
@@ -1649,6 +1736,53 @@ function localizedZone(apCode, zoneKey) {
 
 function cardTipsFor(apCode) {
   return (CARD_TIPS_I18N[state.lang] && CARD_TIPS_I18N[state.lang][apCode]) || DATA[apCode].cardTips;
+}
+
+const openGuides = new Set();
+
+function stepsFor(apCode, zoneKey, kind) {
+  const byLang = ROUTE_STEPS[state.lang] || ROUTE_STEPS.en;
+  const node = byLang && byLang[apCode] && byLang[apCode][zoneKey];
+  const arr = node && node[kind];
+  return Array.isArray(arr) && arr.length ? arr : null;
+}
+
+function routeGuideHtml(apCode, zoneKey, kind) {
+  const steps = stepsFor(apCode, zoneKey, kind);
+  if (!steps) return "";
+  const key = `${apCode}:${zoneKey}:${kind}`;
+  const open = openGuides.has(key);
+  const labels = STEP_LABELS[state.lang] || STEP_LABELS.en;
+  const panelId = `howto-${kind}`;
+  return `
+    <div class="howto${open ? " open" : ""}" data-key="${key}">
+      <button class="howto-toggle" type="button" aria-expanded="${open ? "true" : "false"}" aria-controls="${panelId}" onclick="toggleHowto(this)">
+        <span class="howto-title"><span aria-hidden="true">📍</span> ${t("howToRide", steps.length)}</span>
+        <span class="howto-chev" aria-hidden="true">▾</span>
+      </button>
+      <div class="howto-panel" id="${panelId}" aria-hidden="${open ? "false" : "true"}">
+        <div class="howto-inner">
+          <ol class="howto-steps">
+            ${steps.map((s, i) => `<li><span class="step-num" aria-hidden="true">${i + 1}</span><div class="step-txt"><strong>${labels[i] || ""}</strong><span>${s}</span></div></li>`).join("")}
+          </ol>
+        </div>
+      </div>
+    </div>`;
+}
+
+function toggleHowto(btn) {
+  const wrap = btn.closest(".howto");
+  if (!wrap) return;
+  const open = !wrap.classList.contains("open");
+  const key = wrap.dataset.key;
+  const panel = wrap.querySelector(".howto-panel");
+  wrap.classList.toggle("open", open);
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+  if (panel) panel.setAttribute("aria-hidden", open ? "false" : "true");
+  if (key) {
+    if (open) openGuides.add(key);
+    else openGuides.delete(key);
+  }
 }
 
 function entryFor(apCode) {
@@ -2650,6 +2784,3276 @@ ZONE_I18N.ja = {
   }
 };
 
+const STEP_LABELS = {
+  "en": [
+    "Where to board",
+    "Line / bus & direction",
+    "Transfer & ride",
+    "Get off & exit"
+  ],
+  "ko": [
+    "공항에서 탑승",
+    "노선·버스와 방향",
+    "환승·이동 시간",
+    "하차·출구"
+  ],
+  "ja": [
+    "空港で乗車",
+    "路線・バスと方面",
+    "乗換・所要時間",
+    "下車・出口"
+  ]
+};
+
+const ROUTE_STEPS = {
+  "en": {
+    "ICN": {
+      "hongdae": {
+        "cheap": [
+          "T1 or T2 B1F AREX station (Transportation Center) — buy a T-money card at CU/GS25 or tap your contactless card.",
+          "Board the AREX All-Stop Train toward Seoul Station (not the Express — it skips Gimpo Airport & Hongik Univ.).",
+          "Direct, no transfer — ~53 min.",
+          "Get off at Hongik Univ. Stn, Exit 9 → Hongdae main street. For Sinchon: Line 2 one stop or a 5-min taxi."
+        ],
+        "easy": [
+          "T1: 1F Arrivals bus stop 6A-1 · T2: B1 Transportation Center platform 30 — buy a ticket at the kiosk/counter or tap T-money on board.",
+          "Board Airport Limousine 6002 toward Hongdae · Sinchon (the driver loads heavy bags).",
+          "Direct, no transfer — ~65 min.",
+          "Get off at the Hongik Univ. / Sinchon stop right on the main street → walk to your hotel."
+        ],
+        "taxi": [
+          "T1 or T2 1F Arrivals — follow the 'Taxi' signs to the official taxi rank, or book Uber / Kakao T to the marked pickup zone.",
+          "Show the driver '홍대입구역 / 신촌' (Hongdae / Sinchon) or set it in the app — meter + tolls.",
+          "Direct, no transfer — ~55 min.",
+          "Drop right at your hotel door in Hongdae / Sinchon."
+        ]
+      },
+      "myeongdong": {
+        "cheap": [
+          "T1 or T2 B1F AREX station — buy T-money at CU/GS25 or tap your contactless card at the gate.",
+          "Board the AREX All-Stop Train toward Seoul Station (Express ₩11,000, 43 min is faster to Seoul Stn with a reserved seat).",
+          "At Seoul Station transfer to Line 4 toward Jinjeop — 2 stops to Myeongdong (~5 min); total ~68 min.",
+          "Get off at Myeongdong Stn, Exits 5–8 → walk to your Myeongdong hotel."
+        ],
+        "easy": [
+          "T1: 1F Arrivals bus stop 5B-2 · T2: B1 Transportation Center platform 28 — buy a ticket at the counter/kiosk or tap T-money on board.",
+          "Board Airport Limousine 6015 toward Myeongdong (stops at the major Myeongdong hotels).",
+          "Direct, no transfer — ~75 min.",
+          "Get off at your Myeongdong hotel stop (Myeongdong Stn / Sejong Hotel area)."
+        ],
+        "taxi": [
+          "T1 or T2 1F Arrivals — official taxi rank outside (follow 'Taxi' signs), or Uber / Kakao T pickup zone.",
+          "Show the driver '명동' (Myeongdong) — meter + tolls.",
+          "Direct, no transfer — ~65 min.",
+          "Drop at your hotel door in Myeongdong."
+        ]
+      },
+      "yongsan": {
+        "cheap": [
+          "T1 or T2 B1F AREX station — tap T-money or your contactless card.",
+          "Board the AREX All-Stop Train toward Seoul Station and get off at Gongdeok (or stay on to Seoul Station).",
+          "Transfer at Gongdeok to the Gyeongui–Jungang Line toward Yongsan · Ichon — 2 stops (~8 min); or at Seoul Station to Line 1 toward Cheonan · Sinchang (1 stop).",
+          "Get off at Yongsan Stn — follow signs to I'Park Mall / Yongsan Station Square or a short taxi to Ichon/Hannam."
+        ],
+        "easy": [
+          "T1: 1F stop 5B-4 (6001) or stop 6 (6030) · T2: B1 platform 29 (6001) or 32 (6030) — buy a ticket or tap T-money.",
+          "Board Airport Limousine 6001 or 6030 toward Yongsan · Ichon · Hannam.",
+          "Direct, no transfer — ~70 min.",
+          "Get off at Yongsan Stn or the Ichon / Hannam hotel stop."
+        ],
+        "taxi": [
+          "T1 or T2 1F Arrivals — official taxi rank outside, or Uber / Kakao T pickup zone.",
+          "Show the driver '용산역 / 이촌 / 한남' (Yongsan / Ichon / Hannam) — meter + tolls.",
+          "Direct, no transfer — ~60 min.",
+          "Drop at your hotel door in Yongsan."
+        ]
+      },
+      "seongsu": {
+        "cheap": [
+          "T1 or T2 B1F AREX station — tap T-money or your contactless card.",
+          "Board the AREX All-Stop Train toward Seoul Station and get off at Hongik Univ.",
+          "Transfer at Hongik Univ. to Line 2 (inner loop toward City Hall · Wangsimni) — direct to Seongsu, ~28 min; total ~85 min.",
+          "Get off at Seongsu Stn, Exit 1 → Seongsu-dong cafe street."
+        ],
+        "easy": [
+          "T1: 1F Arrivals bus stop 6A-2 · T2: B1 Transportation Center platform 25 — buy a ticket or tap T-money.",
+          "Board Airport Limousine 6013 toward Seongsu · Konkuk Univ.",
+          "Direct, no transfer — ~85 min (avoids rush-hour Line 2 crowds with bags).",
+          "Get off at the Seongsu / Konkuk Univ. stop → walk to your hotel."
+        ],
+        "taxi": [
+          "T1 or T2 1F Arrivals — official taxi rank outside, or Uber / Kakao T pickup zone.",
+          "Show the driver '성수역' (Seongsu) — meter + tolls.",
+          "Direct, no transfer — ~70 min.",
+          "Drop at your hotel door in Seongsu."
+        ]
+      },
+      "gangnam": {
+        "cheap": [
+          "T1 or T2 B1F AREX station — tap T-money or your contactless card.",
+          "Board the AREX All-Stop Train toward Seoul Station and get off at Gimpo Int'l Airport.",
+          "Transfer at Gimpo Airport to Line 9 Express toward VHS Medical Center (중앙보훈병원) — ~35 min to Sinnonhyeon; for Gangnam Stn, transfer to Shinbundang Line 1 stop (or a 5-min taxi). Total ~78 min.",
+          "Get off at Sinnonhyeon or Gangnam Stn (Exits 10–12 → Gangnam-daero) → walk to your hotel."
+        ],
+        "easy": [
+          "T1: 1F stop 4A-3 (6009) or 4B-1 (6020) · T2: B1 platform 15 (6009) or 16 (6020) — buy a ticket or tap T-money.",
+          "Board Airport Limousine 6009 or 6020 toward Gangnam.",
+          "Direct, no transfer — ~75 min (much easier than subway stairs with big luggage).",
+          "Get off at your Gangnam / Yeoksam / Express Bus Terminal hotel stop."
+        ],
+        "taxi": [
+          "T1 or T2 1F Arrivals — official taxi rank outside, or Uber / Kakao T pickup zone.",
+          "Show the driver '강남역' (Gangnam) — meter + tolls.",
+          "Direct, no transfer — ~70 min.",
+          "Drop at your hotel door in Gangnam."
+        ]
+      },
+      "bundang": {
+        "cheap": [
+          "T1 or T2 B1F AREX station — tap T-money or your contactless card.",
+          "Board the AREX All-Stop Train toward Seoul Station and get off at Gimpo Int'l Airport.",
+          "Transfer at Gimpo Airport to Line 9 Express toward 중앙보훈병원, get off at Sinnonhyeon, then transfer to Shinbundang Line toward Gwanggyo — get off at Jeongja, then 1–2 stops on Suin–Bundang Line to Seohyeon/Yatap (extra distance fare; Climate Card not accepted). Total ~105 min.",
+          "Get off at Seohyeon or Yatap Stn → follow signs to your hotel."
+        ],
+        "easy": [
+          "T1: 1F Gyeonggi bus stop 9 · T2: B1 Transportation Center platform 39 — reserve on Bustago/TmoneyGO or tap T-money.",
+          "Board Gyeonggi Bus 5300 or 5400 toward Seohyeon · Pangyo · Yatap (reserved seat).",
+          "Direct, no transfer — ~75 min (cheaper than Seoul limousines).",
+          "Get off at your Seohyeon / Pangyo / Yatap stop → walk to your hotel."
+        ],
+        "taxi": [
+          "T1 or T2 1F Arrivals — official taxi rank outside, or Uber / Kakao T pickup zone.",
+          "Show the driver '분당 서현 / 판교 / 야탑' (Bundang) — meter + tolls.",
+          "Direct, no transfer — ~75 min.",
+          "Drop at your hotel door in Bundang."
+        ]
+      },
+      "itaewon": {
+        "cheap": [
+          "T1 or T2 B1F AREX station — tap T-money or your contactless card.",
+          "Board the AREX All-Stop Train toward Seoul Station and get off at Gongdeok.",
+          "Transfer at Gongdeok to Line 6 toward Bonghwasan — ~12 min to Itaewon / Hangangjin; total ~70 min.",
+          "Get off at Itaewon Stn (Exit 1 → Itaewon-ro) or Hangangjin Stn (Exit 2 → Hannam)."
+        ],
+        "easy": [
+          "T1: 1F stop 6 · T2: B1 Transportation Center platform 32 — buy a ticket or tap T-money.",
+          "Board Airport Limousine 6030 toward Itaewon · Hannam.",
+          "Direct, no transfer — ~75 min.",
+          "Get off at the Hamilton Hotel (Itaewon) or Grand Hyatt / Hannam stop."
+        ],
+        "taxi": [
+          "T1 or T2 1F Arrivals — official taxi rank outside, or Uber / Kakao T pickup zone.",
+          "Show the driver '이태원 / 한남동' (Itaewon / Hannam) — meter + tolls.",
+          "Direct, no transfer — ~65 min.",
+          "Drop at your hotel door in Itaewon / Hannam."
+        ]
+      },
+      "dongdaemun": {
+        "cheap": [
+          "T1 or T2 B1F AREX station — tap T-money or your contactless card.",
+          "Board the AREX All-Stop Train toward Seoul Station (Express ₩11,000, 43 min is faster to Seoul Stn).",
+          "At Seoul Station transfer to Line 4 toward Jinjeop — 5 stops to Dongdaemun History & Culture Park (~10 min); total ~72 min.",
+          "Get off at Dongdaemun History & Culture Park Stn, Exits 1–2 → DDP."
+        ],
+        "easy": [
+          "T1: 1F stop 5B-4 (6001) or 6A-1 (6002) · T2: B1 platform 29 (6001) or 30 (6002) — buy a ticket or tap T-money.",
+          "Board Airport Limousine 6001 or 6002 toward Dongdaemun (6001 stops at Toyoko Inn/DDP; 6002 at Dongdaemun Stn).",
+          "Direct, no transfer — ~80 min.",
+          "Get off at the DDP / Toyoko Inn stop (6001) or Dongdaemun Stn stop (6002)."
+        ],
+        "taxi": [
+          "T1 or T2 1F Arrivals — official taxi rank outside, or Uber / Kakao T pickup zone.",
+          "Show the driver '동대문 / DDP' (Dongdaemun) — meter + tolls.",
+          "Direct, no transfer — ~70 min.",
+          "Drop at your hotel door in Dongdaemun."
+        ]
+      },
+      "jamsil": {
+        "cheap": [
+          "T1 or T2 B1F AREX station — tap T-money or your contactless card.",
+          "Board the AREX All-Stop Train toward Seoul Station and get off at Gimpo Int'l Airport.",
+          "Transfer at Gimpo Airport to Line 9 Express toward 중앙보훈병원 — get off at Sports Complex (종합운동장), then Line 2 one stop to Jamsil (or Seokchon Gobun + short taxi); total ~90 min.",
+          "Get off at Jamsil Stn — directly connected to Lotte World Mall & Lotte World (Exits 1–4)."
+        ],
+        "easy": [
+          "T1: 1F stop 4B-3 (6006) · T2: B1 platform 14 (6006) — check the 6000/6006 sign, buy a ticket or tap T-money.",
+          "Board Airport Limousine 6006 or 6000 toward Jamsil · Lotte World.",
+          "Direct, no transfer — ~85 min.",
+          "Get off right in front of Lotte World & Jamsil Station."
+        ],
+        "taxi": [
+          "T1 or T2 1F Arrivals — official taxi rank outside, or Uber / Kakao T pickup zone.",
+          "Show the driver '잠실역 / 롯데월드' (Jamsil / Lotte World) — meter + tolls.",
+          "Direct, no transfer — ~75 min.",
+          "Drop at your hotel door in Jamsil."
+        ]
+      }
+    },
+    "GMP": {
+      "hongdae": {
+        "cheap": [
+          "Walk underground to Gimpo Int'l Airport Station (B1) — AREX, Line 9 & Line 5; tap T-money or your contactless card at the gate.",
+          "Board the AREX All-Stop Train toward Seoul Station.",
+          "Direct, no transfer — ~14 min.",
+          "Get off at Hongik Univ. Stn, Exit 9 → Hongdae street. For Sinchon: Line 2 one stop or a 5-min taxi."
+        ],
+        "easy": [
+          "1F Arrivals — official taxi rank right outside (or book Uber / Kakao T).",
+          "Show the driver '홍대입구역 / 신촌' (Hongdae / Sinchon) or set it in the app.",
+          "Direct, no transfer — ~25 min (~₩22,000).",
+          "Drop at your hotel door in Hongdae / Sinchon."
+        ],
+        "taxi": [
+          "1F Arrivals — official taxi rank right outside (or book Uber / Kakao T to the pickup zone).",
+          "Show the driver '홍대입구역 / 신촌' (Hongdae / Sinchon) or set it in the app.",
+          "Direct, no transfer — ~25 min (~₩22,000).",
+          "Drop at your hotel door in Hongdae / Sinchon."
+        ]
+      },
+      "myeongdong": {
+        "cheap": [
+          "Gimpo Int'l Airport Station (B1) — AREX platform; tap T-money or your contactless card.",
+          "Board the AREX All-Stop Train toward Seoul Station.",
+          "Direct to Seoul Station (~22 min); for Myeongdong, transfer to Line 4 toward Jinjeop — 2 stops to Myeongdong.",
+          "Get off at Myeongdong Stn, Exits 5–8 (or walk from Seoul Station) → your hotel."
+        ],
+        "easy": [
+          "Exit 1F Arrivals and follow the airport bus signs to the Bus 6021 stop; tap T-money/contactless on board.",
+          "Board Bus 6021 toward Myeongdong.",
+          "Direct, no transfer — ~45 min.",
+          "Get off at the Myeongdong stop → walk to your hotel."
+        ],
+        "taxi": [
+          "1F Arrivals — official taxi rank outside, or Uber / Kakao T pickup zone.",
+          "Show the driver '명동' (Myeongdong).",
+          "Direct, no transfer — ~35 min (~₩28,000).",
+          "Drop at your hotel door in Myeongdong."
+        ]
+      },
+      "yongsan": {
+        "cheap": [
+          "Gimpo Int'l Airport Station (B1) — AREX platform; tap T-money or your contactless card.",
+          "Board the AREX All-Stop Train toward Seoul Station and get off at Gongdeok.",
+          "Transfer at Gongdeok to the Gyeongui–Jungang Line toward Yongsan · Ichon — 2 stops to Yongsan Stn (~8 min).",
+          "Get off at Yongsan Stn — follow signs to I'Park Mall / Yongsan Station Square."
+        ],
+        "easy": [
+          "1F Arrivals — official taxi rank right outside (or book Uber / Kakao T).",
+          "Show the driver '용산역' (Yongsan) or set it in the app.",
+          "Direct, no transfer — ~30 min (~₩26,000).",
+          "Drop at your hotel door in Yongsan."
+        ],
+        "taxi": [
+          "1F Arrivals — official taxi rank right outside (or book Uber / Kakao T to the pickup zone).",
+          "Show the driver '용산역' (Yongsan) or set it in the app.",
+          "Direct, no transfer — ~30 min (~₩26,000).",
+          "Drop at your hotel door in Yongsan."
+        ]
+      },
+      "seongsu": {
+        "cheap": [
+          "Gimpo Int'l Airport Station (B1) — AREX platform; tap T-money or your contactless card.",
+          "Board the AREX All-Stop Train toward Seoul Station and get off at Hongik Univ.",
+          "Transfer at Hongik Univ. to Line 2 (inner loop toward City Hall · Wangsimni) — direct to Seongsu, ~28 min; total ~48 min.",
+          "Get off at Seongsu Stn, Exit 1 → Seongsu-dong cafe street."
+        ],
+        "easy": [
+          "Gimpo Int'l Airport Station (B1) — Line 9 platform; tap T-money or your contactless card.",
+          "Board Line 9 Express toward 중앙보훈병원 (Gimpo Airport is the starting point — you get a seat).",
+          "Transfer at Dangsan (당산) to Line 2 inner loop toward Hapjeong · City Hall · Wangsimni — ~30 min to Seongsu.",
+          "Get off at Seongsu Stn, Exit 1 → Seongsu-dong cafe street."
+        ],
+        "taxi": [
+          "1F Arrivals — official taxi rank outside, or Uber / Kakao T pickup zone.",
+          "Show the driver '성수역' (Seongsu).",
+          "Direct, no transfer — ~45 min (~₩38,000).",
+          "Drop at your hotel door in Seongsu."
+        ]
+      },
+      "gangnam": {
+        "cheap": [
+          "Gimpo Int'l Airport Station (B1) — Line 9 platform; tap T-money or your contactless card.",
+          "Board Line 9 Express toward VHS Medical Center (중앙보훈병원) — Gimpo Airport is the starting point, so you get a seat.",
+          "Direct ~32 min to Sinnonhyeon; for Gangnam Stn, transfer to Shinbundang Line 1 stop (or a 5-min taxi).",
+          "Get off at Sinnonhyeon or Gangnam Stn (Exits 10–12 → Gangnam-daero)."
+        ],
+        "easy": [
+          "1F Arrivals — airport limousine stop outside (follow the 6000/6101 signs); tap T-money/contactless on board.",
+          "Board Airport Limousine 6000 or 6101 toward Gangnam.",
+          "Direct, no transfer — ~50 min.",
+          "Get off at the Express Bus Terminal / Gangnam hotel stop."
+        ],
+        "taxi": [
+          "1F Arrivals — official taxi rank outside, or Uber / Kakao T pickup zone.",
+          "Show the driver '강남역' (Gangnam).",
+          "Direct, no transfer — ~40 min (~₩36,000).",
+          "Drop at your hotel door in Gangnam."
+        ]
+      },
+      "bundang": {
+        "cheap": [
+          "Gimpo Int'l Airport Station (B1) — Line 9 platform; tap T-money or your contactless card.",
+          "Board Line 9 Express toward 중앙보훈병원 and get off at Sinnonhyeon.",
+          "Transfer at Sinnonhyeon to Shinbundang Line toward Gwanggyo — get off at Jeongja, then 1–2 stops on Suin–Bundang Line to Seohyeon/Yatap (extra distance fare; Climate Card not accepted). Total ~55 min.",
+          "Get off at Seohyeon or Yatap Stn → follow signs to your hotel."
+        ],
+        "easy": [
+          "1F Arrivals — Gyeonggi bus stop outside (look for the 5100 sign); tap T-money/contactless on board.",
+          "Board Gyeonggi Bus 5100 toward Yatap · Seohyeon · Migeum · Ori.",
+          "Direct, no transfer — ~65 min.",
+          "Get off at the Yatap / Seohyeon stop → walk to your hotel."
+        ],
+        "taxi": [
+          "1F Arrivals — official taxi rank outside, or Uber / Kakao T pickup zone.",
+          "Show the driver '분당 야탑 / 서현' (Bundang).",
+          "Direct, no transfer — ~55 min (~₩52,000).",
+          "Drop at your hotel door in Bundang."
+        ]
+      },
+      "itaewon": {
+        "cheap": [
+          "Gimpo Int'l Airport Station (B1) — AREX platform; tap T-money or your contactless card.",
+          "Board the AREX All-Stop Train toward Seoul Station and get off at Gongdeok.",
+          "Transfer at Gongdeok to Line 6 toward Bonghwasan — ~12 min to Itaewon / Hangangjin; total ~34 min.",
+          "Get off at Itaewon Stn (Exit 1 → Itaewon-ro) or Hangangjin Stn (Exit 2 → Hannam)."
+        ],
+        "easy": [
+          "1F Arrivals — official taxi rank right outside (or book Uber / Kakao T).",
+          "Show the driver '이태원 / 한남동' (Itaewon / Hannam) or set it in the app.",
+          "Direct, no transfer — ~35 min (~₩30,000).",
+          "Drop at your hotel door in Itaewon / Hannam."
+        ],
+        "taxi": [
+          "1F Arrivals — official taxi rank right outside (or book Uber / Kakao T to the pickup zone).",
+          "Show the driver '이태원 / 한남동' (Itaewon / Hannam) or set it in the app.",
+          "Direct, no transfer — ~35 min (~₩30,000).",
+          "Drop at your hotel door in Itaewon / Hannam."
+        ]
+      },
+      "dongdaemun": {
+        "cheap": [
+          "Gimpo Int'l Airport Station (B1) — Line 5 platform; tap T-money or your contactless card.",
+          "Board Line 5 toward Hanam Geomdansan (하남검단산) or Sangil-dong (상일동) — any eastbound train goes through DDP.",
+          "Direct, no transfer — ~42 min (alternative: AREX to Seoul Stn + Line 4 toward Jinjeop).",
+          "Get off at Dongdaemun History & Culture Park Stn, Exits 1–2 → DDP."
+        ],
+        "easy": [
+          "1F Arrivals — airport bus stop outside (6021 sign); tap T-money/contactless on board.",
+          "Board Bus 6021 toward Dongdaemun · DDP.",
+          "Direct, no transfer — ~50 min (Line 5 subway is often faster in traffic).",
+          "Get off at the Dongdaemun / DDP stop → walk to your hotel."
+        ],
+        "taxi": [
+          "1F Arrivals — official taxi rank outside, or Uber / Kakao T pickup zone.",
+          "Show the driver '동대문 / DDP' (Dongdaemun).",
+          "Direct, no transfer — ~45 min (~₩34,000).",
+          "Drop at your hotel door in Dongdaemun."
+        ]
+      },
+      "jamsil": {
+        "cheap": [
+          "Gimpo Int'l Airport Station (B1) — Line 9 platform; tap T-money or your contactless card.",
+          "Board Line 9 Express toward 중앙보훈병원 and get off at Sports Complex (종합운동장).",
+          "Transfer at Sports Complex to Line 2 toward Jamsil — 1 stop (~2 min); total ~50 min.",
+          "Get off at Jamsil Stn — directly connected to Lotte World Mall & Lotte World (Exits 1–4)."
+        ],
+        "easy": [
+          "1F Arrivals — official taxi rank right outside (or book Uber / Kakao T).",
+          "Show the driver '잠실역 / 롯데월드' (Jamsil) or set it in the app.",
+          "Direct, no transfer — ~50 min (~₩46,000).",
+          "Drop at your hotel door in Jamsil."
+        ],
+        "taxi": [
+          "1F Arrivals — official taxi rank right outside (or book Uber / Kakao T to the pickup zone).",
+          "Show the driver '잠실역 / 롯데월드' (Jamsil) or set it in the app.",
+          "Direct, no transfer — ~50 min (~₩46,000).",
+          "Drop at your hotel door in Jamsil."
+        ]
+      }
+    },
+    "NRT": {
+      "shinjuku": {
+        "cheap": [
+          "T1 or T2·T3 B1F Keisei station — buy a Skyliner ticket at the vending machine/office (or online QR).",
+          "Board the Keisei Skyliner toward Keisei-Ueno (reserved seat, non-stop to Nippori ~36 min). Budget option: Limited Express ~95 min, ¥1,350.",
+          "Get off at Nippori and transfer to the JR Yamanote Line toward Shinjuku · Ikebukuro — ~25 min (tap Suica at the JR gates).",
+          "Get off at Shinjuku Stn — East Exit for Kabukicho, West Exit for hotels / Busta."
+        ],
+        "easy": [
+          "T1 or T2·T3 B1F JR station — buy a Narita Express (N'EX) reserved-seat ticket at the ticket office/machine.",
+          "Board the Narita Express (N'EX) bound for Shinjuku (check the destination and car number on the platform).",
+          "Direct, no transfer — ~85 min, with dedicated luggage racks.",
+          "Get off at Shinjuku Stn — East / West exits."
+        ],
+        "taxi": [
+          "T1/T2 1F Arrivals — taxi stand outside (or book GO Taxi / Uber and follow the pickup zone sign).",
+          "Show the driver '新宿' (Shinjuku) — fixed-fare taxi ~¥28,000–32,000.",
+          "Direct, no transfer — ~80 min.",
+          "Drop at your hotel door in Shinjuku."
+        ]
+      },
+      "tokyo": {
+        "cheap": [
+          "T1 1F bus stop 7 · T2 1F bus stop 6 · T3 1F bus stop 5 — buy a ticket at the green LCB counter or pay with Suica/PASMO at the stop.",
+          "Board the TYO-NRT bus toward Tokyo Station · Ginza (every 20–30 min).",
+          "Direct, no transfer — ~65 min (traffic-dependent).",
+          "Get off at the Tokyo Station Yaesu Exit or Ginza Station stop."
+        ],
+        "easy": [
+          "T1 or T2·T3 B1F JR station — buy a Narita Express (N'EX) ticket at the office/machine.",
+          "Board the N'EX bound for Tokyo / Shinjuku — Tokyo Station is the first major stop.",
+          "Direct, no transfer — ~53 min.",
+          "Get off at Tokyo Stn — Yaesu / Marunouchi exits (Ginza is a 10-min walk or 1 metro stop)."
+        ],
+        "taxi": [
+          "T1/T2 1F Arrivals — taxi stand outside (or book GO Taxi / Uber).",
+          "Show the driver '東京駅 / 銀座' (Tokyo Stn / Ginza) — fixed-fare taxi ~¥24,000.",
+          "Direct, no transfer — ~65 min.",
+          "Drop at your hotel door in Tokyo / Ginza."
+        ]
+      },
+      "shibuya": {
+        "cheap": [
+          "T1 or T2·T3 B1F Keisei station — buy a Skyliner ticket at the vending machine/office.",
+          "Board the Keisei Skyliner toward Keisei-Ueno and get off at Nippori (~36 min).",
+          "Transfer at Nippori to the JR Yamanote Line toward Ueno · Tokyo · Shibuya — ~30 min.",
+          "Get off at Shibuya Stn — Hachiko Exit for Shibuya Crossing."
+        ],
+        "easy": [
+          "T1 or T2·T3 B1F JR station — buy a Narita Express (N'EX) reserved-seat ticket.",
+          "Board the N'EX bound for Shinjuku / Shibuya (check the car number — the train splits at Tokyo Station).",
+          "Direct, no transfer — ~78 min, with big luggage space.",
+          "Get off at Shibuya Stn — Hachiko Exit."
+        ],
+        "taxi": [
+          "T1/T2 1F Arrivals — taxi stand outside (or book GO Taxi / Uber).",
+          "Show the driver '渋谷' (Shibuya) — fixed-fare taxi ~¥28,000.",
+          "Direct, no transfer — ~80 min.",
+          "Drop at your hotel door in Shibuya."
+        ]
+      },
+      "ueno": {
+        "cheap": [
+          "T1 or T2·T3 B1F Keisei station — buy a ticket at the machine (Suica/PASMO OK).",
+          "Board the Keisei Main Line Limited Express (快速特急/特急) toward Keisei-Ueno — not the Skyliner; no extra liner ticket needed.",
+          "Direct, no transfer — ~75 min.",
+          "Get off at Keisei-Ueno Stn — connected underground to JR/Metro Ueno; for Asakusa, Ginza Line 2 stops or a 15-min walk."
+        ],
+        "easy": [
+          "T1 or T2·T3 B1F Keisei station — buy a Skyliner ticket at the machine/office or online.",
+          "Board the Keisei Skyliner toward Keisei-Ueno (non-stop, reserved seat).",
+          "Direct, no transfer — ~41 min (fastest airport train in Japan).",
+          "Get off at Keisei-Ueno Stn → Ueno / Asakusa."
+        ],
+        "taxi": [
+          "T1/T2 1F Arrivals — taxi stand outside (or book GO Taxi / Uber).",
+          "Show the driver '上野' (Ueno) — fixed-fare taxi ~¥23,000.",
+          "Direct, no transfer — ~65 min.",
+          "Drop at your hotel door in Ueno / Asakusa."
+        ]
+      }
+    },
+    "HND": {
+      "shinjuku": {
+        "cheap": [
+          "T3: Keikyu gates in the 2F Arrivals lobby (T1/T2: B1F) — tap Suica/PASMO or buy a ticket.",
+          "Board the Keikyu Airport Line toward Shinagawa (some trains run through to the Toei Asakusa Line — still get off at Shinagawa).",
+          "Transfer at Shinagawa to the JR Yamanote Line toward Shibuya · Shinjuku — ~25 min (tap Suica at the JR gates); total ~38 min.",
+          "Get off at Shinjuku Stn (East / West exits) or Shibuya Stn (Hachiko Exit)."
+        ],
+        "easy": [
+          "T3 1F Arrivals — Airport Limousine Bus stop outside (buy at the counter/kiosk or tap IC card).",
+          "Board the Airport Limousine Bus toward Shinjuku / Shibuya hotels (runs past midnight).",
+          "Direct, no transfer — ~45 min.",
+          "Get off at your hotel stop / Shinjuku or Shibuya."
+        ],
+        "taxi": [
+          "T3 1F Arrivals taxi rank (T1/T2: 1F taxi rank) — or book GO Taxi / Uber.",
+          "Show the driver '新宿 / 渋谷' (Shinjuku / Shibuya) — fixed fare ~¥9,500–11,000.",
+          "Direct, no transfer — ~35 min.",
+          "Drop at your hotel door in Shinjuku / Shibuya."
+        ]
+      },
+      "tokyo": {
+        "cheap": [
+          "T3: Tokyo Monorail gates on the 2F Arrivals lobby / 3F departures (T1/T2: B1F) — buy a ticket or tap Suica/PASMO.",
+          "Board the Tokyo Monorail (Haneda Express / Rapid) toward Hamamatsucho — ~13 min.",
+          "Transfer at Hamamatsucho to the JR Yamanote / Keihin-Tohoku Line toward Tokyo · Yurakucho — 3 stops (~5 min); total ~28 min.",
+          "Get off at Tokyo Stn (Yaesu / Marunouchi exits) — Ginza is a 10-min walk or 1 stop to Yurakucho."
+        ],
+        "easy": [
+          "T3: Keikyu gates in the 2F Arrivals lobby (T1/T2: B1F) — tap Suica/PASMO.",
+          "Board a Keikyu train running through to the Toei Asakusa Line toward Nishi-Magome / Nihombashi (no transfer needed).",
+          "Direct, no transfer — ~35 min.",
+          "Get off at Higashi-Ginza (Ginza) or Takaracho (Tokyo Stn east)."
+        ],
+        "taxi": [
+          "T3 1F Arrivals taxi rank (T1/T2: 1F taxi rank) — or book GO Taxi / Uber.",
+          "Show the driver '東京駅 / 銀座' (Tokyo Stn / Ginza) — fixed fare ~¥8,000.",
+          "Direct, no transfer — ~25 min.",
+          "Drop at your hotel door in Tokyo / Ginza."
+        ]
+      }
+    },
+    "KIX": {
+      "namba": {
+        "cheap": [
+          "From T1 go up to 2F and cross the pedestrian bridge to Kansai Airport Station (Nankai gates on the right). T2: take the free shuttle bus to Aeroplaza first. Buy a ticket or tap ICOCA/Suica.",
+          "Board the Nankai Airport Express (空港急行) toward Namba — no reservation needed, every ~15 min.",
+          "Direct, no transfer — ~44 min (Rapi:t ¥1,490 reserved seat is ~34 min if you want to upgrade).",
+          "Get off at Nankai Namba Stn — follow signs to Namba Walk / Dotonbori (~5-min walk)."
+        ],
+        "easy": [
+          "T1 2F pedestrian bridge → Kansai Airport Station Nankai gates (T2: free shuttle to Aeroplaza/T1 first). Buy a Rapi:t ticket (¥1,490 reserved seat) at the machine/office or online.",
+          "Board the Nankai Rapi:t Limited Express toward Namba (check the departure board — α / β).",
+          "Direct, no transfer — ~34 min, comfy reserved seat + luggage space.",
+          "Get off at Nankai Namba Stn → Dotonbori / Namba."
+        ],
+        "taxi": [
+          "T1 1F Arrivals — taxi stand outside (T2: taxi rank outside the terminal).",
+          "Show the driver '難波' (Namba).",
+          "Direct, no transfer — ~50 min (~¥19,000).",
+          "Drop at your hotel door in Namba."
+        ]
+      },
+      "umeda": {
+        "cheap": [
+          "T1 2F pedestrian bridge → Kansai Airport Station JR gates (blue sign; T2: free shuttle to Aeroplaza first). Buy a ticket or tap ICOCA.",
+          "Board the JR Kansai Airport Rapid (関空快速) toward Osaka Stn (~65 min, ¥1,210) — or the JR Haruka limited express toward Osaka/Shin-Osaka (~48 min, ¥2,200 reserved).",
+          "Direct, no transfer.",
+          "Get off at Osaka Stn — Midosuji Exit for Umeda / Herbis / New Hankyu Hotel."
+        ],
+        "easy": [
+          "T1 1F Arrivals — limousine bus stop outside (follow the bus signs); buy at the kiosk/counter or tap IC card.",
+          "Board the Limousine Bus toward Umeda (Herbis Osaka / New Hankyu Hotel).",
+          "Direct, no transfer — ~60 min.",
+          "Get off at Herbis Osaka / New Hankyu Hotel → Umeda / Osaka Stn walk."
+        ],
+        "taxi": [
+          "T1 1F Arrivals — taxi stand outside (T2: taxi rank outside the terminal).",
+          "Show the driver '梅田 / 大阪駅' (Umeda / Osaka Stn).",
+          "Direct, no transfer — ~55 min (~¥21,000).",
+          "Drop at your hotel door in Umeda."
+        ]
+      }
+    },
+    "FUK": {
+      "hakata": {
+        "cheap": [
+          "International Terminal: take the free shuttle bus (Stop 5, ~10 min) to Domestic Terminal South; the subway is at B2F (follow signs). Tap contactless Visa/Mastercard or IC card at the gates.",
+          "Board the Subway Kuko Line (空港線) toward Meinohama (姪浜) — 2 stops to Hakata.",
+          "Direct, no transfer — ~5 min (¥260).",
+          "Get off at Hakata Stn — follow signs to JR Hakata City and the Hakata / Chikushi Exit."
+        ],
+        "easy": [
+          "International Terminal 1F Arrivals — taxi rank right outside (or book GO Taxi / Uber).",
+          "Show the driver '博多駅' (Hakata Station).",
+          "Direct, no transfer — ~12 min (~¥1,600–1,800).",
+          "Drop at your hotel door / Hakata Station."
+        ],
+        "taxi": [
+          "International Terminal 1F Arrivals — taxi rank right outside (or book GO Taxi / Uber).",
+          "Show the driver '博多駅' (Hakata Station).",
+          "Direct, no transfer — ~12 min (~¥1,600–1,800).",
+          "Drop at your hotel door / Hakata Station."
+        ]
+      },
+      "tenjin": {
+        "cheap": [
+          "International Terminal: take the free shuttle bus (Stop 5, ~10 min) to Domestic Terminal South; the subway is at B2F. Tap contactless Visa/Mastercard or IC card at the gates.",
+          "Board the Subway Kuko Line (空港線) toward Meinohama (姪浜) — 4 stops to Tenjin.",
+          "Direct, no transfer — ~11 min (¥260).",
+          "Get off at Tenjin Stn — follow signs to the Tenjin underground mall / Daimyo / Imaizumi exits."
+        ],
+        "easy": [
+          "International Terminal 1F Arrivals — taxi rank right outside (or book GO Taxi / Uber).",
+          "Show the driver '天神' (Tenjin).",
+          "Direct, no transfer — ~18 min (~¥2,200–2,600).",
+          "Drop at your hotel door in Tenjin."
+        ],
+        "taxi": [
+          "International Terminal 1F Arrivals — taxi rank right outside (or book GO Taxi / Uber).",
+          "Show the driver '天神' (Tenjin).",
+          "Direct, no transfer — ~18 min (~¥2,200–2,600).",
+          "Drop at your hotel door in Tenjin."
+        ]
+      }
+    },
+    "MEL": {
+      "cbd": {
+        "cheap": [
+          "T1/T3/T4 forecourt (T2: 2-min walk) — buy a Myki card (A$6) + top up at the SkyBus counter/shop, then find the Bus 901 stop.",
+          "Board SmartBus 901 toward Broadmeadows Station (~20 min, every 15–20 min).",
+          "Transfer at Broadmeadows to the Craigieburn Line train toward Flinders Street (City Loop) — ~35 min; Myki daily cap A$10.60.",
+          "Get off at Southern Cross or Flinders Street Stn — right in the CBD."
+        ],
+        "easy": [
+          "T1/T3/T4 forecourt (T2: 2-min walk) — SkyBus stop right outside; buy a ticket at the SkyBus kiosk/online.",
+          "Board SkyBus Melbourne City Express toward Southern Cross Station (24/7, every 15 min).",
+          "Direct, no transfer — ~30 min (free Wi-Fi).",
+          "Get off at Southern Cross Stn — CBD / SkyBus terminal."
+        ],
+        "taxi": [
+          "Follow the Taxi signs outside T1–T4 to the official rank (or the purple Rideshare signs to the pickup zone).",
+          "Book Uber / DiDi in the app (6-digit PIN queue) or tell the taxi driver 'Southern Cross / CBD'.",
+          "Direct, no transfer — ~30 min (~A$70).",
+          "Drop at your hotel door in the CBD."
+        ]
+      },
+      "stkilda": {
+        "cheap": [
+          "T1/T3/T4 forecourt — buy a Myki at the SkyBus counter (needed for the tram beyond the CBD) and find the SkyBus stop.",
+          "Board SkyBus Melbourne City Express toward Southern Cross Station (~30 min).",
+          "At Southern Cross transfer to Tram 96 toward St Kilda Beach or Tram 12 toward Fitzroy St — tap Myki, ~20 min (the Free Tram Zone ends after the CBD).",
+          "Get off at St Kilda Beach / Luna Park (96) or Fitzroy St (12); for Southbank, it is a 10-min walk across the Yarra from Southern Cross."
+        ],
+        "easy": [
+          "Follow the purple Rideshare signs outside T1–T4 to the rideshare pickup zone (or the official taxi rank).",
+          "Book Uber / DiDi in the app (6-digit PIN queue).",
+          "Direct, no transfer — ~35 min.",
+          "Drop at your hotel door in St Kilda / Southbank."
+        ],
+        "taxi": [
+          "Follow the Taxi signs outside T1–T4 to the official rank (or the purple Rideshare signs to the pickup zone).",
+          "Book Uber / DiDi in the app or tell the taxi driver 'St Kilda / Southbank'.",
+          "Direct, no transfer — ~35 min (~A$78).",
+          "Drop at your hotel door in St Kilda / Southbank."
+        ]
+      }
+    },
+    "SYD": {
+      "cbd": {
+        "cheap": [
+          "T1 Arrivals → follow the 'Buses' signs to the Terminal 1 public bus stop; tap Opal or contactless card on board.",
+          "Board Bus 420 toward Mascot Station (check the destination reads Mascot — some 420s go to Burwood) — ~15–20 min.",
+          "Transfer at Mascot Station to the T8 Airport & South Line toward Central / City Circle — ~15–20 min; no A$18.61 airport station fee when boarding at Mascot.",
+          "Get off at Central, Town Hall, Wynyard or Circular Quay for your CBD hotel."
+        ],
+        "easy": [
+          "T1 Arrivals: exit A, turn right and walk to the end behind Arrivals Hall A — International Airport Station; tap Opal/contactless (A$18.61 station fee included).",
+          "Board the T8 Airport & South Line toward Central / City Circle — every ~10 min.",
+          "Direct, no transfer — ~18 min to Central / Circular Quay (A$21.64 off-peak).",
+          "Get off at Central, Town Hall, Wynyard or Circular Quay."
+        ],
+        "taxi": [
+          "T1 Arrivals — follow the Taxi signs to the official rank outside (or follow Rideshare signs for Uber pickup).",
+          "Tell the driver your CBD hotel (or use the Uber app pickup zone).",
+          "Direct, no transfer — ~25 min (~A$55).",
+          "Drop at your hotel door in the CBD."
+        ]
+      },
+      "bondi": {
+        "cheap": [
+          "T1 Arrivals: exit A, turn right to the end behind Arrivals Hall A — International Airport Station; tap Opal/contactless.",
+          "Board the T8 Airport & South Line toward City Circle and get off at Central (~15 min).",
+          "Transfer at Central to the T4 Eastern Suburbs Line toward Bondi Junction (~10 min), then Bus 333/380 toward Bondi Beach (~15 min, same card).",
+          "Get off at Bondi Beach (Campbell Parade) → beach front."
+        ],
+        "easy": [
+          "T1 Arrivals — follow the Rideshare signs outside to the Uber pickup zone (or the official taxi rank).",
+          "Book Uber or take a taxi to Bondi Beach / Junction.",
+          "Direct, no transfer — ~30 min (~A$62).",
+          "Drop at your hotel door in Bondi."
+        ],
+        "taxi": [
+          "T1 Arrivals — follow the Taxi signs to the official rank outside (or Rideshare signs for Uber pickup).",
+          "Tell the driver 'Bondi Beach / Bondi Junction'.",
+          "Direct, no transfer — ~30 min (~A$62).",
+          "Drop at your hotel door in Bondi."
+        ]
+      }
+    },
+    "TPE": {
+      "taipei_main": {
+        "cheap": [
+          "T1/T2 1F Arrivals — bus stop outside (follow the Kuo-Kuang 1819 signs); pay cash NT$135 or EasyCard on board.",
+          "Board Kuo-Kuang Bus 1819 toward Taipei Main Station (24/7, every 15–30 min).",
+          "Direct, no transfer — ~55 min.",
+          "Get off at Taipei Main Station — Ximen is 1 MRT stop (Blue Line) or a ~12-min walk; follow the underground exits to your hotel."
+        ],
+        "easy": [
+          "Follow the purple 'Airport MRT' signs from Arrivals to A12 (T1) / A13 (T2) station; tap EasyCard or a contactless credit card at the gates.",
+          "Board the purple Express (直達車) toward Taipei Main Station — not the blue Commuter train (普通車).",
+          "Direct, no transfer — ~36 min.",
+          "Get off at Taipei Main Station (A1) — follow the underground walkways to your hotel; Ximen is 1 stop on the Blue Line."
+        ],
+        "taxi": [
+          "T1/T2 1F Arrivals — official airport taxi queue outside (or book Uber at the pickup zone).",
+          "Show the driver '台北車站 / 西門' (Taipei Main / Ximen).",
+          "Direct, no transfer — ~45 min (~NT$1,300).",
+          "Drop at your hotel door in Taipei Main / Ximen."
+        ]
+      },
+      "taipei101": {
+        "cheap": [
+          "Follow the purple 'Airport MRT' signs from Arrivals to A12 (T1) / A13 (T2) station; tap EasyCard or a contactless credit card at the gates.",
+          "Board the purple Airport MRT Express (直達車) toward Taipei Main Station (~36 min).",
+          "Transfer at Taipei Main Station to the MRT Red Line (Tamsui–Xinyi) toward Xiangshan — ~10 min to Taipei 101 / World Trade Center.",
+          "Get off at Taipei 101 / World Trade Center Stn → follow signs to Taipei 101 / Xinyi."
+        ],
+        "easy": [
+          "T1/T2 1F Arrivals — official airport taxi queue outside (or book Uber at the pickup zone).",
+          "Show the driver '台北101 / 信義' (Taipei 101 / Xinyi).",
+          "Direct, no transfer — ~50 min (~NT$1,400).",
+          "Drop at your hotel door in Xinyi."
+        ],
+        "taxi": [
+          "T1/T2 1F Arrivals — official airport taxi queue outside (or book Uber at the pickup zone).",
+          "Show the driver '台北101 / 信義' (Taipei 101 / Xinyi).",
+          "Direct, no transfer — ~50 min (~NT$1,400).",
+          "Drop at your hotel door in Xinyi."
+        ]
+      }
+    },
+    "BKK": {
+      "siam": {
+        "cheap": [
+          "Arrivals 2F → down to B1 (follow the 'Airport Rail Link' signs); buy an ARL ticket at the machine/counter (฿45 to Phaya Thai).",
+          "Board the ARL City Line toward Phaya Thai (~30 min).",
+          "Transfer at Phaya Thai to the BTS Sukhumvit Line toward Khu Khot — buy a BTS ticket (cash / Rabbit Card); Siam is 2 stops, Asok is 7 stops (~15 min).",
+          "Get off at Siam (Exits 1–6 → Siam Paragon / MBK) or Asok (Exits 3–4 → Terminal 21 / Sukhumvit)."
+        ],
+        "easy": [
+          "Arrivals → Level 1 (1F) — official public taxi kiosk near Gate 4/7 (take a queue ticket) or the Grab/Bolt pickup sign on Level 1.",
+          "Show the driver 'Siam / Sukhumvit Asok' and say 'by meter' (Grab/Bolt is fixed price in the app); ฿50 airport fee + ~฿75 tolls extra.",
+          "Direct, no transfer — ~40–70 min (keep ฿100 notes for tolls).",
+          "Drop at your hotel door in Siam / Asok."
+        ],
+        "taxi": [
+          "Arrivals → Level 1 (1F) — official public taxi kiosk near Gate 4/7 (take a queue ticket) or the Grab/Bolt pickup sign on Level 1.",
+          "Show the driver 'Siam / Sukhumvit Asok' and say 'by meter' (Grab/Bolt is fixed price in the app); ฿50 airport fee + ~฿75 tolls extra.",
+          "Direct, no transfer — ~40–70 min (keep ฿100 notes for tolls).",
+          "Drop at your hotel door in Siam / Asok."
+        ]
+      },
+      "khaosan": {
+        "cheap": [
+          "Arrivals 2F → down to Level 1 (1F), Exit Gate 7 — the S1 bus stop is right outside; pay ฿60 cash on board.",
+          "Board the BMTA S1 Airport Bus toward Khao San / Sanam Luang — every 30 min, 06:00–20:00 only (after 20:00 use Grab/taxi).",
+          "Direct, no transfer — ~60–90 min (traffic-dependent).",
+          "Get off near Khao San Rd (Tanao Rd / Wat Bowonniwet stops) or the Sanam Luang terminus."
+        ],
+        "easy": [
+          "Arrivals → Level 1 (1F) — official public taxi kiosk near Gate 4/7 (take a queue ticket) or the Grab/Bolt pickup sign on Level 1.",
+          "Show the driver 'Khao San Road' and say 'by meter' (Grab/Bolt is fixed price in the app); ฿50 airport fee + ~฿75 tolls extra.",
+          "Direct, no transfer — ~45–75 min.",
+          "Drop at your hotel near Khao San / Old Town."
+        ],
+        "taxi": [
+          "Arrivals → Level 1 (1F) — official public taxi kiosk near Gate 4/7 (take a queue ticket) or the Grab/Bolt pickup sign on Level 1.",
+          "Show the driver 'Khao San Road' and say 'by meter' (Grab/Bolt is fixed price in the app); ฿50 airport fee + ~฿75 tolls extra.",
+          "Direct, no transfer — ~45–75 min.",
+          "Drop at your hotel near Khao San / Old Town."
+        ]
+      }
+    },
+    "SIN": {
+      "marina": {
+        "cheap": [
+          "From T2/T3 follow the 'MRT' signs to Changi Airport Station (CG2) — T1: free Skytrain/walk via Jewel; T4: free shuttle bus from T2 Arrivals Door 1. Tap contactless Visa/Mastercard/Apple Pay at the gates.",
+          "Board the CG shuttle train toward Tanah Merah (2 stops), then change cross-platform to an East West Line train toward Tuas Link (city-bound).",
+          "Ride ~35–40 min to City Hall / Raffles Place — last city-bound train leaves Tanah Merah ~23:18.",
+          "Get off at City Hall or Raffles Place; for Marina Bay Sands, change at Raffles Place to the North-South Line (toward Marina South Pier) 1 stop to Marina Bay."
+        ],
+        "easy": [
+          "Arrivals Level 1 (T1/T2/T3) — official taxi queue outside (follow 'Taxi' signs), or book Grab/taxi in the app at the arrival pickup bay.",
+          "Tell the driver your hotel in Marina Bay / City Hall (metered + airport surcharge, ~S$28–40).",
+          "Direct, no transfer — ~22 min via ECP highway.",
+          "Drop at your hotel lobby."
+        ],
+        "taxi": [
+          "Arrivals Level 1 (T1/T2/T3) — official taxi queue outside (follow 'Taxi' signs), or book Grab/taxi in the app at the arrival pickup bay.",
+          "Tell the driver your hotel in Marina Bay / City Hall (metered + airport surcharge, ~S$28–40).",
+          "Direct, no transfer — ~22 min via ECP highway.",
+          "Drop at your hotel lobby."
+        ]
+      },
+      "orchard": {
+        "cheap": [
+          "From T2/T3 follow the 'MRT' signs to Changi Airport Station (CG2) — T1: free Skytrain/walk via Jewel; T4: free shuttle bus from T2 Arrivals Door 1. Tap contactless Visa/Mastercard/Apple Pay at the gates.",
+          "Board the CG shuttle train toward Tanah Merah, then change cross-platform to an East West Line train toward Tuas Link (city-bound).",
+          "For Bugis, get off at Bugis (EW12) ~30 min; for Orchard, get off at City Hall and transfer to the North-South Line toward Jurong East — 3 stops to Orchard (~5 min); total ~48 min.",
+          "Get off at Orchard Stn (exits toward Ion / Tangs / Orchard Rd) or Bugis Stn (Bugis Junction)."
+        ],
+        "easy": [
+          "Arrivals Level 1 (T1/T2/T3) — official taxi queue outside, or book Grab/taxi in the app at the arrival pickup bay.",
+          "Tell the driver your hotel in Orchard / Bugis (metered + airport surcharge, ~S$30).",
+          "Direct, no transfer — ~25 min.",
+          "Drop at your hotel lobby."
+        ],
+        "taxi": [
+          "Arrivals Level 1 (T1/T2/T3) — official taxi queue outside, or book Grab/taxi in the app at the arrival pickup bay.",
+          "Tell the driver your hotel in Orchard / Bugis (metered + airport surcharge, ~S$30).",
+          "Direct, no transfer — ~25 min.",
+          "Drop at your hotel lobby."
+        ]
+      }
+    },
+    "LHR": {
+      "central": {
+        "cheap": [
+          "Follow the 'Underground' signs from Arrivals to the Piccadilly Line station (Heathrow T2 & 3 / T4 / T5); tap contactless, Apple Pay or Oyster at the gates (each traveler needs their own card/device).",
+          "Board the Piccadilly Line train toward Cockfosters (central London) — every few minutes.",
+          "Direct, no transfer — ~50 min to Piccadilly Circus / Leicester Square / Holborn.",
+          "Get off at Piccadilly Circus, Leicester Square, Covent Garden or Holborn — for Oxford Circus, 1–2 stops on the Central/Bakerloo Line or a 10-min walk."
+        ],
+        "easy": [
+          "Follow the purple 'Elizabeth line' signs to the platform at T2/3, T4 or T5; tap contactless/Oyster at the gates (one card per person). Ignore staff selling the £26 Heathrow Express.",
+          "Board the Elizabeth Line train toward Abbey Wood / Shenfield (via Paddington · Bond Street · Tottenham Court Road).",
+          "Direct, no transfer — ~35 min; counts toward the £16.30 Zones 1–6 daily cap.",
+          "Get off at Bond Street (Oxford St), Tottenham Court Road (Soho) or Liverpool Street."
+        ],
+        "taxi": [
+          "Follow the Taxi signs from Arrivals to the official black cab rank (or book Uber and go to the app pickup zone).",
+          "Tell the driver your Central / Soho / Oxford hotel (~£45–70).",
+          "Direct, no transfer — ~55 min.",
+          "Drop at your hotel door."
+        ]
+      },
+      "paddington": {
+        "cheap": [
+          "Follow the purple 'Elizabeth line' signs to the platform at T2/3, T4 or T5; tap contactless/Oyster at the gates (one card per person).",
+          "Board the Elizabeth Line train toward Paddington.",
+          "Direct, no transfer — ~27 min; counts toward the £16.30 daily cap.",
+          "Get off at Paddington Station — follow the exits for Praed St / your hotel."
+        ],
+        "easy": [
+          "Follow the 'Heathrow Express' signs — it departs from T2/3 and T5 only (from T4, take the free Elizabeth line transfer to T2/3 first); buy a ticket (£26 walk-up, or £10 booked 30+ days ahead) at the machine/app.",
+          "Board the Heathrow Express toward London Paddington (non-stop, every 15 min).",
+          "Direct, non-stop — ~15 min.",
+          "Get off at London Paddington — follow signs to the station exits / your hotel."
+        ],
+        "taxi": [
+          "Follow the Taxi signs from Arrivals to the official black cab rank (or book Uber and go to the app pickup zone).",
+          "Tell the driver your Paddington hotel (~£45–65).",
+          "Direct, no transfer — ~50 min.",
+          "Drop at your hotel door."
+        ]
+      }
+    },
+    "CDG": {
+      "central": {
+        "cheap": [
+          "Follow the 'RER B / Paris par train' signs: T2 → Aéroport Charles de Gaulle 2 TGV station inside T2 (10–15 min walk); T1 → free CDGVAL shuttle to CDG1 (T3: 5-min walk). Buy the €14 'Paris Region ↔ Airport' ticket in the Bonjour RATP / Île-de-France Mobilités app or at station machines.",
+          "Board the RER B train toward Paris (Gare du Nord · Châtelet–Les Halles · Saint-Michel–Notre-Dame) — every 10–15 min.",
+          "Direct, no transfer — ~28–38 min; keep bags close (pickpockets).",
+          "Get off at Gare du Nord, Châtelet–Les Halles or Saint-Michel–Notre-Dame for the Right Bank / Louvre."
+        ],
+        "easy": [
+          "Arrivals — official 'Taxis Parisiens' rank outside (ignore touts inside the terminal).",
+          "Tell the driver your Right Bank hotel — official flat rate €56 (up to 4 pax).",
+          "Direct, no transfer — ~45–65 min.",
+          "Drop at your hotel door."
+        ],
+        "taxi": [
+          "Arrivals — official 'Taxis Parisiens' rank outside (ignore touts inside the terminal).",
+          "Tell the driver your Right Bank hotel — official flat rate €56 (up to 4 pax).",
+          "Direct, no transfer — ~45–65 min.",
+          "Drop at your hotel door."
+        ]
+      },
+      "leftbank": {
+        "cheap": [
+          "Follow the 'RER B / Paris par train' signs: T2 → Aéroport Charles de Gaulle 2 TGV station inside T2 (10–15 min walk); T1 → free CDGVAL shuttle to CDG1 (T3: 5-min walk). Buy the €14 'Paris Region ↔ Airport' ticket in the app or at station machines.",
+          "Board the RER B train toward Paris (Saint-Michel–Notre-Dame).",
+          "Direct to Saint-Michel–Notre-Dame, ~42 min; for the Eiffel Tower, transfer there to RER C toward Champ de Mars–Tour Eiffel (1 stop).",
+          "Get off at Saint-Michel–Notre-Dame (Saint-Germain) or Champ de Mars–Tour Eiffel."
+        ],
+        "easy": [
+          "Arrivals — official 'Taxis Parisiens' rank outside (ignore touts inside the terminal).",
+          "Tell the driver your Left Bank hotel — official flat rate €65 (up to 4 pax).",
+          "Direct, no transfer — ~55 min.",
+          "Drop at your hotel door."
+        ],
+        "taxi": [
+          "Arrivals — official 'Taxis Parisiens' rank outside (ignore touts inside the terminal).",
+          "Tell the driver your Left Bank hotel — official flat rate €65 (up to 4 pax).",
+          "Direct, no transfer — ~55 min.",
+          "Drop at your hotel door."
+        ]
+      }
+    },
+    "DAD": {
+      "mykhe": {
+        "cheap": [
+          "Arrivals — book a GrabBike (motorbike taxi) in the Grab app and meet your rider outside the terminal (ignore taxi touts inside).",
+          "GrabBike toward My Khe Beach / Han River — or take the local city bus from the stop outside the airport gate (pay cash).",
+          "Direct, no transfer — ~15 min (the airport is right inside the city).",
+          "Drop at your hotel on Vo Nguyen Giap (My Khe beach road) or the Han River / Dragon Bridge area."
+        ],
+        "easy": [
+          "Walk out of Arrivals to the Grab pickup lane (ignore drivers waving inside; +₫10,000 airport gate fee).",
+          "Book GrabCar in the app (fixed ~₫110,000) or take a metered taxi (Mai Linh / Vinasun).",
+          "Direct, no transfer — ~15 min.",
+          "Drop at your hotel door in My Khe / Han River."
+        ],
+        "taxi": [
+          "Walk out of Arrivals to the Grab pickup lane (ignore drivers waving inside; +₫10,000 airport gate fee).",
+          "Book GrabCar in the app (fixed ~₫110,000) or take a metered taxi (Mai Linh / Vinasun).",
+          "Direct, no transfer — ~15 min.",
+          "Drop at your hotel door in My Khe / Han River."
+        ]
+      },
+      "hoian": {
+        "cheap": [
+          "Arrivals — find the shared shuttle desk/counter in the terminal (or book online) and pay at the desk.",
+          "Board the shared shuttle bus toward Hoi An Ancient Town — runs hourly in the daytime (last ~21:00).",
+          "Direct, no transfer — ~50 min.",
+          "Get off at Hoi An Ancient Town / your hotel drop point."
+        ],
+        "easy": [
+          "Walk out to the Grab pickup lane outside Arrivals (ignore touts inside; +₫10,000 airport gate fee).",
+          "Book GrabCar / private car in the app (~₫360,000) or take a pre-booked private transfer (₫320k–380k).",
+          "Direct, no transfer — ~45 min.",
+          "Drop at your Hoi An hotel / Ancient Town."
+        ],
+        "taxi": [
+          "Walk out to the Grab pickup lane outside Arrivals (ignore touts inside; +₫10,000 airport gate fee).",
+          "Book GrabCar / private car in the app (~₫360,000) or take a pre-booked private transfer (₫320k–380k).",
+          "Direct, no transfer — ~45 min.",
+          "Drop at your Hoi An hotel / Ancient Town."
+        ]
+      }
+    },
+    "DPS": {
+      "canggu": {
+        "cheap": [
+          "Arrivals — walk out past the taxi touts to the official Grab Lounge / rideshare pickup outside International Arrivals; open the Grab or Gojek app.",
+          "Book a GrabCar / GoCar toward Canggu · Seminyak (fixed price in the app).",
+          "Direct, no transfer — ~45–75 min (Bali traffic is heavy).",
+          "Drop at your hotel / villa door."
+        ],
+        "easy": [
+          "Arrivals — a pre-booked private transfer driver waits in the Arrivals hall with your name sign (or meet at the Grab Lounge for app rides).",
+          "Confirm the flat rate (Rp 250,000) and destination with the driver.",
+          "Direct, no transfer — ~50 min.",
+          "Drop at your hotel / villa door."
+        ],
+        "taxi": [
+          "Arrivals — a pre-booked private transfer driver waits in the Arrivals hall with your name sign (or meet at the Grab Lounge for app rides).",
+          "Confirm the flat rate (Rp 250,000) and destination with the driver.",
+          "Direct, no transfer — ~50 min.",
+          "Drop at your hotel / villa door in Canggu / Seminyak."
+        ]
+      },
+      "ubud": {
+        "cheap": [
+          "Arrivals — walk out past the taxi touts to the official Grab Lounge / rideshare pickup outside International Arrivals; open the Grab or Gojek app.",
+          "Book a GrabCar / GoCar toward Ubud (fixed price in the app).",
+          "Direct, no transfer — ~75–100 min (allow 90+ min in afternoon traffic).",
+          "Drop at your Ubud hotel / villa door."
+        ],
+        "easy": [
+          "Arrivals — a pre-booked private transfer driver waits in the Arrivals hall with your name sign.",
+          "Confirm the flat rate (Rp 380,000) and destination with the driver.",
+          "Direct, no transfer — ~80 min (AC car with luggage help).",
+          "Drop at your Ubud hotel / villa door."
+        ],
+        "taxi": [
+          "Arrivals — a pre-booked private transfer driver waits in the Arrivals hall with your name sign.",
+          "Confirm the flat rate (Rp 380,000) and destination with the driver.",
+          "Direct, no transfer — ~80 min.",
+          "Drop at your Ubud hotel / villa door."
+        ]
+      }
+    },
+    "FCO": {
+      "termini": {
+        "cheap": [
+          "Exit T3 Arrivals and follow the bus/shuttle signs to the bus bays outside the terminal (Terravision / SIT signs); buy a ticket at the counter, online, or on board.",
+          "Board the Terravision or SIT Shuttle Bus toward Roma Termini.",
+          "Direct, no transfer — ~50 min (traffic-dependent).",
+          "Get off at Roma Termini (Via Marsala / Via Giolitti side) → walk or metro to your hotel."
+        ],
+        "easy": [
+          "Follow the train signs from T1/T3 to Fiumicino Aeroporto station (walkway from the terminal); tap contactless Visa/Mastercard at the gates or buy a €14 ticket.",
+          "Board the Leonardo Express toward Roma Termini (non-stop, every 15 min).",
+          "Direct, no transfer — ~32 min.",
+          "Get off at Roma Termini — follow signs to the exits / metro for your hotel."
+        ],
+        "taxi": [
+          "T3 Arrivals — official white taxi rank outside (ignore touts inside the terminal).",
+          "Tell the driver your hotel inside the Aurelian Walls — official flat €55 (up to 4 pax).",
+          "Direct, no transfer — ~45 min.",
+          "Drop at your hotel door."
+        ]
+      }
+    },
+    "BCN": {
+      "catalunya": {
+        "cheap": [
+          "T2: follow 'Rodalies / R2 Nord' signs along the covered walkway to the Aeroport station. T1: take the free T1–T2 shuttle bus first. Buy a T-Casual card (€12.55, 10 rides — covers R2 + Metro) at the station machine.",
+          "Board the R2 Nord train toward Barcelona (Sants · Passeig de Gràcia · El Clot-Aragó) — every ~30 min.",
+          "Transfer at Passeig de Gràcia to Metro L3 toward Trinitat Nova — 1 stop to Plaça de Catalunya (~35 min total).",
+          "Get off at Catalunya station — follow the exits for Plaça de Catalunya / La Rambla."
+        ],
+        "easy": [
+          "T1: exit Arrivals (Floor 0) to the Aerobús A1 stop right outside; T2: Aerobús A2 stop outside T2B/T2C. Buy a ticket at the machine/online/on board.",
+          "Board Aerobús A1 (T1) or A2 (T2) toward Plaça de Catalunya — 24/7, every ~10 min.",
+          "Direct, no transfer — ~35 min (luggage racks & Wi-Fi).",
+          "Get off at Plaça de Catalunya (final stop) → walk to your hotel."
+        ],
+        "taxi": [
+          "Arrivals — official black-and-yellow taxi rank outside (or book FreeNow / Uber).",
+          "Tell the driver 'Plaça de Catalunya' (~€35–42).",
+          "Direct, no transfer — ~25 min.",
+          "Drop at your hotel door."
+        ]
+      }
+    },
+    "JFK": {
+      "manhattan": {
+        "cheap": [
+          "Follow the 'AirTrain' signs from your terminal to the AirTrain station; tap OMNY/contactless at the gate ($8.75).",
+          "Board the AirTrain toward Jamaica Station (for the LIRR / E subway).",
+          "Transfer at Jamaica: LIRR to Penn Station / Grand Central Madison (~20 min, CityTicket ~$5) or the E subway toward World Trade Center (~40 min, $2.90) — 1 transfer, ~55 min total.",
+          "Get off at Penn Station (34th St), Grand Central (42nd St) or your Midtown E-train stop → walk to your hotel."
+        ],
+        "easy": [
+          "Follow the 'Taxi' signs from Arrivals to the official yellow cab stand (ignore terminal hustlers); or book Uber/Lyft at the designated pickup.",
+          "Tell the driver your Manhattan hotel — official flat rate $70 + tolls/surcharges (~$85 total, up to 4 pax).",
+          "Direct, no transfer — ~50–75 min.",
+          "Drop at your hotel door."
+        ],
+        "taxi": [
+          "Follow the 'Taxi' signs from Arrivals to the official yellow cab stand (ignore terminal hustlers); or book Uber/Lyft at the designated pickup.",
+          "Tell the driver your Manhattan hotel — official flat rate $70 + tolls/surcharges (~$85 total, up to 4 pax).",
+          "Direct, no transfer — ~50–75 min.",
+          "Drop at your hotel door."
+        ]
+      }
+    },
+    "LAX": {
+      "downtown": {
+        "cheap": [
+          "Walk out of Arrivals and follow the blue 'FlyAway' signs to the bus stop on the outer curb; pay with a contactless Visa/Mastercard onboard or in the FlyAway app.",
+          "Board the FlyAway bus toward Union Station (non-stop, every 30 min, 24/7).",
+          "Direct, no transfer — ~40 min (traffic-dependent).",
+          "Get off at Union Station — Downtown LA; Metro/Metrolink connections are inside."
+        ],
+        "easy": [
+          "Exit Arrivals and take the free green LAX-it shuttle outside to the LAX-it lot (Uber/Lyft/taxi pickup — not at the terminal curb).",
+          "Request Uber/Lyft in the app or join the taxi queue in the LAX-it lot.",
+          "Direct, no transfer — ~35 min.",
+          "Drop at your Downtown LA hotel."
+        ],
+        "taxi": [
+          "Exit Arrivals and take the free green LAX-it shuttle outside to the LAX-it lot (Uber/Lyft/taxi pickup — not at the terminal curb).",
+          "Request Uber/Lyft in the app or join the taxi queue in the LAX-it lot.",
+          "Direct, no transfer — ~35 min.",
+          "Drop at your Downtown LA hotel."
+        ]
+      },
+      "hollywood": {
+        "cheap": [
+          "Walk out of Arrivals and follow the blue 'FlyAway' signs to the bus stop on the outer curb; pay with a contactless Visa/Mastercard onboard or in the FlyAway app.",
+          "Board the FlyAway bus toward Union Station (~40 min, non-stop).",
+          "At Union Station transfer to Metro B Line (Red) toward North Hollywood — Hollywood/Vine or Hollywood/Highland ~20 min. For Santa Monica, B Line to 7th St/Metro Center then E Line toward Downtown Santa Monica (~50 min). Tap TAP/contactless ($1.75).",
+          "Get off at Hollywood/Vine, Hollywood/Highland or Downtown Santa Monica."
+        ],
+        "easy": [
+          "Exit Arrivals and take the free green LAX-it shuttle outside to the LAX-it lot (Uber/Lyft pickup — not at the terminal curb).",
+          "Request Uber/Lyft in the app toward Hollywood / Santa Monica.",
+          "Direct, no transfer — ~40 min.",
+          "Drop at your hotel door."
+        ],
+        "taxi": [
+          "Exit Arrivals and take the free green LAX-it shuttle outside to the LAX-it lot (Uber/Lyft/taxi pickup — not at the terminal curb).",
+          "Request Uber/Lyft in the app or join the taxi queue toward Hollywood / Santa Monica.",
+          "Direct, no transfer — ~40 min.",
+          "Drop at your hotel door."
+        ]
+      }
+    },
+    "YVR": {
+      "downtown": {
+        "cheap": [
+          "Follow the 'Canada Line / SkyTrain' signs from International Arrivals to YVR–Airport Station; tap Visa/Mastercard/Apple Pay at the gate (C$9.20 incl. C$5 YVR AddFare).",
+          "Board the Canada Line train toward Waterfront (Downtown) — every ~6–10 min.",
+          "Direct, no transfer — ~26 min to Downtown.",
+          "Get off at Vancouver City Centre (Granville/Georgia) or Waterfront (Canada Place / Gastown)."
+        ],
+        "easy": [
+          "International Arrivals — follow the 'Taxi' signs to the official taxi rank outside (or request Uber at the designated pickup area).",
+          "Tell the driver your Downtown hotel — zone flat fare ~C$36–41 (card accepted).",
+          "Direct, no transfer — ~30 min.",
+          "Drop at your hotel door."
+        ],
+        "taxi": [
+          "International Arrivals — follow the 'Taxi' signs to the official taxi rank outside (or request Uber at the designated pickup area).",
+          "Tell the driver your Downtown hotel — zone flat fare ~C$36–41 (card accepted).",
+          "Direct, no transfer — ~30 min.",
+          "Drop at your hotel door."
+        ]
+      }
+    }
+  },
+  "ko": {
+    "ICN": {
+      "hongdae": {
+        "cheap": [
+          "T1·T2 지하 1층 AREX 승강장(교통센터) — CU/GS25에서 T-money를 사거나 컨택리스 카드로 개찰구를 통과하세요.",
+          "서울역 방면 AREX 일반열차를 타세요 (직통열차는 김포공항·홍대입구를 무정차로 지나갑니다).",
+          "환승 없이 직행 — 약 53분.",
+          "홍대입구역 하차, 9번 출구 → 홍대 번화가. 신촌은 2호선 1정거장 또는 택시 5분."
+        ],
+        "easy": [
+          "T1: 1층 6A-1 승차장 · T2: 지하 1층 교통센터 30번 승강장 — 매표소·무인발권기에서 표를 사거나 버스에서 T-money를 태그하세요.",
+          "홍대·신촌 방면 공항 리무진 6002번 탑승 (기사님이 큰 짐을 실어줌).",
+          "환승 없이 직행 — 약 65분.",
+          "홍대입구·신촌 번화가 바로 앞 정류장 하차 → 숙소까지 도보."
+        ],
+        "taxi": [
+          "T1·T2 1층 도착층 — 'Taxi' 표지판을 따라 공식 택시 승강장으로 가거나, 우버·카카오T에서 지정 픽업대로 호출하세요.",
+          "기사님께 '홍대입구역 / 신촌'이라고 말하거나 앱에 목적지를 입력하세요 — 미터기 요금 + 톨비.",
+          "환승 없이 직행 — 약 55분.",
+          "홍대·신촌 숙소 앞에 바로 내려줍니다."
+        ]
+      },
+      "myeongdong": {
+        "cheap": [
+          "T1·T2 지하 1층 AREX 승강장 — CU/GS25에서 T-money를 사거나 컨택리스 카드로 개찰구를 통과하세요.",
+          "서울역 방면 AREX 일반열차 탑승 (AREX 직통열차 ₩11,000, 43분은 지정석이라 서울역까지 더 빠름).",
+          "서울역에서 4호선 진접 방면으로 환승 — 2정거장이면 명동(약 5분), 총 약 68분.",
+          "명동역 하차, 5–8번 출구 → 명동 숙소까지 도보."
+        ],
+        "easy": [
+          "T1: 1층 5B-2 승차장 · T2: 지하 1층 교통센터 28번 승강장 — 매표소·발권기에서 표를 사거나 T-money를 태그하세요.",
+          "명동 방면 공항 리무진 6015번 탑승 (명동 주요 호텔에 정차).",
+          "환승 없이 직행 — 약 75분.",
+          "명동 숙소 정류장(명동역·세종호텔 부근) 하차."
+        ],
+        "taxi": [
+          "T1·T2 1층 도착층 — 공식 택시 승강장('Taxi' 표지판) 또는 우버·카카오T 픽업대.",
+          "기사님께 '명동'이라고 말하세요 — 미터기 요금 + 톨비.",
+          "환승 없이 직행 — 약 65분.",
+          "명동 숙소 앞에 바로 내려줍니다."
+        ]
+      },
+      "yongsan": {
+        "cheap": [
+          "T1·T2 지하 1층 AREX 승강장 — T-money 또는 컨택리스 카드로 통과.",
+          "서울역 방면 AREX 일반열차를 타고 공덕에서 내리세요 (또는 서울역까지 계속).",
+          "공덕에서 경의중앙선 용산·이촌 방면으로 환승 — 2정거장(약 8분); 또는 서울역에서 1호선 천안·신창 방면 1정거장.",
+          "용산역 하차 — 아이파크몰·용산역 광장 방향 표지판을 따라가거나, 이촌·한남은 짧은 택시."
+        ],
+        "easy": [
+          "T1: 1층 5B-4(6001) 또는 6번(6030) · T2: 지하 1층 29번(6001) 또는 32번(6030) — 표를 사거나 T-money 태그.",
+          "용산·이촌·한남 방면 공항 리무진 6001 또는 6030번 탑승.",
+          "환승 없이 직행 — 약 70분.",
+          "용산역 또는 이촌·한남 호텔 정류장 하차."
+        ],
+        "taxi": [
+          "T1·T2 1층 도착층 — 공식 택시 승강장 또는 우버·카카오T 픽업대.",
+          "기사님께 '용산역 / 이촌 / 한남'이라고 말하세요 — 미터기 + 톨비.",
+          "환승 없이 직행 — 약 60분.",
+          "용산 숙소 앞에 바로 내려줍니다."
+        ]
+      },
+      "seongsu": {
+        "cheap": [
+          "T1·T2 지하 1층 AREX 승강장 — T-money 또는 컨택리스 카드로 통과.",
+          "서울역 방면 AREX 일반열차를 타고 홍대입구에서 내리세요.",
+          "홍대입구에서 2호선 내선순환(시청·왕십리 방면)으로 환승 — 성수까지 직행, 약 28분; 총 약 85분.",
+          "성수역 하차, 1번 출구 → 성수동 카페거리."
+        ],
+        "easy": [
+          "T1: 1층 6A-2 승차장 · T2: 지하 1층 교통센터 25번 승강장 — 표를 사거나 T-money 태그.",
+          "성수·건대입구 방면 공항 리무진 6013번 탑승.",
+          "환승 없이 직행 — 약 85분 (짐 들고 출퇴근 2호선 만원 지하철 안 타도 됨).",
+          "성수·건대입구 정류장 하차 → 숙소까지 도보."
+        ],
+        "taxi": [
+          "T1·T2 1층 도착층 — 공식 택시 승강장 또는 우버·카카오T 픽업대.",
+          "기사님께 '성수역'이라고 말하세요 — 미터기 + 톨비.",
+          "환승 없이 직행 — 약 70분.",
+          "성수 숙소 앞에 바로 내려줍니다."
+        ]
+      },
+      "gangnam": {
+        "cheap": [
+          "T1·T2 지하 1층 AREX 승강장 — T-money 또는 컨택리스 카드로 통과.",
+          "서울역 방면 AREX 일반열차를 타고 김포공항에서 내리세요.",
+          "김포공항에서 9호선 급행(중앙보훈병원 방면)으로 환승 — 신논현까지 약 35분; 강남역은 신분당선 1정거장 환승(또는 택시 5분). 총 약 78분.",
+          "신논현 또는 강남역 하차(10–12번 출구 → 강남대로) → 숙소까지 도보."
+        ],
+        "easy": [
+          "T1: 1층 4A-3(6009) 또는 4B-1(6020) · T2: 지하 1층 15번(6009) 또는 16번(6020) — 표를 사거나 T-money 태그.",
+          "강남 방면 공항 리무진 6009 또는 6020번 탑승.",
+          "환승 없이 직행 — 약 75분 (큰 짐 들고 지하철 계단보다 훨씬 편함).",
+          "강남·역삼·고속터미널 호텔 정류장 하차."
+        ],
+        "taxi": [
+          "T1·T2 1층 도착층 — 공식 택시 승강장 또는 우버·카카오T 픽업대.",
+          "기사님께 '강남역'이라고 말하세요 — 미터기 + 톨비.",
+          "환승 없이 직행 — 약 70분.",
+          "강남 숙소 앞에 바로 내려줍니다."
+        ]
+      },
+      "bundang": {
+        "cheap": [
+          "T1·T2 지하 1층 AREX 승강장 — T-money 또는 컨택리스 카드로 통과.",
+          "서울역 방면 AREX 일반열차를 타고 김포공항에서 내리세요.",
+          "김포공항에서 9호선 급행(중앙보훈병원 방면) → 신논현에서 신분당선 광교 방면 환승 → 정자 하차 후 수인분당선 1–2정거장(서현/야탑). 거리 추가 요금이 붙고 기후동행카드는 못 씁니다. 총 약 105분.",
+          "서현 또는 야탑역 하차 → 숙소 방향 표지판을 따라가세요."
+        ],
+        "easy": [
+          "T1: 1층 경기버스 9번 승차장 · T2: 지하 1층 교통센터 39번 승강장 — Bustago/TmoneyGO에서 예약하거나 T-money 태그.",
+          "서현·판교·야탑 방면 경기버스 5300 또는 5400번 탑승 (좌석 지정).",
+          "환승 없이 직행 — 약 75분 (서울 리무진보다 저렴).",
+          "서현·판교·야탑 정류장 하차 → 숙소까지 도보."
+        ],
+        "taxi": [
+          "T1·T2 1층 도착층 — 공식 택시 승강장 또는 우버·카카오T 픽업대.",
+          "기사님께 '분당 서현 / 판교 / 야탑'이라고 말하세요 — 미터기 + 톨비.",
+          "환승 없이 직행 — 약 75분.",
+          "분당 숙소 앞에 바로 내려줍니다."
+        ]
+      },
+      "itaewon": {
+        "cheap": [
+          "T1·T2 지하 1층 AREX 승강장 — T-money 또는 컨택리스 카드로 통과.",
+          "서울역 방면 AREX 일반열차를 타고 공덕에서 내리세요.",
+          "공덕에서 6호선 봉화산 방면으로 환승 — 이태원·한강진까지 약 12분; 총 약 70분.",
+          "이태원역(1번 출구 → 이태원로) 또는 한강진역(2번 출구 → 한남) 하차."
+        ],
+        "easy": [
+          "T1: 1층 6번 승차장 · T2: 지하 1층 교통센터 32번 승강장 — 표를 사거나 T-money 태그.",
+          "이태원·한남 방면 공항 리무진 6030번 탑승.",
+          "환승 없이 직행 — 약 75분.",
+          "해밀턴호텔(이태원) 또는 그랜드하얏트·한남 정류장 하차."
+        ],
+        "taxi": [
+          "T1·T2 1층 도착층 — 공식 택시 승강장 또는 우버·카카오T 픽업대.",
+          "기사님께 '이태원 / 한남동'이라고 말하세요 — 미터기 + 톨비.",
+          "환승 없이 직행 — 약 65분.",
+          "이태원·한남 숙소 앞에 바로 내려줍니다."
+        ]
+      },
+      "dongdaemun": {
+        "cheap": [
+          "T1·T2 지하 1층 AREX 승강장 — T-money 또는 컨택리스 카드로 통과.",
+          "서울역 방면 AREX 일반열차 탑승 (직통열차 ₩11,000, 43분은 서울역까지 더 빠름).",
+          "서울역에서 4호선 진접 방면으로 환승 — 5정거장이면 동대문역사문화공원(약 10분), 총 약 72분.",
+          "동대문역사문화공원역 하차, 1–2번 출구 → DDP."
+        ],
+        "easy": [
+          "T1: 1층 5B-4(6001) 또는 6A-1(6002) · T2: 지하 1층 29번(6001) 또는 30번(6002) — 표를 사거나 T-money 태그.",
+          "동대문 방면 공항 리무진 6001 또는 6002번 탑승 (6001은 토요코인·DDP, 6002는 동대문역 정차).",
+          "환승 없이 직행 — 약 80분.",
+          "DDP·토요코인 정류장(6001) 또는 동대문역 정류장(6002) 하차."
+        ],
+        "taxi": [
+          "T1·T2 1층 도착층 — 공식 택시 승강장 또는 우버·카카오T 픽업대.",
+          "기사님께 '동대문 / DDP'라고 말하세요 — 미터기 + 톨비.",
+          "환승 없이 직행 — 약 70분.",
+          "동대문 숙소 앞에 바로 내려줍니다."
+        ]
+      },
+      "jamsil": {
+        "cheap": [
+          "T1·T2 지하 1층 AREX 승강장 — T-money 또는 컨택리스 카드로 통과.",
+          "서울역 방면 AREX 일반열차를 타고 김포공항에서 내리세요.",
+          "김포공항에서 9호선 급행(중앙보훈병원 방면) → 종합운동장 하차 후 2호선 1정거장 잠실(또는 석촌고분 하차 후 짧은 택시). 총 약 90분.",
+          "잠실역 하차 — 롯데월드몰·롯데월드와 바로 연결(1–4번 출구)."
+        ],
+        "easy": [
+          "T1: 1층 4B-3(6006) · T2: 지하 1층 14번(6006) — 6000/6006 표지판을 확인하고 표를 사거나 T-money 태그.",
+          "잠실·롯데월드 방면 공항 리무진 6006 또는 6000번 탑승.",
+          "환승 없이 직행 — 약 85분.",
+          "롯데월드·잠실역 바로 앞 하차."
+        ],
+        "taxi": [
+          "T1·T2 1층 도착층 — 공식 택시 승강장 또는 우버·카카오T 픽업대.",
+          "기사님께 '잠실역 / 롯데월드'라고 말하세요 — 미터기 + 톨비.",
+          "환승 없이 직행 — 약 75분.",
+          "잠실 숙소 앞에 바로 내려줍니다."
+        ]
+      }
+    },
+    "GMP": {
+      "hongdae": {
+        "cheap": [
+          "지하 연결 통로로 김포공항역 지하 1층 — AREX·9호선·5호선 승강장. T-money 또는 컨택리스 카드로 개찰구 통과.",
+          "서울역 방면 AREX 일반열차 탑승.",
+          "환승 없이 직행 — 약 14분.",
+          "홍대입구역 하차, 9번 출구 → 홍대 거리. 신촌은 2호선 1정거장 또는 택시 5분."
+        ],
+        "easy": [
+          "1층 도착층 — 바로 밖 공식 택시 승강장 (또는 우버·카카오T 호출).",
+          "기사님께 '홍대입구역 / 신촌'이라고 말하거나 앱에 입력.",
+          "환승 없이 직행 — 약 25분 (약 ₩22,000).",
+          "홍대·신촌 숙소 앞에 바로 내려줍니다."
+        ],
+        "taxi": [
+          "1층 도착층 — 바로 밖 공식 택시 승강장 (또는 우버·카카오T 픽업대 호출).",
+          "기사님께 '홍대입구역 / 신촌'이라고 말하거나 앱에 입력.",
+          "환승 없이 직행 — 약 25분 (약 ₩22,000).",
+          "홍대·신촌 숙소 앞에 바로 내려줍니다."
+        ]
+      },
+      "myeongdong": {
+        "cheap": [
+          "김포공항역 지하 1층 AREX 승강장 — T-money 또는 컨택리스 카드로 통과.",
+          "서울역 방면 AREX 일반열차 탑승.",
+          "서울역까지 직행(약 22분); 명동은 4호선 진접 방면 환승 2정거장.",
+          "명동역 하차, 5–8번 출구(또는 서울역에서 도보) → 숙소."
+        ],
+        "easy": [
+          "1층 도착층에서 나와 공항버스 표지판을 따라 6021번 정류장으로 — 버스에서 T-money·컨택리스 태그.",
+          "명동 방면 6021번 버스 탑승.",
+          "환승 없이 직행 — 약 45분.",
+          "명동 정류장 하차 → 숙소까지 도보."
+        ],
+        "taxi": [
+          "1층 도착층 — 공식 택시 승강장 또는 우버·카카오T 픽업대.",
+          "기사님께 '명동'이라고 말하세요.",
+          "환승 없이 직행 — 약 35분 (약 ₩28,000).",
+          "명동 숙소 앞에 바로 내려줍니다."
+        ]
+      },
+      "yongsan": {
+        "cheap": [
+          "김포공항역 지하 1층 AREX 승강장 — T-money 또는 컨택리스 카드로 통과.",
+          "서울역 방면 AREX 일반열차를 타고 공덕에서 내리세요.",
+          "공덕에서 경의중앙선 용산·이촌 방면 환승 — 2정거장이면 용산역(약 8분).",
+          "용산역 하차 — 아이파크몰·용산역 광장 방향 표지판을 따라가세요."
+        ],
+        "easy": [
+          "1층 도착층 — 바로 밖 공식 택시 승강장 (또는 우버·카카오T 호출).",
+          "기사님께 '용산역'이라고 말하거나 앱에 입력.",
+          "환승 없이 직행 — 약 30분 (약 ₩26,000).",
+          "용산 숙소 앞에 바로 내려줍니다."
+        ],
+        "taxi": [
+          "1층 도착층 — 바로 밖 공식 택시 승강장 (또는 우버·카카오T 픽업대 호출).",
+          "기사님께 '용산역'이라고 말하거나 앱에 입력.",
+          "환승 없이 직행 — 약 30분 (약 ₩26,000).",
+          "용산 숙소 앞에 바로 내려줍니다."
+        ]
+      },
+      "seongsu": {
+        "cheap": [
+          "김포공항역 지하 1층 AREX 승강장 — T-money 또는 컨택리스 카드로 통과.",
+          "서울역 방면 AREX 일반열차를 타고 홍대입구에서 내리세요.",
+          "홍대입구에서 2호선 내선순환(시청·왕십리 방면) 환승 — 성수까지 직행, 약 28분; 총 약 48분.",
+          "성수역 하차, 1번 출구 → 성수동 카페거리."
+        ],
+        "easy": [
+          "김포공항역 지하 1층 9호선 승강장 — T-money 또는 컨택리스 카드로 통과.",
+          "9호선 급행(중앙보훈병원 방면) 탑승 — 김포공항이 출발역이라 앉아서 갑니다.",
+          "당산에서 2호선 내선순환(합정·시청·왕십리 방면) 환승 — 성수까지 약 30분.",
+          "성수역 하차, 1번 출구 → 성수동 카페거리."
+        ],
+        "taxi": [
+          "1층 도착층 — 공식 택시 승강장 또는 우버·카카오T 픽업대.",
+          "기사님께 '성수역'이라고 말하세요.",
+          "환승 없이 직행 — 약 45분 (약 ₩38,000).",
+          "성수 숙소 앞에 바로 내려줍니다."
+        ]
+      },
+      "gangnam": {
+        "cheap": [
+          "김포공항역 지하 1층 9호선 승강장 — T-money 또는 컨택리스 카드로 통과.",
+          "9호선 급행(중앙보훈병원 방면) 탑승 — 김포공항이 출발역이라 앉아서 갑니다.",
+          "신논현까지 직행 약 32분; 강남역은 신분당선 1정거장 환승(또는 택시 5분).",
+          "신논현 또는 강남역 하차(10–12번 출구 → 강남대로)."
+        ],
+        "easy": [
+          "1층 도착층 — 공항 리무진 정류장(6000/6101 표지판); 버스에서 T-money·컨택리스 태그.",
+          "강남 방면 공항 리무진 6000 또는 6101번 탑승.",
+          "환승 없이 직행 — 약 50분.",
+          "고속터미널·강남 호텔 정류장 하차."
+        ],
+        "taxi": [
+          "1층 도착층 — 공식 택시 승강장 또는 우버·카카오T 픽업대.",
+          "기사님께 '강남역'이라고 말하세요.",
+          "환승 없이 직행 — 약 40분 (약 ₩36,000).",
+          "강남 숙소 앞에 바로 내려줍니다."
+        ]
+      },
+      "bundang": {
+        "cheap": [
+          "김포공항역 지하 1층 9호선 승강장 — T-money 또는 컨택리스 카드로 통과.",
+          "9호선 급행(중앙보훈병원 방면)을 타고 신논현에서 내리세요.",
+          "신논현에서 신분당선 광교 방면 환승 → 정자 하차 후 수인분당선 1–2정거장(서현/야탑). 거리 추가 요금이 붙고 기후동행카드는 못 씁니다. 총 약 55분.",
+          "서현 또는 야탑역 하차 → 숙소 방향 표지판을 따라가세요."
+        ],
+        "easy": [
+          "1층 도착층 — 밖 경기버스 정류장(5100 표지판); 버스에서 T-money·컨택리스 태그.",
+          "야탑·서현·미금·오리 방면 경기버스 5100번 탑승.",
+          "환승 없이 직행 — 약 65분.",
+          "야탑·서현 정류장 하차 → 숙소까지 도보."
+        ],
+        "taxi": [
+          "1층 도착층 — 공식 택시 승강장 또는 우버·카카오T 픽업대.",
+          "기사님께 '분당 야탑 / 서현'이라고 말하세요.",
+          "환승 없이 직행 — 약 55분 (약 ₩52,000).",
+          "분당 숙소 앞에 바로 내려줍니다."
+        ]
+      },
+      "itaewon": {
+        "cheap": [
+          "김포공항역 지하 1층 AREX 승강장 — T-money 또는 컨택리스 카드로 통과.",
+          "서울역 방면 AREX 일반열차를 타고 공덕에서 내리세요.",
+          "공덕에서 6호선 봉화산 방면 환승 — 이태원·한강진까지 약 12분; 총 약 34분.",
+          "이태원역(1번 출구 → 이태원로) 또는 한강진역(2번 출구 → 한남) 하차."
+        ],
+        "easy": [
+          "1층 도착층 — 바로 밖 공식 택시 승강장 (또는 우버·카카오T 호출).",
+          "기사님께 '이태원 / 한남동'이라고 말하거나 앱에 입력.",
+          "환승 없이 직행 — 약 35분 (약 ₩30,000).",
+          "이태원·한남 숙소 앞에 바로 내려줍니다."
+        ],
+        "taxi": [
+          "1층 도착층 — 바로 밖 공식 택시 승강장 (또는 우버·카카오T 픽업대 호출).",
+          "기사님께 '이태원 / 한남동'이라고 말하거나 앱에 입력.",
+          "환승 없이 직행 — 약 35분 (약 ₩30,000).",
+          "이태원·한남 숙소 앞에 바로 내려줍니다."
+        ]
+      },
+      "dongdaemun": {
+        "cheap": [
+          "김포공항역 지하 1층 5호선 승강장 — T-money 또는 컨택리스 카드로 통과.",
+          "5호선 하남검단산·상일동 방면(동쪽 방향 아무 열차나 DDP 경유) 탑승.",
+          "환승 없이 직행 — 약 42분 (대안: AREX 서울역 + 4호선 진접 방면).",
+          "동대문역사문화공원역 하차, 1–2번 출구 → DDP."
+        ],
+        "easy": [
+          "1층 도착층 — 공항버스 정류장(6021 표지판); 버스에서 T-money·컨택리스 태그.",
+          "동대문·DDP 방면 6021번 버스 탑승.",
+          "환승 없이 직행 — 약 50분 (길 막힐 땐 5호선이 더 빠를 때가 많음).",
+          "동대문·DDP 정류장 하차 → 숙소까지 도보."
+        ],
+        "taxi": [
+          "1층 도착층 — 공식 택시 승강장 또는 우버·카카오T 픽업대.",
+          "기사님께 '동대문 / DDP'라고 말하세요.",
+          "환승 없이 직행 — 약 45분 (약 ₩34,000).",
+          "동대문 숙소 앞에 바로 내려줍니다."
+        ]
+      },
+      "jamsil": {
+        "cheap": [
+          "김포공항역 지하 1층 9호선 승강장 — T-money 또는 컨택리스 카드로 통과.",
+          "9호선 급행(중앙보훈병원 방면)을 타고 종합운동장에서 내리세요.",
+          "종합운동장에서 2호선 잠실 방면 환승 — 1정거장(약 2분); 총 약 50분.",
+          "잠실역 하차 — 롯데월드몰·롯데월드와 바로 연결(1–4번 출구)."
+        ],
+        "easy": [
+          "1층 도착층 — 바로 밖 공식 택시 승강장 (또는 우버·카카오T 호출).",
+          "기사님께 '잠실역 / 롯데월드'라고 말하거나 앱에 입력.",
+          "환승 없이 직행 — 약 50분 (약 ₩46,000).",
+          "잠실 숙소 앞에 바로 내려줍니다."
+        ],
+        "taxi": [
+          "1층 도착층 — 바로 밖 공식 택시 승강장 (또는 우버·카카오T 픽업대 호출).",
+          "기사님께 '잠실역 / 롯데월드'라고 말하거나 앱에 입력.",
+          "환승 없이 직행 — 약 50분 (약 ₩46,000).",
+          "잠실 숙소 앞에 바로 내려줍니다."
+        ]
+      }
+    },
+    "NRT": {
+      "shinjuku": {
+        "cheap": [
+          "T1 또는 T2·3 지하 1층 게이세이 승강장 — 발매기·매표소에서 스카이라이너 표 구입(온라인 QR도 가능).",
+          "게이세이 스카이라이너 게이세이우에노 방면 탑승 (지정석, 닛포리까지 무정차 약 36분). 알뜰 옵션: 쾌속 약 95분, ¥1,350.",
+          "닛포리에서 내려 JR 야마노테선 신주쿠·이케부쿠로 방면으로 환승 — 약 25분 (JR 개찰구에서 Suica 태그).",
+          "신주쿠역 하차 — 동쪽 출구는 가부키초, 서쪽 출구는 호텔·버스터미널."
+        ],
+        "easy": [
+          "T1 또는 T2·3 지하 1층 JR 승강장 — 매표소·발매기에서 나리타 익스프레스(N'EX) 지정석 표 구입.",
+          "나리타 익스프레스(N'EX) 신주쿠행 탑승 (승강장에서 행선지와 차량 번호 확인).",
+          "환승 없이 직행 — 약 85분, 전용 짐칸 있음.",
+          "신주쿠역 하차 — 동쪽·서쪽 출구."
+        ],
+        "taxi": [
+          "T1·T2 1층 도착 로비 — 밖 택시 승강장(또는 GO Taxi·우버 호출 후 픽업대로).",
+          "기사님께 '新宿(신주쿠)'라고 말하세요 — 정액 택시 약 ¥28,000–32,000.",
+          "환승 없이 직행 — 약 80분.",
+          "신주쿠 숙소 앞에 바로 내려줍니다."
+        ]
+      },
+      "tokyo": {
+        "cheap": [
+          "T1 1층 7번 승강장 · T2 1층 6번 승강장 · T3 1층 5번 승강장 — 초록색 LCB 카운터에서 표를 사거나 정류장에서 Suica/PASMO로 결제.",
+          "도쿄역·긴자 방면 TYO-NRT 버스 탑승 (20–30분 간격).",
+          "환승 없이 직행 — 약 65분 (교통 상황에 따라 변동).",
+          "도쿄역 야에스 출구 또는 긴자역 정류장 하차."
+        ],
+        "easy": [
+          "T1 또는 T2·T3 지하 1층 JR 승강장 — 매표소·발매기에서 나리타 익스프레스(N'EX) 표 구입.",
+          "N'EX 도쿄·신주쿠 방면 탑승 — 도쿄역이 첫 주요 정차역.",
+          "환승 없이 직행 — 약 53분.",
+          "도쿄역 하차 — 야에스·마루노우치 출구 (긴자는 도보 10분 또는 지하철 1정거장)."
+        ],
+        "taxi": [
+          "T1·T2 1층 도착 로비 — 밖 택시 승강장(또는 GO Taxi·우버).",
+          "기사님께 '東京駅 / 銀座(도쿄역·긴자)'라고 말하세요 — 정액 약 ¥24,000.",
+          "환승 없이 직행 — 약 65분.",
+          "도쿄·긴자 숙소 앞에 바로 내려줍니다."
+        ]
+      },
+      "shibuya": {
+        "cheap": [
+          "T1 또는 T2·3 지하 1층 게이세이 승강장 — 발매기·매표소에서 스카이라이너 표 구입.",
+          "게이세이 스카이라이너 게이세이우에노 방면 탑승, 닛포리에서 하차(약 36분).",
+          "닛포리에서 JR 야마노테선 우에노·도쿄·시부야 방면으로 환승 — 약 30분.",
+          "시부야역 하차 — 하치코 출구 → 시부야 스크램블 교차로."
+        ],
+        "easy": [
+          "T1 또는 T2·T3 지하 1층 JR 승강장 — 나리타 익스프레스(N'EX) 지정석 표 구입.",
+          "N'EX 신주쿠·시부야 방면 탑승 (도쿄역에서 차량이 분리되니 차량 번호 확인).",
+          "환승 없이 직행 — 약 78분, 짐 둘 공간 넉넉.",
+          "시부야역 하차 — 하치코 출구."
+        ],
+        "taxi": [
+          "T1·T2 1층 도착 로비 — 밖 택시 승강장(또는 GO Taxi·우버).",
+          "기사님께 '渋谷(시부야)'라고 말하세요 — 정액 약 ¥28,000.",
+          "환승 없이 직행 — 약 80분.",
+          "시부야 숙소 앞에 바로 내려줍니다."
+        ]
+      },
+      "ueno": {
+        "cheap": [
+          "T1 또는 T2·3 지하 1층 게이세이 승강장 — 발매기에서 표 구입 (Suica/PASMO 가능).",
+          "게이세이 본선 쾌속특급·특급 게이세이우에노 방면 탑승 — 스카이라이너가 아니라 라이너 요금이 필요 없는 열차.",
+          "환승 없이 직행 — 약 75분.",
+          "게이세이우에노역 하차 — JR·지하철 우에노와 지하로 연결; 아사쿠사는 긴자선 2정거장 또는 도보 15분."
+        ],
+        "easy": [
+          "T1 또는 T2·T3 지하 1층 게이세이 승강장 — 발매기·매표소·온라인에서 스카이라이너 표 구입.",
+          "게이세이 스카이라이너 게이세이우에노 방면 탑승 (무정차, 지정석).",
+          "환승 없이 직행 — 약 41분 (일본 최고 속도 공항열차).",
+          "게이세이우에노역 하차 → 우에노·아사쿠사."
+        ],
+        "taxi": [
+          "T1·T2 1층 도착 로비 — 밖 택시 승강장(또는 GO Taxi·우버).",
+          "기사님께 '上野(우에노)'라고 말하세요 — 정액 약 ¥23,000.",
+          "환승 없이 직행 — 약 65분.",
+          "우에노·아사쿠사 숙소 앞에 바로 내려줍니다."
+        ]
+      }
+    },
+    "HND": {
+      "shinjuku": {
+        "cheap": [
+          "T3: 2층 도착 로비의 게이큐 개찰구 (T1·T2는 지하 1층) — Suica/PASMO 태그 또는 표 구입.",
+          "게이큐 공항선 시나가와 방면 탑승 (도에이 아사쿠사선 직통 열차도 시나가와에서 내리면 됨).",
+          "시나가와에서 JR 야마노테선 시부야·신주쿠 방면 환승 — 약 25분 (JR 개찰구에서 Suica 태그); 총 약 38분.",
+          "신주쿠역(동쪽·서쪽 출구) 또는 시부야역(하치코 출구) 하차."
+        ],
+        "easy": [
+          "T3 1층 도착 로비 — 밖 공항 리무진버스 정류장 (카운터·발권기에서 표 구입 또는 IC 카드 태그).",
+          "신주쿠·시부야 호텔 방면 공항 리무진버스 탑승 (자정 넘어서도 운행).",
+          "환승 없이 직행 — 약 45분.",
+          "호텔 정류장 또는 신주쿠·시부야 정류장 하차."
+        ],
+        "taxi": [
+          "T3 1층 도착 택시 승강장 (T1·T2도 1층) — 또는 GO Taxi·우버 호출.",
+          "기사님께 '新宿 / 渋谷(신주쿠·시부야)'라고 말하세요 — 정액 약 ¥9,500–11,000.",
+          "환승 없이 직행 — 약 35분.",
+          "신주쿠·시부야 숙소 앞에 바로 내려줍니다."
+        ]
+      },
+      "tokyo": {
+        "cheap": [
+          "T3: 2층 도착 로비·3층 출발 로비의 도쿄 모노레일 개찰구 (T1·T2는 지하 1층) — 표 구입 또는 Suica/PASMO 태그.",
+          "도쿄 모노레일(하네다 익스프레스·쾌속) 하마마쓰초 방면 탑승 — 약 13분.",
+          "하마마쓰초에서 JR 야마노테·게이힌토호쿠선 도쿄·유라쿠초 방면 환승 — 3정거장(약 5분); 총 약 28분.",
+          "도쿄역 하차(야에스·마루노우치 출구) — 긴자는 도보 10분 또는 유라쿠초 1정거장."
+        ],
+        "easy": [
+          "T3: 2층 도착 로비 게이큐 개찰구 (T1·T2는 지하 1층) — Suica/PASMO 태그.",
+          "도에이 아사쿠사선 직통 게이큐 열차(니시마고메·니혼바시 방면) 탑승 — 환승 불필요.",
+          "환승 없이 직행 — 약 35분.",
+          "히가시긴자(긴자) 또는 다카라초(도쿄역 동쪽) 하차."
+        ],
+        "taxi": [
+          "T3 1층 도착 택시 승강장 (T1·T2도 1층) — 또는 GO Taxi·우버.",
+          "기사님께 '東京駅 / 銀座(도쿄역·긴자)'라고 말하세요 — 정액 약 ¥8,000.",
+          "환승 없이 직행 — 약 25분.",
+          "도쿄·긴자 숙소 앞에 바로 내려줍니다."
+        ]
+      }
+    },
+    "KIX": {
+      "namba": {
+        "cheap": [
+          "T1은 2층으로 올라 연락통로를 건너 간사이공항역(난카이 개찰구 오른쪽, 파란 JR은 왼쪽)으로. T2는 무료 셔틀로 에어로플라자 먼저. 표 구입 또는 ICOCA/Suica 태그.",
+          "난카이 공항급행(空港急行) 난바 방면 탑승 — 예약 불필요, 약 15분 간격.",
+          "환승 없이 직행 — 약 44분 (라피트 ¥1,490 지정석은 약 34분으로 업그레이드 가능).",
+          "난카이 난바역 하차 — 난바 워크·도톤보리 방향 표지판을 따라 도보 약 5분."
+        ],
+        "easy": [
+          "T1 2층 연락통로 → 간사이공항역 난카이 개찰구 (T2는 무료 셔틀로 에어로플라자·T1 먼저). 발매기·매표소·온라인에서 라피트 표(¥1,490 지정석) 구입.",
+          "난카이 라피트 특급 난바 방면 탑승 (출발 안내판에서 α/β 확인).",
+          "환승 없이 직행 — 약 34분, 편한 지정석 + 넉넉한 짐칸.",
+          "난카이 난바역 하차 → 도톤보리·난바."
+        ],
+        "taxi": [
+          "T1 1층 도착층 — 밖 택시 승강장 (T2는 터미널 밖 택시 승강장).",
+          "기사님께 '難波(난바)'라고 말하세요.",
+          "환승 없이 직행 — 약 50분 (약 ¥19,000).",
+          "난바 숙소 앞에 바로 내려줍니다."
+        ]
+      },
+      "umeda": {
+        "cheap": [
+          "T1 2층 연락통로 → 간사이공항역 JR 개찰구 (파란 표시; T2는 무료 셔틀로 에어로플라자 먼저). 표 구입 또는 ICOCA 태그.",
+          "JR 간쿠쾌속(関空快速) 오사카역 방면 탑승(약 65분, ¥1,210) — 또는 JR 하루카 특급 오사카·신오사카 방면(약 48분, ¥2,200 지정석).",
+          "환승 없이 직행.",
+          "오사카역 하차 — 미도스지 출구로 나와 우메다·허비스·신한큐호텔 방향."
+        ],
+        "easy": [
+          "T1 1층 도착층 — 밖 리무진버스 정류장(버스 표지판); 발권기·카운터에서 표 구입 또는 IC 카드 태그.",
+          "우메다(허비스 오사카·신한큐호텔) 방면 리무진버스 탑승.",
+          "환승 없이 직행 — 약 60분.",
+          "허비스 오사카·신한큐호텔 하차 → 우메다·오사카역 도보."
+        ],
+        "taxi": [
+          "T1 1층 도착층 — 밖 택시 승강장 (T2는 터미널 밖 택시 승강장).",
+          "기사님께 '梅田 / 大阪駅(우메다·오사카역)'이라고 말하세요.",
+          "환승 없이 직행 — 약 55분 (약 ¥21,000).",
+          "우메다 숙소 앞에 바로 내려줍니다."
+        ]
+      }
+    },
+    "FUK": {
+      "hakata": {
+        "cheap": [
+          "국제선 터미널: 무료 셔틀버스(5번 승강장, 약 10분)로 국내선 남쪽 정류장 → 지하철은 지하 2층 접근홀(표지판 따라). 컨택리스 비자·마스터 또는 IC 카드로 개찰구 통과.",
+          "지하철 공항선(空港線) 메이노하마(姪浜) 방면 탑승 — 2정거장이면 하카타.",
+          "환승 없이 직행 — 약 5분 (¥260).",
+          "하카타역 하차 — JR 하카타 시티·하카타/치쿠시 출구 방향 표지판을 따라가세요."
+        ],
+        "easy": [
+          "국제선 터미널 1층 도착층 — 바로 밖 택시 승강장 (또는 GO Taxi·우버).",
+          "기사님께 '博多駅(하카타역)'이라고 말하세요.",
+          "환승 없이 직행 — 약 12분 (약 ¥1,600–1,800).",
+          "숙소·하카타역 앞에 바로 내려줍니다."
+        ],
+        "taxi": [
+          "국제선 터미널 1층 도착층 — 바로 밖 택시 승강장 (또는 GO Taxi·우버).",
+          "기사님께 '博多駅(하카타역)'이라고 말하세요.",
+          "환승 없이 직행 — 약 12분 (약 ¥1,600–1,800).",
+          "숙소·하카타역 앞에 바로 내려줍니다."
+        ]
+      },
+      "tenjin": {
+        "cheap": [
+          "국제선 터미널: 무료 셔틀버스(5번 승강장, 약 10분)로 국내선 남쪽 → 지하철 지하 2층. 컨택리스 비자·마스터 또는 IC 카드로 개찰구 통과.",
+          "지하철 공항선(空港線) 메이노하마(姪浜) 방면 탑승 — 4정거장이면 텐진.",
+          "환승 없이 직행 — 약 11분 (¥260).",
+          "텐진역 하차 — 텐진 지하상가·다이묘·이마이즈미 출구 표지판을 따라가세요."
+        ],
+        "easy": [
+          "국제선 터미널 1층 도착층 — 바로 밖 택시 승강장 (또는 GO Taxi·우버).",
+          "기사님께 '天神(텐진)'이라고 말하세요.",
+          "환승 없이 직행 — 약 18분 (약 ¥2,200–2,600).",
+          "텐진 숙소 앞에 바로 내려줍니다."
+        ],
+        "taxi": [
+          "국제선 터미널 1층 도착층 — 바로 밖 택시 승강장 (또는 GO Taxi·우버).",
+          "기사님께 '天神(텐진)'이라고 말하세요.",
+          "환승 없이 직행 — 약 18분 (약 ¥2,200–2,600).",
+          "텐진 숙소 앞에 바로 내려줍니다."
+        ]
+      }
+    },
+    "MEL": {
+      "cbd": {
+        "cheap": [
+          "T1/T3/T4 앞 광장(T2는 도보 2분) — 스카이버스 카운터·매장에서 마이키 카드(A$6) 구입·충전 후 901번 정류장으로.",
+          "스마트버스 901번 브로드미도스역 방면 탑승 (약 20분, 15–20분 간격).",
+          "브로드미도스에서 크레이기번선 플린더스 스트리트(시티 루프) 방면 환승 — 약 35분; 마이키 일일 상한 A$10.60.",
+          "서던크로스 또는 플린더스 스트리트역 하차 — CBD 한복판."
+        ],
+        "easy": [
+          "T1/T3/T4 앞 광장(T2는 도보 2분) — 바로 앞 스카이버스 정류장; 스카이버스 키오스크·온라인에서 표 구입.",
+          "스카이버스 멜버른 시티 익스프레스 서던크로스역 방면 탑승 (24시간, 15분 간격).",
+          "환승 없이 직행 — 약 30분 (무료 Wi-Fi).",
+          "서던크로스역 하차 — CBD·스카이버스 터미널."
+        ],
+        "taxi": [
+          "T1–T4 밖 'Taxi' 표지판을 따라 공식 승강장(또는 보라색 Rideshare 표지판 → 픽업 구역)으로.",
+          "우버·DiDi 앱으로 호출(6자리 PIN 대기)하거나 기사님께 '서던크로스 / CBD'라고 말하세요.",
+          "환승 없이 직행 — 약 30분 (약 A$70).",
+          "CBD 숙소 앞에 바로 내려줍니다."
+        ]
+      },
+      "stkilda": {
+        "cheap": [
+          "T1/T3/T4 앞 광장 — CBD 밖 트램은 마이키가 필요하니 스카이버스 카운터에서 마이키를 사고 스카이버스 정류장으로.",
+          "스카이버스 멜버른 시티 익스프레스 서던크로스역 방면 탑승 (약 30분).",
+          "서던크로스에서 96번 트램(세인트킬다 비치 방면) 또는 12번 트램(피츠로이 스트리트 방면)으로 환승 — 마이키 태그, 약 20분 (무료 트램 존은 CBD까지).",
+          "세인트킬다 비치·루나파크(96번) 또는 피츠로이 스트리트(12번) 하차; 사우스뱅크는 서던크로스에서 야라강 건너 도보 10분."
+        ],
+        "easy": [
+          "T1–T4 밖 보라색 Rideshare 표지판을 따라 라이드셰어 픽업 구역(또는 공식 택시 승강장)으로.",
+          "우버·DiDi 앱으로 호출 (6자리 PIN 대기).",
+          "환승 없이 직행 — 약 35분.",
+          "세인트킬다·사우스뱅크 숙소 앞에 바로 내려줍니다."
+        ],
+        "taxi": [
+          "T1–T4 밖 'Taxi' 표지판을 따라 공식 승강장(또는 보라색 Rideshare 표지판 → 픽업 구역)으로.",
+          "우버·DiDi 앱으로 호출하거나 기사님께 '세인트킬다 / 사우스뱅크'라고 말하세요.",
+          "환승 없이 직행 — 약 35분 (약 A$78).",
+          "세인트킬다·사우스뱅크 숙소 앞에 바로 내려줍니다."
+        ]
+      }
+    },
+    "SYD": {
+      "cbd": {
+        "cheap": [
+          "T1 도착층 → 'Buses' 표지판을 따라 터미널1 대중버스 정류장으로; 버스에서 오팔·컨택리스 카드 태그.",
+          "420번 버스 머스콧역 방면 탑승 (행선지가 Mascot인지 확인 — 일부 420번은 버우드행) — 약 15–20분.",
+          "머스콧역에서 T8 에어포트&사우스선 센트럴·시티서클 방면 환승 — 약 15–20분; 머스콧에서 타면 A$18.61 공항역 요금 없음.",
+          "센트럴·타운홀·윈야드·서큘러키 하차 → CBD 숙소."
+        ],
+        "easy": [
+          "T1 도착층: A 출구로 나와 오른쪽 끝, 도착홀 A 뒤편 — 국제선 공항역. 오팔·컨택리스로 태그 (A$18.61 공항역 요금 포함).",
+          "T8 에어포트&사우스선 센트럴·시티서클 방면 탑승 — 약 10분 간격.",
+          "환승 없이 직행 — 센트럴·서큘러키까지 약 18분 (비첨두 A$21.64).",
+          "센트럴·타운홀·윈야드·서큘러키 하차."
+        ],
+        "taxi": [
+          "T1 도착층 — 'Taxi' 표지판을 따라 밖 공식 승강장(우버는 Rideshare 표지판 → 픽업 구역).",
+          "기사님께 CBD 호텔을 말하거나 우버 앱에서 픽업 구역 선택.",
+          "환승 없이 직행 — 약 25분 (약 A$55).",
+          "CBD 숙소 앞에 바로 내려줍니다."
+        ]
+      },
+      "bondi": {
+        "cheap": [
+          "T1 도착층: A 출구 오른쪽 끝, 도착홀 A 뒤편 국제선 공항역 — 오팔·컨택리스 태그.",
+          "T8 에어포트&사우스선 시티서클 방면을 타고 센트럴에서 하차(약 15분).",
+          "센트럴에서 T4 이스턴 서버브선 본다이 정션 방면 환승(약 10분) → 333·380번 버스 본다이 비치 방면(약 15분, 같은 카드).",
+          "본다이 비치(캠벨 퍼레이드) 하차 → 해변 앞."
+        ],
+        "easy": [
+          "T1 도착층 — 밖 Rideshare 표지판을 따라 우버 픽업 구역(또는 공식 택시 승강장)으로.",
+          "우버 호출 또는 택시로 본다이 비치·정션까지.",
+          "환승 없이 직행 — 약 30분 (약 A$62).",
+          "본다이 숙소 앞에 바로 내려줍니다."
+        ],
+        "taxi": [
+          "T1 도착층 — 'Taxi' 표지판을 따라 밖 공식 승강장(우버는 Rideshare 표지판 → 픽업 구역).",
+          "기사님께 '본다이 비치 / 본다이 정션'이라고 말하세요.",
+          "환승 없이 직행 — 약 30분 (약 A$62).",
+          "본다이 숙소 앞에 바로 내려줍니다."
+        ]
+      }
+    },
+    "TPE": {
+      "taipei_main": {
+        "cheap": [
+          "T1·T2 1층 도착층 — 밖 버스 정류장(국광객운 1819 표지판); 차내에서 현금 NT$135 또는 이지카드 결제.",
+          "국광객운 1819번 버스 타이베이역 방면 탑승 (24시간, 15–30분 간격).",
+          "환승 없이 직행 — 약 55분.",
+          "타이베이역 하차 — 시먼은 MRT 블루라인 1정거장 또는 도보 약 12분; 지하 통로 출구를 따라 숙소로."
+        ],
+        "easy": [
+          "도착층에서 보라색 '공항 MRT' 표지판을 따라 A12(제1터미널)·A13(제2터미널)역으로; 이지카드·컨택리스 신용카드로 개찰구 태그.",
+          "보라색 직달차(直達車) 타이베이역 방면 탑승 — 파란 일반열차(普通車)가 아닙니다.",
+          "환승 없이 직행 — 약 36분.",
+          "타이베이역(A1) 하차 — 지하 통로를 따라 숙소로; 시먼은 블루라인 1정거장."
+        ],
+        "taxi": [
+          "T1·T2 1층 도착층 — 밖 공항 택시 승강장(우버는 픽업 구역에서 호출).",
+          "기사님께 '台北車站 / 西門(타이베이역·시먼)'이라고 말하세요.",
+          "환승 없이 직행 — 약 45분 (약 NT$1,300).",
+          "타이베이역·시먼 숙소 앞에 바로 내려줍니다."
+        ]
+      },
+      "taipei101": {
+        "cheap": [
+          "도착층에서 보라색 '공항 MRT' 표지판을 따라 A12(제1터미널)·A13(제2터미널)역으로; 이지카드·컨택리스 신용카드로 태그.",
+          "보라색 공항 MRT 직달차(直達車) 타이베이역 방면 탑승 (약 36분).",
+          "타이베이역에서 MRT 레드라인(단수이–신이) 샹산 방면 환승 — 약 10분이면 타이베이 101/세계무역센터역.",
+          "타이베이 101/세계무역센터역 하차 → 타이베이 101·신이 방향 표지판."
+        ],
+        "easy": [
+          "T1·T2 1층 도착층 — 밖 공항 택시 승강장(우버는 픽업 구역에서 호출).",
+          "기사님께 '台北101 / 信義(타이베이 101·신이)'라고 말하세요.",
+          "환승 없이 직행 — 약 50분 (약 NT$1,400).",
+          "신이 숙소 앞에 바로 내려줍니다."
+        ],
+        "taxi": [
+          "T1·T2 1층 도착층 — 밖 공항 택시 승강장(우버는 픽업 구역에서 호출).",
+          "기사님께 '台北101 / 信義(타이베이 101·신이)'라고 말하세요.",
+          "환승 없이 직행 — 약 50분 (약 NT$1,400).",
+          "신이 숙소 앞에 바로 내려줍니다."
+        ]
+      }
+    },
+    "BKK": {
+      "siam": {
+        "cheap": [
+          "도착 2층 → 지하 1층(ARL 공항철도 표지판); 발매기·카운터에서 ARL 표 구입 (파야타이까지 ฿45).",
+          "ARL 시티라인 파야타이 방면 탑승 (약 30분).",
+          "파야타이에서 BTS 수쿰빗선 쿠콧 방면 환승 — BTS 표 구입(현금·래빗 카드); 시암 2정거장, 아속 7정거장(약 15분).",
+          "시암역(1–6번 출구 → 시암 파라곤·MBK) 또는 아속역(3–4번 출구 → 터미널21·수쿰빗) 하차."
+        ],
+        "easy": [
+          "도착층 → 1층 4/7번 게이트 근처 공식 택시 부스(번호표 뽑기) 또는 1층 그랩·볼트 픽업 표지판.",
+          "기사님께 '시암 / 수쿰빗 아속'이라고 말하고 '미터기로(by meter)' 요청(그랩·볼트는 앱 고정가) — ฿50 공항 요금 + 톨비 약 ฿75 별도.",
+          "환승 없이 직행 — 약 40–70분 (톨비용 ฿100 지폐 준비).",
+          "시암·아속 숙소 앞에 바로 내려줍니다."
+        ],
+        "taxi": [
+          "도착층 → 1층 4/7번 게이트 근처 공식 택시 부스(번호표 뽑기) 또는 1층 그랩·볼트 픽업 표지판.",
+          "기사님께 '시암 / 수쿰빗 아속'이라고 말하고 '미터기로(by meter)' 요청 — ฿50 공항 요금 + 톨비 약 ฿75 별도.",
+          "환승 없이 직행 — 약 40–70분 (톨비용 ฿100 지폐 준비).",
+          "시암·아속 숙소 앞에 바로 내려줍니다."
+        ]
+      },
+      "khaosan": {
+        "cheap": [
+          "도착 2층 → 1층 7번 출구 — 밖에 S1 버스 정류장; 차내에서 현금 ฿60 결제.",
+          "BMTA S1 공항버스 카오산·사남루앙 방면 탑승 — 30분 간격, 06:00–20:00만 운행 (20시 이후엔 그랩·택시).",
+          "환승 없이 직행 — 약 60–90분 (교통 상황에 따라 변동).",
+          "카오산로 부근(타나오로·왓보원니웻 정류장) 또는 사남루앙 종점 하차."
+        ],
+        "easy": [
+          "도착층 → 1층 4/7번 게이트 근처 공식 택시 부스(번호표) 또는 1층 그랩·볼트 픽업 표지판.",
+          "기사님께 '카오산 로드'라고 말하고 '미터기로' 요청(그랩·볼트는 앱 고정가) — ฿50 공항 요금 + 톨비 약 ฿75 별도.",
+          "환승 없이 직행 — 약 45–75분.",
+          "카오산·올드타운 숙소 앞에 바로 내려줍니다."
+        ],
+        "taxi": [
+          "도착층 → 1층 4/7번 게이트 근처 공식 택시 부스(번호표) 또는 1층 그랩·볼트 픽업 표지판.",
+          "기사님께 '카오산 로드'라고 말하고 '미터기로' 요청 — ฿50 공항 요금 + 톨비 약 ฿75 별도.",
+          "환승 없이 직행 — 약 45–75분.",
+          "카오산·올드타운 숙소 앞에 바로 내려줍니다."
+        ]
+      }
+    },
+    "SIN": {
+      "marina": {
+        "cheap": [
+          "T2·T3에서 'MRT' 표지판을 따라 창이공항역(CG2)으로 — T1은 스카이트레인·쥬얼 경유 도보, T4는 T2 도착 1번 문에서 무료 셔틀. 컨택리스 비자·마스터·애플페이로 개찰구 태그.",
+          "CG 셔틀열차로 타나메라까지 2정거장 → 같은 승강장 맞은편에서 이스트웨스트선 Tuas Link(시내) 방면 열차로 갈아타세요.",
+          "시티홀·라플스 플레이스까지 약 35–40분 — 타나메라 시내 방면 막차 약 23:18.",
+          "시티홀 또는 라플스 플레이스 하차; 마리나베이 샌즈는 라플스 플레이스에서 노스사우스선(마리나사우스피어 방면) 1정거장 마리나베이."
+        ],
+        "easy": [
+          "도착 1층(T1·T2·T3) — 'Taxi' 표지판을 따라 밖 공식 택시 승강장, 또는 도착 픽업 베이에서 그랩·택시 앱 호출.",
+          "기사님께 마리나베이·시티홀 숙소를 말하세요 (미터기 + 공항 할증, 약 S$28–40).",
+          "환승 없이 직행 — ECP 고속도로 경유 약 22분.",
+          "호텔 로비 앞에 바로 내려줍니다."
+        ],
+        "taxi": [
+          "도착 1층(T1·T2·T3) — 'Taxi' 표지판을 따라 밖 공식 택시 승강장, 또는 도착 픽업 베이에서 그랩·택시 앱 호출.",
+          "기사님께 마리나베이·시티홀 숙소를 말하세요 (미터기 + 공항 할증, 약 S$28–40).",
+          "환승 없이 직행 — ECP 고속도로 경유 약 22분.",
+          "호텔 로비 앞에 바로 내려줍니다."
+        ]
+      },
+      "orchard": {
+        "cheap": [
+          "T2·T3에서 'MRT' 표지판을 따라 창이공항역(CG2)으로 — T1은 스카이트레인·쥬얼 경유 도보, T4는 T2 도착 1번 문에서 무료 셔틀. 컨택리스 비자·마스터·애플페이로 태그.",
+          "CG 셔틀열차로 타나메라까지 → 같은 승강장 맞은편에서 이스트웨스트선 Tuas Link(시내) 방면 열차로 갈아타세요.",
+          "부기스는 약 30분 후 부기스역(EW12) 하차; 오차드는 시티홀에서 노스사우스선 주롱이스트 방면 환승 3정거장(약 5분), 총 약 48분.",
+          "오차드역(아이온·탕스·오차드로 출구) 또는 부기스역(부기스 정션) 하차."
+        ],
+        "easy": [
+          "도착 1층(T1·T2·T3) — 밖 공식 택시 승강장, 또는 도착 픽업 베이에서 그랩·택시 앱 호출.",
+          "기사님께 오차드·부기스 숙소를 말하세요 (미터기 + 공항 할증, 약 S$30).",
+          "환승 없이 직행 — 약 25분.",
+          "호텔 로비 앞에 바로 내려줍니다."
+        ],
+        "taxi": [
+          "도착 1층(T1·T2·T3) — 밖 공식 택시 승강장, 또는 도착 픽업 베이에서 그랩·택시 앱 호출.",
+          "기사님께 오차드·부기스 숙소를 말하세요 (미터기 + 공항 할증, 약 S$30).",
+          "환승 없이 직행 — 약 25분.",
+          "호텔 로비 앞에 바로 내려줍니다."
+        ]
+      }
+    },
+    "LHR": {
+      "central": {
+        "cheap": [
+          "도착층에서 'Underground' 표지판을 따라 피카디리선 역(히스로 T2&3 / T4 / T5)으로; 컨택리스·애플페이·오이스터로 개찰구 태그 (1인 1카드).",
+          "피카디리선 콕포스터스(런던 시내) 방면 탑승 — 몇 분 간격.",
+          "환승 없이 직행 — 피카디리 서커스·레스터 스퀘어·홀본까지 약 50분.",
+          "피카디리 서커스·레스터 스퀘어·코벤트 가든·홀본 하차 — 옥스퍼드 서커스는 센트럴·베이컬루선 1–2정거장 또는 도보 10분."
+        ],
+        "easy": [
+          "보라색 'Elizabeth line' 표지판을 따라 T2/3·T4·T5 승강장으로; 컨택리스·오이스터로 태그 (1인 1카드). £26 히스로 익스프레스를 권하는 직원은 무시하세요.",
+          "엘리자베스선 애비 우드·셴필드 방면(패딩턴·본드 스트리트·토트넘 코트 로드 경유) 탑승.",
+          "환승 없이 직행 — 약 35분; £16.30 존 1–6 일일 상한에 포함.",
+          "본드 스트리트(옥스퍼드가)·토트넘 코트 로드(소호)·리버풀 스트리트 하차."
+        ],
+        "taxi": [
+          "도착층에서 'Taxi' 표지판을 따라 공식 블랙캡 승강장(우버는 앱 픽업 구역)으로.",
+          "기사님께 센트럴·소호·옥스퍼드 숙소를 말하세요 (약 £45–70).",
+          "환승 없이 직행 — 약 55분.",
+          "호텔 앞에 바로 내려줍니다."
+        ]
+      },
+      "paddington": {
+        "cheap": [
+          "보라색 'Elizabeth line' 표지판을 따라 T2/3·T4·T5 승강장으로; 컨택리스·오이스터로 태그 (1인 1카드).",
+          "엘리자베스선 패딩턴 방면 탑승.",
+          "환승 없이 직행 — 약 27분; £16.30 일일 상한에 포함.",
+          "패딩턴역 하차 — 프레드 스트리트·호텔 방향 출구를 따라가세요."
+        ],
+        "easy": [
+          "'Heathrow Express' 표지판을 따라가세요 — T2/3와 T5에서만 출발( T4는 엘리자베스선으로 T2/3까지 무료 이동). 발매기·앱에서 표 구입 (£26 현장, 30일 전 예약 시 £10).",
+          "히스로 익스프레스 런던 패딩턴 방면 탑승 (무정차, 15분 간격).",
+          "환승 없이 무정차 — 약 15분.",
+          "런던 패딩턴역 하차 — 역 출구·호텔 방향 표지판을 따라가세요."
+        ],
+        "taxi": [
+          "도착층에서 'Taxi' 표지판을 따라 공식 블랙캡 승강장(우버는 앱 픽업 구역)으로.",
+          "기사님께 패딩턴 숙소를 말하세요 (약 £45–65).",
+          "환승 없이 직행 — 약 50분.",
+          "호텔 앞에 바로 내려줍니다."
+        ]
+      }
+    },
+    "CDG": {
+      "central": {
+        "cheap": [
+          "'RER B / Paris par train' 표지판을 따라: T2 → T2 안의 공항 샤를드골2 TGV역(도보 10–15분); T1 → 무료 CDGVAL 셔틀로 CDG1 (T3는 도보 5분). Bonjour RATP·일드프랑스 모빌리테 앱이나 역 발매기에서 €14 '파리 지역↔공항' 티켓 구입.",
+          "RER B 파리 방면(가르 뒤 노르·샤틀레-레알·생미셸-노트르담) 탑승 — 10–15분 간격.",
+          "환승 없이 직행 — 약 28–38분; 소매치기 주의(가방 앞으로).",
+          "가르 뒤 노르·샤틀레-레알·생미셸-노트르담 하차 → 우안·루브르 방향."
+        ],
+        "easy": [
+          "도착층 — 밖 공식 'Taxis Parisiens' 승강장(터미널 안 호객꾼 무시).",
+          "기사님께 우안 숙소를 말하세요 — 공식 정액 €56 (최대 4명).",
+          "환승 없이 직행 — 약 45–65분.",
+          "호텔 앞에 바로 내려줍니다."
+        ],
+        "taxi": [
+          "도착층 — 밖 공식 'Taxis Parisiens' 승강장(터미널 안 호객꾼 무시).",
+          "기사님께 우안 숙소를 말하세요 — 공식 정액 €56 (최대 4명).",
+          "환승 없이 직행 — 약 45–65분.",
+          "호텔 앞에 바로 내려줍니다."
+        ]
+      },
+      "leftbank": {
+        "cheap": [
+          "'RER B / Paris par train' 표지판을 따라: T2 → T2 안 공항 샤를드골2 TGV역(도보 10–15분); T1 → 무료 CDGVAL 셔틀로 CDG1 (T3는 도보 5분). 앱이나 역 발매기에서 €14 '파리 지역↔공항' 티켓 구입.",
+          "RER B 파리 방면(생미셸-노트르담) 탑승.",
+          "생미셸-노트르담까지 직행 약 42분; 에펠탑은 그곳에서 RER C 샹드마르-투르 에펠 방면 1정거장.",
+          "생미셸-노트르담(생제르맹) 또는 샹드마르-투르 에펠 하차."
+        ],
+        "easy": [
+          "도착층 — 밖 공식 'Taxis Parisiens' 승강장(터미널 안 호객꾼 무시).",
+          "기사님께 좌안 숙소를 말하세요 — 공식 정액 €65 (최대 4명).",
+          "환승 없이 직행 — 약 55분.",
+          "호텔 앞에 바로 내려줍니다."
+        ],
+        "taxi": [
+          "도착층 — 밖 공식 'Taxis Parisiens' 승강장(터미널 안 호객꾼 무시).",
+          "기사님께 좌안 숙소를 말하세요 — 공식 정액 €65 (최대 4명).",
+          "환승 없이 직행 — 약 55분.",
+          "호텔 앞에 바로 내려줍니다."
+        ]
+      }
+    },
+    "DAD": {
+      "mykhe": {
+        "cheap": [
+          "도착층 — 그랩 앱으로 그랩바이크(오토바이 택시) 호출 후 터미널 밖 지정 픽업 구역에서 만나세요 (터미널 안 호객꾼 무시).",
+          "그랩바이크로 미케 비치·한강 방면 이동 — 또는 공항 정문 밖 정류장에서 시내버스 탑승(현금).",
+          "환승 없이 직행 — 약 15분 (공항이 도심 안에 있음).",
+          "보응우옌잡(미케 해변 도로) 또는 한강·용다리 주변 숙소 앞 하차."
+        ],
+        "easy": [
+          "도착층을 나와 그랩 픽업 레인으로 (터미널 안에서 손짓하는 기사는 무시; 공항 게이트 요금 ₫10,000 추가).",
+          "그랩 앱으로 GrabCar 호출(고정가 약 ₫110,000) 또는 미터기 택시(마이린·비나선).",
+          "환승 없이 직행 — 약 15분.",
+          "미케·한강 숙소 앞에 바로 내려줍니다."
+        ],
+        "taxi": [
+          "도착층을 나와 그랩 픽업 레인으로 (터미널 안에서 손짓하는 기사는 무시; 공항 게이트 요금 ₫10,000 추가).",
+          "그랩 앱으로 GrabCar 호출(고정가 약 ₫110,000) 또는 미터기 택시(마이린·비나선).",
+          "환승 없이 직행 — 약 15분.",
+          "미케·한강 숙소 앞에 바로 내려줍니다."
+        ]
+      },
+      "hoian": {
+        "cheap": [
+          "도착층 — 터미널 안 합승 셔틀 카운터 확인(또는 온라인 예약) 후 카운터에서 결제.",
+          "합승 셔틀버스 호이안 구시가지 방면 탑승 — 낮 시간대 1시간 간격(막차 약 21:00).",
+          "환승 없이 직행 — 약 50분.",
+          "호이안 구시가지 또는 숙소 하차 지점에서 내리세요."
+        ],
+        "easy": [
+          "도착층 밖 그랩 픽업 레인으로 (터미널 안 호객꾼 무시; 공항 게이트 요금 ₫10,000 추가).",
+          "그랩 앱으로 GrabCar·전용차 호출(약 ₫360,000) 또는 사전 예약 전용차(₫320k–380k).",
+          "환승 없이 직행 — 약 45분.",
+          "호이안 숙소·구시가지 앞에 바로 내려줍니다."
+        ],
+        "taxi": [
+          "도착층 밖 그랩 픽업 레인으로 (터미널 안 호객꾼 무시; 공항 게이트 요금 ₫10,000 추가).",
+          "그랩 앱으로 GrabCar·전용차 호출(약 ₫360,000) 또는 사전 예약 전용차(₫320k–380k).",
+          "환승 없이 직행 — 약 45분.",
+          "호이안 숙소·구시가지 앞에 바로 내려줍니다."
+        ]
+      }
+    },
+    "DPS": {
+      "canggu": {
+        "cheap": [
+          "도착층 — 택시 호객꾼을 지나 국제선 도착 밖 공식 그랩 라운지·라이드셰어 픽업 구역으로; 그랩·고젝 앱을 여세요.",
+          "그랩카·고카르(GoCar)로 창구·스미냑 방면 예약 (앱 고정가).",
+          "환승 없이 직행 — 약 45–75분 (발리 교통 체증 심함).",
+          "숙소·빌라 앞에 바로 내려줍니다."
+        ],
+        "easy": [
+          "도착 홀 — 사전 예약한 프라이빗 픽업 기사가 이름 팻말을 들고 기다립니다 (앱 호출은 그랩 라운지에서 만남).",
+          "기사와 정액 요금(Rp 250,000)과 목적지를 확인하세요.",
+          "환승 없이 직행 — 약 50분.",
+          "숙소·빌라 앞에 바로 내려줍니다."
+        ],
+        "taxi": [
+          "도착 홀 — 사전 예약한 프라이빗 픽업 기사가 이름 팻말을 들고 기다립니다 (앱 호출은 그랩 라운지에서 만남).",
+          "기사와 정액 요금(Rp 250,000)과 목적지를 확인하세요.",
+          "환승 없이 직행 — 약 50분.",
+          "창구·스미냑 숙소·빌라 앞에 바로 내려줍니다."
+        ]
+      },
+      "ubud": {
+        "cheap": [
+          "도착층 — 택시 호객꾼을 지나 국제선 도착 밖 공식 그랩 라운지·라이드셰어 픽업 구역으로; 그랩·고젝 앱을 여세요.",
+          "그랩카·고카르(GoCar)로 우붓 방면 예약 (앱 고정가).",
+          "환승 없이 직행 — 약 75–100분 (오후에는 90분 이상 잡기).",
+          "우붓 숙소·빌라 앞에 바로 내려줍니다."
+        ],
+        "easy": [
+          "도착 홀 — 사전 예약한 프라이빗 픽업 기사가 이름 팻말을 들고 기다립니다.",
+          "기사와 정액 요금(Rp 380,000)과 목적지를 확인하세요.",
+          "환승 없이 직행 — 약 80분 (냉방 차량·짐 운반 도움).",
+          "우붓 숙소·빌라 앞에 바로 내려줍니다."
+        ],
+        "taxi": [
+          "도착 홀 — 사전 예약한 프라이빗 픽업 기사가 이름 팻말을 들고 기다립니다.",
+          "기사와 정액 요금(Rp 380,000)과 목적지를 확인하세요.",
+          "환승 없이 직행 — 약 80분.",
+          "우붓 숙소·빌라 앞에 바로 내려줍니다."
+        ]
+      }
+    },
+    "FCO": {
+      "termini": {
+        "cheap": [
+          "T3 도착층을 나와 버스·셔틀 표지판을 따라 터미널 밖 버스 승강장으로(Terravision·SIT 표시); 카운터·온라인·차내에서 표 구입.",
+          "Terravision 또는 SIT 셔틀버스 로마 테르미니 방면 탑승.",
+          "환승 없이 직행 — 약 50분 (교통 상황에 따라 변동).",
+          "로마 테르미니(비아 마르살라·비아 조리티 쪽) 하차 → 숙소까지 도보·지하철."
+        ],
+        "easy": [
+          "T1·T3에서 기차 표지판을 따라 피우미치노 공항역으로(터미널에서 연결 통로); 컨택리스 비자·마스터로 개찰구 태그 또는 €14 표 구입.",
+          "레오나르도 익스프레스 로마 테르미니 방면 탑승 (무정차, 15분 간격).",
+          "환승 없이 직행 — 약 32분.",
+          "로마 테르미니 하차 — 출구·지하철 방향 표지판을 따라 숙소로."
+        ],
+        "taxi": [
+          "T3 도착층 — 밖 공식 흰색 택시 승강장(터미널 안 호객꾼 무시).",
+          "기사님께 성벽(아우렐리아누스) 안 숙소를 말하세요 — 공식 정액 €55 (최대 4명).",
+          "환승 없이 직행 — 약 45분.",
+          "호텔 앞에 바로 내려줍니다."
+        ]
+      }
+    },
+    "BCN": {
+      "catalunya": {
+        "cheap": [
+          "T2: 유개 보도를 따라 'Rodalies / R2 Nord' 표지판 → Aeroport역. T1: 무료 T1–T2 셔틀버스 먼저. 역 발매기에서 T-Casual 카드(€12.55, 10회 — R2+메트로) 구입.",
+          "R2 Nord 바르셀로나 방면(산츠·파세그 데 그라시아·엘 클롯-아라고) 탑승 — 약 30분 간격.",
+          "파세그 데 그라시아에서 메트로 L3 트리니타트 노바 방면 환승 — 1정거장이면 카탈루냐 광장(총 약 35분).",
+          "카탈루냐역 하차 — 카탈루냐 광장·라 람블라 출구를 따라가세요."
+        ],
+        "easy": [
+          "T1: 도착층(0층) 밖 아에로부스 A1 정류장; T2: T2B/T2C 밖 아에로부스 A2 정류장. 발매기·온라인·차내에서 표 구입.",
+          "아에로부스 A1(T1) 또는 A2(T2) 카탈루냐 광장 방면 탑승 — 24시간, 약 10분 간격.",
+          "환승 없이 직행 — 약 35분 (짐칸·Wi-Fi).",
+          "카탈루냐 광장(종점) 하차 → 숙소까지 도보."
+        ],
+        "taxi": [
+          "도착층 — 밖 공식 검정·노랑 택시 승강장(또는 FreeNow·우버 호출).",
+          "기사님께 '카탈루냐 광장'이라고 말하세요 (약 €35–42).",
+          "환승 없이 직행 — 약 25분.",
+          "호텔 앞에 바로 내려줍니다."
+        ]
+      }
+    },
+    "JFK": {
+      "manhattan": {
+        "cheap": [
+          "터미널에서 'AirTrain' 표지판을 따라 에어트레인 역으로; 개찰구에서 OMNY·컨택리스 태그 ($8.75).",
+          "에어트레인 자메이카역 방면 탑승 (LIRR·E 지하철 환승).",
+          "자메이카에서 환승: LIRR 펜역·그랜드 센트럴 매디슨 (~20분, CityTicket ~$5) 또는 E 지하철 월드트레이드센터 방면 (~40분, $2.90) — 환승 1회, 총 약 55분.",
+          "펜역(34가)·그랜드 센트럴(42가) 또는 미드타운 E 지하철 역 하차 → 숙소까지 도보."
+        ],
+        "easy": [
+          "도착층에서 'Taxi' 표지판을 따라 공식 옐로캡 승강장으로(터미널 안 호객꾼 무시); 우버·리프트는 지정 픽업 구역에서 호출.",
+          "기사님께 맨해튼 숙소를 말하세요 — 공식 정액 $70 + 톨비·할증 (총 약 $85, 최대 4명).",
+          "환승 없이 직행 — 약 50–75분.",
+          "호텔 앞에 바로 내려줍니다."
+        ],
+        "taxi": [
+          "도착층에서 'Taxi' 표지판을 따라 공식 옐로캡 승강장으로(터미널 안 호객꾼 무시); 우버·리프트는 지정 픽업 구역에서 호출.",
+          "기사님께 맨해튼 숙소를 말하세요 — 공식 정액 $70 + 톨비·할증 (총 약 $85, 최대 4명).",
+          "환승 없이 직행 — 약 50–75분.",
+          "호텔 앞에 바로 내려줍니다."
+        ]
+      }
+    },
+    "LAX": {
+      "downtown": {
+        "cheap": [
+          "도착층을 나와 파란색 'FlyAway' 표지판을 따라 바깥 차도 버스 정류장으로; 차내에서 컨택리스 비자·마스터로 결제하거나 FlyAway 앱 사용.",
+          "FlyAway 버스 유니언역 방면 탑승 (무정차, 30분 간격, 24시간).",
+          "환승 없이 직행 — 약 40분 (교통 상황에 따라 변동).",
+          "유니언역 하차 — 다운타운 LA; 메트로·메트로링크 환승은 역 안에서."
+        ],
+        "easy": [
+          "도착층을 나와 밖 무료 초록색 LAX-it 셔틀을 타고 LAX-it 로트로 (우버·리프트·택시 픽업 — 터미널 앞 차도에서는 못 탑니다).",
+          "앱으로 우버·리프트 호출 또는 LAX-it 로트의 택시 줄에 서세요.",
+          "환승 없이 직행 — 약 35분.",
+          "다운타운 LA 숙소 앞에 바로 내려줍니다."
+        ],
+        "taxi": [
+          "도착층을 나와 밖 무료 초록색 LAX-it 셔틀을 타고 LAX-it 로트로 (우버·리프트·택시 픽업 — 터미널 앞 차도에서는 못 탑니다).",
+          "앱으로 우버·리프트 호출 또는 LAX-it 로트의 택시 줄에 서세요.",
+          "환승 없이 직행 — 약 35분.",
+          "다운타운 LA 숙소 앞에 바로 내려줍니다."
+        ]
+      },
+      "hollywood": {
+        "cheap": [
+          "도착층을 나와 파란색 'FlyAway' 표지판을 따라 바깥 차도 버스 정류장으로; 차내 컨택리스 카드 또는 FlyAway 앱으로 결제.",
+          "FlyAway 버스 유니언역 방면 탑승 (무정차 약 40분).",
+          "유니언역에서 메트로 B선(레드) 노스할리우드 방면 환승 — 할리우드/바인·할리우드/하일랜드까지 약 20분. 산타모니카는 B선으로 7th St/메트로 센터까지 간 뒤 E선 다운타운 산타모니카 방면(약 50분). TAP·컨택리스 태그 ($1.75).",
+          "할리우드/바인·할리우드/하일랜드 또는 다운타운 산타모니카 하차."
+        ],
+        "easy": [
+          "도착층을 나와 밖 무료 초록색 LAX-it 셔틀을 타고 LAX-it 로트로 (우버·리프트 픽업).",
+          "앱으로 우버·리프트를 할리우드·산타모니카 방면으로 호출.",
+          "환승 없이 직행 — 약 40분.",
+          "호텔 앞에 바로 내려줍니다."
+        ],
+        "taxi": [
+          "도착층을 나와 밖 무료 초록색 LAX-it 셔틀을 타고 LAX-it 로트로 (우버·리프트·택시 픽업).",
+          "앱으로 우버·리프트 호출 또는 택시 줄에서 할리우드·산타모니카 방면으로.",
+          "환승 없이 직행 — 약 40분.",
+          "호텔 앞에 바로 내려줍니다."
+        ]
+      }
+    },
+    "YVR": {
+      "downtown": {
+        "cheap": [
+          "국제선 도착층에서 'Canada Line / SkyTrain' 표지판을 따라 YVR–Airport역으로; 개찰구에서 비자·마스터·애플페이 태그 (C$9.20, C$5 YVR 추가 요금 포함).",
+          "캐나다선 워터프런트(다운타운 종점) 방면 탑승 — 약 6–10분 간격.",
+          "환승 없이 직행 — 다운타운까지 약 26분.",
+          "밴쿠버 시티 센터(그랜빌/조지아) 또는 워터프런트(캐나다 플레이스·개스타운) 하차."
+        ],
+        "easy": [
+          "국제선 도착층 — 'Taxi' 표지판을 따라 밖 공식 택시 승강장(우버는 지정 픽업 구역에서 호출).",
+          "기사님께 다운타운 숙소를 말하세요 — 존 정액 요금 약 C$36–41 (카드 가능).",
+          "환승 없이 직행 — 약 30분.",
+          "호텔 앞에 바로 내려줍니다."
+        ],
+        "taxi": [
+          "국제선 도착층 — 'Taxi' 표지판을 따라 밖 공식 택시 승강장(우버는 지정 픽업 구역에서 호출).",
+          "기사님께 다운타운 숙소를 말하세요 — 존 정액 요금 약 C$36–41 (카드 가능).",
+          "환승 없이 직행 — 약 30분.",
+          "호텔 앞에 바로 내려줍니다."
+        ]
+      }
+    }
+  },
+  "ja": {
+    "ICN": {
+      "hongdae": {
+        "cheap": [
+          "T1・T2 地下1階 AREX ホーム（交通センター）— CU/GS25 で T-money を買うか、タッチ決済カードで改札を通過。",
+          "ソウル駅方面の AREX 各駅停車に乗車（直通列車は金浦空港・弘大入口を通過します）。",
+          "乗換なし・直行 — 約53分。",
+          "弘大入口駅で下車、9番出口 → 弘大メインストリート。新村（シンチョン）は2号線1駅またはタクシー5分。"
+        ],
+        "easy": [
+          "T1：1階 6A-1 のりば ・ T2：地下1階 交通センター 30番のりば — 窓口・券売機で切符を買うか、車内で T-money をタッチ。",
+          "弘大・新村方面の空港リムジン 6002番 に乗車（運転手が重い荷物を載せてくれます）。",
+          "乗換なし・直行 — 約65分。",
+          "弘大入口・新村のメインストリート前のバス停で下車 → ホテルまで徒歩。"
+        ],
+        "taxi": [
+          "T1・T2 1階到着ロビー — 「Taxi」の表示に従って公式タクシー乗り場へ、または Uber・Kakao T で指定乗り場に配車。",
+          "運転手に「弘大入口駅 / 新村」と伝えるか、アプリに目的地を入力 — メーター料金＋通行料。",
+          "乗換なし・直行 — 約55分。",
+          "弘大・新村のホテル前に直接到着します。"
+        ]
+      },
+      "myeongdong": {
+        "cheap": [
+          "T1・T2 地下1階 AREX ホーム — CU/GS25 で T-money を買うか、タッチ決済カードで改札を通過。",
+          "ソウル駅方面の AREX 各駅停車に乗車（直通列車 ₩11,000・43分は指定席でソウル駅まで速い）。",
+          "ソウル駅で4号線 榛接（ジンジョプ）方面に乗換 — 2駅で明洞（約5分）、合計約68分。",
+          "明洞駅で下車、5〜8番出口 → 明洞のホテルまで徒歩。"
+        ],
+        "easy": [
+          "T1：1階 5B-2 のりば ・ T2：地下1階 交通センター 28番のりば — 窓口・券売機で切符を買うか T-money をタッチ。",
+          "明洞方面の空港リムジン 6015番 に乗車（明洞の主要ホテルに停車）。",
+          "乗換なし・直行 — 約75分。",
+          "明洞のホテル前バス停（明洞駅・世宗ホテル付近）で下車。"
+        ],
+        "taxi": [
+          "T1・T2 1階到着ロビー — 公式タクシー乗り場（「Taxi」表示）または Uber・Kakao T 乗り場。",
+          "運転手に「明洞」と伝えてください — メーター＋通行料。",
+          "乗換なし・直行 — 約65分。",
+          "明洞のホテル前に直接到着します。"
+        ]
+      },
+      "yongsan": {
+        "cheap": [
+          "T1・T2 地下1階 AREX ホーム — T-money またはタッチ決済カードで通過。",
+          "ソウル駅方面の AREX 各駅停車に乗り、孔徳（コンドク）で下車（ソウル駅まで乗っても可）。",
+          "孔徳で京義・中央線 龍山・二村方面に乗換 — 2駅（約8分）。またはソウル駅で1号線 天安・新昌方面 1駅。",
+          "龍山駅で下車 — I'Park Mall・龍山駅広場方面の表示を進むか、二村・漢南は少しタクシー。"
+        ],
+        "easy": [
+          "T1：1階 5B-4（6001）または6番（6030） ・ T2：地下1階 29番（6001）または32番（6030） — 切符購入または T-money タッチ。",
+          "龍山・二村・漢南方面の空港リムジン 6001 または 6030番 に乗車。",
+          "乗換なし・直行 — 約70分。",
+          "龍山駅、または二村・漢南のホテル前バス停で下車。"
+        ],
+        "taxi": [
+          "T1・T2 1階到着ロビー — 公式タクシー乗り場または Uber・Kakao T 乗り場。",
+          "運転手に「龍山駅 / 二村 / 漢南」と伝えてください — メーター＋通行料。",
+          "乗換なし・直行 — 約60分。",
+          "龍山のホテル前に直接到着します。"
+        ]
+      },
+      "seongsu": {
+        "cheap": [
+          "T1・T2 地下1階 AREX ホーム — T-money またはタッチ決済カードで通過。",
+          "ソウル駅方面の AREX 各駅停車に乗り、弘大入口で下車。",
+          "弘大入口で2号線 内回り（市庁・往十里方面）に乗換 — 聖水まで直行、約28分。合計約85分。",
+          "聖水駅で下車、1番出口 → 聖水洞カフェ通り。"
+        ],
+        "easy": [
+          "T1：1階 6A-2 のりば ・ T2：地下1階 交通センター 25番のりば — 切符購入または T-money タッチ。",
+          "聖水・建国大学方面の空港リムジン 6013番 に乗車。",
+          "乗換なし・直行 — 約85分（荷物を抱えて混雑時の2号線に乗らなくて済みます）。",
+          "聖水・建国大学のバス停で下車 → ホテルまで徒歩。"
+        ],
+        "taxi": [
+          "T1・T2 1階到着ロビー — 公式タクシー乗り場または Uber・Kakao T 乗り場。",
+          "運転手に「聖水駅」と伝えてください — メーター＋通行料。",
+          "乗換なし・直行 — 約70分。",
+          "聖水のホテル前に直接到着します。"
+        ]
+      },
+      "gangnam": {
+        "cheap": [
+          "T1・T2 地下1階 AREX ホーム — T-money またはタッチ決済カードで通過。",
+          "ソウル駅方面の AREX 各駅停車に乗り、金浦空港で下車。",
+          "金浦空港で9号線 急行（中央報勲病院方面）に乗換 — 新論峴（シンノンヒョン）まで約35分。江南駅は新盆唐線に1駅乗換（またはタクシー5分）。合計約78分。",
+          "新論峴または江南駅で下車（10〜12番出口 → 江南大路）→ ホテルまで徒歩。"
+        ],
+        "easy": [
+          "T1：1階 4A-3（6009）または 4B-1（6020） ・ T2：地下1階 15番（6009）または16番（6020） — 切符購入または T-money タッチ。",
+          "江南方面の空港リムジン 6009 または 6020番 に乗車。",
+          "乗換なし・直行 — 約75分（大きな荷物で地下鉄の階段を使わなくて済みます）。",
+          "江南・駅三・高速ターミナルのホテル前バス停で下車。"
+        ],
+        "taxi": [
+          "T1・T2 1階到着ロビー — 公式タクシー乗り場または Uber・Kakao T 乗り場。",
+          "運転手に「江南駅」と伝えてください — メーター＋通行料。",
+          "乗換なし・直行 — 約70分。",
+          "江南のホテル前に直接到着します。"
+        ]
+      },
+      "bundang": {
+        "cheap": [
+          "T1・T2 地下1階 AREX ホーム — T-money またはタッチ決済カードで通過。",
+          "ソウル駅方面の AREX 各駅停車に乗り、金浦空港で下車。",
+          "金浦空港で9号線 急行（中央報勲病院方面）→ 新論峴で新盆唐線 光教方面に乗換 → 亭子（チョンジョン）下車後、水仁・盆唐線で1〜2駅（書峴/野塔）。距離加算運賃がかかり、気候同行カードは使えません。合計約105分。",
+          "書峴または野塔駅で下車 → ホテル方面の表示に従ってください。"
+        ],
+        "easy": [
+          "T1：1階 京畿バス 9番のりば ・ T2：地下1階 交通センター 39番のりば — Bustago/TmoneyGOで予約するか T-money タッチ。",
+          "書峴・板橋・野塔方面の京畿バス 5300 または 5400番 に乗車（座席指定）。",
+          "乗換なし・直行 — 約75分（ソウルのリムジンより安い）。",
+          "書峴・板橋・野塔のバス停で下車 → ホテルまで徒歩。"
+        ],
+        "taxi": [
+          "T1・T2 1階到着ロビー — 公式タクシー乗り場または Uber・Kakao T 乗り場。",
+          "運転手に「盆唐 書峴 / 板橋 / 野塔」と伝えてください — メーター＋通行料。",
+          "乗換なし・直行 — 約75分。",
+          "盆唐のホテル前に直接到着します。"
+        ]
+      },
+      "itaewon": {
+        "cheap": [
+          "T1・T2 地下1階 AREX ホーム — T-money またはタッチ決済カードで通過。",
+          "ソウル駅方面の AREX 各駅停車に乗り、孔徳で下車。",
+          "孔徳で6号線 烽火山方面に乗換 — 梨泰院・漢江鎮まで約12分。合計約70分。",
+          "梨泰院駅（1番出口 → 梨泰院路）または漢江鎮駅（2番出口 → 漢南）で下車。"
+        ],
+        "easy": [
+          "T1：1階 6番のりば ・ T2：地下1階 交通センター 32番のりば — 切符購入または T-money タッチ。",
+          "梨泰院・漢南方面の空港リムジン 6030番 に乗車。",
+          "乗換なし・直行 — 約75分。",
+          "ハミルトンホテル（梨泰院）またはグランドハイアット・漢南のバス停で下車。"
+        ],
+        "taxi": [
+          "T1・T2 1階到着ロビー — 公式タクシー乗り場または Uber・Kakao T 乗り場。",
+          "運転手に「梨泰院 / 漢南洞」と伝えてください — メーター＋通行料。",
+          "乗換なし・直行 — 約65分。",
+          "梨泰院・漢南のホテル前に直接到着します。"
+        ]
+      },
+      "dongdaemun": {
+        "cheap": [
+          "T1・T2 地下1階 AREX ホーム — T-money またはタッチ決済カードで通過。",
+          "ソウル駅方面の AREX 各駅停車に乗車（直通列車 ₩11,000・43分はソウル駅まで速い）。",
+          "ソウル駅で4号線 榛接方面に乗換 — 5駅で東大門歴史文化公園（約10分）、合計約72分。",
+          "東大門歴史文化公園駅で下車、1〜2番出口 → DDP。"
+        ],
+        "easy": [
+          "T1：1階 5B-4（6001）または 6A-1（6002） ・ T2：地下1階 29番（6001）または30番（6002） — 切符購入または T-money タッチ。",
+          "東大門方面の空港リムジン 6001 または 6002番 に乗車（6001は東横INN・DDP、6002は東大門駅に停車）。",
+          "乗換なし・直行 — 約80分。",
+          "DDP・東横INNのバス停（6001）または東大門駅のバス停（6002）で下車。"
+        ],
+        "taxi": [
+          "T1・T2 1階到着ロビー — 公式タクシー乗り場または Uber・Kakao T 乗り場。",
+          "運転手に「東大門 / DDP」と伝えてください — メーター＋通行料。",
+          "乗換なし・直行 — 約70分。",
+          "東大門のホテル前に直接到着します。"
+        ]
+      },
+      "jamsil": {
+        "cheap": [
+          "T1・T2 地下1階 AREX ホーム — T-money またはタッチ決済カードで通過。",
+          "ソウル駅方面の AREX 各駅停車に乗り、金浦空港で下車。",
+          "金浦空港で9号線 急行（中央報勲病院方面）→ 総合運動場で下車し、2号線で1駅 蚕室（または石村古墳下車＋少しタクシー）。合計約90分。",
+          "蚕室駅で下車 — ロッテワールドモール・ロッテワールドと直結（1〜4番出口）。"
+        ],
+        "easy": [
+          "T1：1階 4B-3（6006） ・ T2：地下1階 14番（6006） — 6000/6006の表示を確認し、切符購入または T-money タッチ。",
+          "蚕室・ロッテワールド方面の空港リムジン 6006 または 6000番 に乗車。",
+          "乗換なし・直行 — 約85分。",
+          "ロッテワールド・蚕室駅のすぐ前で下車。"
+        ],
+        "taxi": [
+          "T1・T2 1階到着ロビー — 公式タクシー乗り場または Uber・Kakao T 乗り場。",
+          "運転手に「蚕室駅 / ロッテワールド」と伝えてください — メーター＋通行料。",
+          "乗換なし・直行 — 約75分。",
+          "蚕室のホテル前に直接到着します。"
+        ]
+      }
+    },
+    "GMP": {
+      "hongdae": {
+        "cheap": [
+          "地下連絡通路で金浦空港駅 地下1階へ — AREX・9号線・5号線ホーム。T-money またはタッチ決済カードで改札通過。",
+          "ソウル駅方面の AREX 各駅停車に乗車。",
+          "乗換なし・直行 — 約14分。",
+          "弘大入口駅で下車、9番出口 → 弘大通り。新村は2号線1駅またはタクシー5分。"
+        ],
+        "easy": [
+          "1階到着ロビー — すぐ外の公式タクシー乗り場（または Uber・Kakao T 配車）。",
+          "運転手に「弘大入口駅 / 新村」と伝えるか、アプリで配車。",
+          "乗換なし・直行 — 約25分（約₩22,000）。",
+          "弘大・新村のホテル前に直接到着します。"
+        ],
+        "taxi": [
+          "1階到着ロビー — すぐ外の公式タクシー乗り場（または Uber・Kakao T 乗り場）。",
+          "運転手に「弘大入口駅 / 新村」と伝えるか、アプリで配車。",
+          "乗換なし・直行 — 約25分（約₩22,000）。",
+          "弘大・新村のホテル前に直接到着します。"
+        ]
+      },
+      "myeongdong": {
+        "cheap": [
+          "金浦空港駅 地下1階 AREX ホーム — T-money またはタッチ決済カードで通過。",
+          "ソウル駅方面の AREX 各駅停車に乗車。",
+          "ソウル駅まで直行（約22分）。明洞は4号線 榛接方面に乗換2駅。",
+          "明洞駅で下車、5〜8番出口（またはソウル駅から徒歩）→ ホテル。"
+        ],
+        "easy": [
+          "1階到着ロビーを出て空港バスの表示に従い 6021番 バス停へ — 車内で T-money・タッチ決済をタッチ。",
+          "明洞方面の 6021番 バスに乗車。",
+          "乗換なし・直行 — 約45分。",
+          "明洞のバス停で下車 → ホテルまで徒歩。"
+        ],
+        "taxi": [
+          "1階到着ロビー — 公式タクシー乗り場または Uber・Kakao T 乗り場。",
+          "運転手に「明洞」と伝えてください。",
+          "乗換なし・直行 — 約35分（約₩28,000）。",
+          "明洞のホテル前に直接到着します。"
+        ]
+      },
+      "yongsan": {
+        "cheap": [
+          "金浦空港駅 地下1階 AREX ホーム — T-money またはタッチ決済カードで通過。",
+          "ソウル駅方面の AREX 各駅停車に乗り、孔徳で下車。",
+          "孔徳で京義・中央線 龍山・二村方面に乗換 — 2駅で龍山駅（約8分）。",
+          "龍山駅で下車 — I'Park Mall・龍山駅広場方面の表示に従ってください。"
+        ],
+        "easy": [
+          "1階到着ロビー — すぐ外の公式タクシー乗り場（または Uber・Kakao T 配車）。",
+          "運転手に「龍山駅」と伝えるか、アプリで配車。",
+          "乗換なし・直行 — 約30分（約₩26,000）。",
+          "龍山のホテル前に直接到着します。"
+        ],
+        "taxi": [
+          "1階到着ロビー — すぐ外の公式タクシー乗り場（または Uber・Kakao T 乗り場）。",
+          "運転手に「龍山駅」と伝えるか、アプリで配車。",
+          "乗換なし・直行 — 約30分（約₩26,000）。",
+          "龍山のホテル前に直接到着します。"
+        ]
+      },
+      "seongsu": {
+        "cheap": [
+          "金浦空港駅 地下1階 AREX ホーム — T-money またはタッチ決済カードで通過。",
+          "ソウル駅方面の AREX 各駅停車に乗り、弘大入口で下車。",
+          "弘大入口で2号線 内回り（市庁・往十里方面）に乗換 — 聖水まで直行、約28分。合計約48分。",
+          "聖水駅で下車、1番出口 → 聖水洞カフェ通り。"
+        ],
+        "easy": [
+          "金浦空港駅 地下1階 9号線ホーム — T-money またはタッチ決済カードで通過。",
+          "9号線 急行（中央報勲病院方面）に乗車 — 金浦空港が始発なので座れます。",
+          "堂山（タンサン）で2号線 内回り（合井・市庁・往十里方面）に乗換 — 聖水まで約30分。",
+          "聖水駅で下車、1番出口 → 聖水洞カフェ通り。"
+        ],
+        "taxi": [
+          "1階到着ロビー — 公式タクシー乗り場または Uber・Kakao T 乗り場。",
+          "運転手に「聖水駅」と伝えてください。",
+          "乗換なし・直行 — 約45分（約₩38,000）。",
+          "聖水のホテル前に直接到着します。"
+        ]
+      },
+      "gangnam": {
+        "cheap": [
+          "金浦空港駅 地下1階 9号線ホーム — T-money またはタッチ決済カードで通過。",
+          "9号線 急行（中央報勲病院方面）に乗車 — 金浦空港が始発なので座れます。",
+          "新論峴まで直行 約32分。江南駅は新盆唐線に1駅乗換（またはタクシー5分）。",
+          "新論峴または江南駅で下車（10〜12番出口 → 江南大路）。"
+        ],
+        "easy": [
+          "1階到着ロビー — 空港リムジンバス停（6000/6101の表示）。車内で T-money・タッチ決済をタッチ。",
+          "江南方面の空港リムジン 6000 または 6101番 に乗車。",
+          "乗換なし・直行 — 約50分。",
+          "高速ターミナル・江南のホテル前バス停で下車。"
+        ],
+        "taxi": [
+          "1階到着ロビー — 公式タクシー乗り場または Uber・Kakao T 乗り場。",
+          "運転手に「江南駅」と伝えてください。",
+          "乗換なし・直行 — 約40分（約₩36,000）。",
+          "江南のホテル前に直接到着します。"
+        ]
+      },
+      "bundang": {
+        "cheap": [
+          "金浦空港駅 地下1階 9号線ホーム — T-money またはタッチ決済カードで通過。",
+          "9号線 急行（中央報勲病院方面）に乗り、新論峴で下車。",
+          "新論峴で新盆唐線 光教方面に乗換 → 亭子下車後、水仁・盆唐線で1〜2駅（書峴/野塔）。距離加算運賃がかかり、気候同行カードは使えません。合計約55分。",
+          "書峴または野塔駅で下車 → ホテル方面の表示に従ってください。"
+        ],
+        "easy": [
+          "1階到着ロビー — 外の京畿バス停（5100の表示）。車内で T-money・タッチ決済をタッチ。",
+          "野塔・書峴・美金・梧里方面の京畿バス 5100番 に乗車。",
+          "乗換なし・直行 — 約65分。",
+          "野塔・書峴のバス停で下車 → ホテルまで徒歩。"
+        ],
+        "taxi": [
+          "1階到着ロビー — 公式タクシー乗り場または Uber・Kakao T 乗り場。",
+          "運転手に「盆唐 野塔 / 書峴」と伝えてください。",
+          "乗換なし・直行 — 約55分（約₩52,000）。",
+          "盆唐のホテル前に直接到着します。"
+        ]
+      },
+      "itaewon": {
+        "cheap": [
+          "金浦空港駅 地下1階 AREX ホーム — T-money またはタッチ決済カードで通過。",
+          "ソウル駅方面の AREX 各駅停車に乗り、孔徳で下車。",
+          "孔徳で6号線 烽火山方面に乗換 — 梨泰院・漢江鎮まで約12分。合計約34分。",
+          "梨泰院駅（1番出口 → 梨泰院路）または漢江鎮駅（2番出口 → 漢南）で下車。"
+        ],
+        "easy": [
+          "1階到着ロビー — すぐ外の公式タクシー乗り場（または Uber・Kakao T 配車）。",
+          "運転手に「梨泰院 / 漢南洞」と伝えるか、アプリで配車。",
+          "乗換なし・直行 — 約35分（約₩30,000）。",
+          "梨泰院・漢南のホテル前に直接到着します。"
+        ],
+        "taxi": [
+          "1階到着ロビー — すぐ外の公式タクシー乗り場（または Uber・Kakao T 乗り場）。",
+          "運転手に「梨泰院 / 漢南洞」と伝えるか、アプリで配車。",
+          "乗換なし・直行 — 約35分（約₩30,000）。",
+          "梨泰院・漢南のホテル前に直接到着します。"
+        ]
+      },
+      "dongdaemun": {
+        "cheap": [
+          "金浦空港駅 地下1階 5号線ホーム — T-money またはタッチ決済カードで通過。",
+          "5号線 河南黔丹山・上一洞方面（東行きならどの列車もDDP経由）に乗車。",
+          "乗換なし・直行 — 約42分（別ルート：AREX ソウル駅＋4号線 榛接方面）。",
+          "東大門歴史文化公園駅で下車、1〜2番出口 → DDP。"
+        ],
+        "easy": [
+          "1階到着ロビー — 空港バス停（6021の表示）。車内で T-money・タッチ決済をタッチ。",
+          "東大門・DDP方面の 6021番 バスに乗車。",
+          "乗換なし・直行 — 約50分（渋滞時は5号線の方が速いことが多い）。",
+          "東大門・DDPのバス停で下車 → ホテルまで徒歩。"
+        ],
+        "taxi": [
+          "1階到着ロビー — 公式タクシー乗り場または Uber・Kakao T 乗り場。",
+          "運転手に「東大門 / DDP」と伝えてください。",
+          "乗換なし・直行 — 約45分（約₩34,000）。",
+          "東大門のホテル前に直接到着します。"
+        ]
+      },
+      "jamsil": {
+        "cheap": [
+          "金浦空港駅 地下1階 9号線ホーム — T-money またはタッチ決済カードで通過。",
+          "9号線 急行（中央報勲病院方面）に乗り、総合運動場で下車。",
+          "総合運動場で2号線 蚕室方面に乗換 — 1駅（約2分）。合計約50分。",
+          "蚕室駅で下車 — ロッテワールドモール・ロッテワールドと直結（1〜4番出口）。"
+        ],
+        "easy": [
+          "1階到着ロビー — すぐ外の公式タクシー乗り場（または Uber・Kakao T 配車）。",
+          "運転手に「蚕室駅 / ロッテワールド」と伝えるか、アプリで配車。",
+          "乗換なし・直行 — 約50分（約₩46,000）。",
+          "蚕室のホテル前に直接到着します。"
+        ],
+        "taxi": [
+          "1階到着ロビー — すぐ外の公式タクシー乗り場（または Uber・Kakao T 乗り場）。",
+          "運転手に「蚕室駅 / ロッテワールド」と伝えるか、アプリで配車。",
+          "乗換なし・直行 — 約50分（約₩46,000）。",
+          "蚕室のホテル前に直接到着します。"
+        ]
+      }
+    },
+    "NRT": {
+      "shinjuku": {
+        "cheap": [
+          "T1 または T2・3 地下1階 京成駅 — 券売機・窓口でスカイライナーの切符を購入（オンラインQRも可）。",
+          "京成スカイライナー 京成上野方面に乗車（指定席、日暮里まで無停車 約36分）。節約なら快速 約95分・¥1,350。",
+          "日暮里で下車し、JR 山手線 新宿・池袋方面に乗換 — 約25分（JR改札で Suica をタッチ）。",
+          "新宿駅で下車 — 東口は歌舞伎町、西口はホテル・バスタ新宿方面。"
+        ],
+        "easy": [
+          "T1 または T2・3 地下1階 JR駅 — みどりの窓口・券売機で成田エクスプレス（N'EX）の指定席券を購入。",
+          "成田エクスプレス（N'EX）新宿行に乗車（ホームで行先と車両番号を確認）。",
+          "乗換なし・直行 — 約85分、専用の荷物置き場あり。",
+          "新宿駅で下車 — 東口・西口。"
+        ],
+        "taxi": [
+          "T1・T2 1階到着ロビー — 外のタクシー乗り場（または GO Taxi・Uber を呼んで乗り場へ）。",
+          "運転手に「新宿」と伝えてください — 定額タクシー 約¥28,000–32,000。",
+          "乗換なし・直行 — 約80分。",
+          "新宿のホテル前に直接到着します。"
+        ]
+      },
+      "tokyo": {
+        "cheap": [
+          "T1 1階 7番のりば ・ T2 1階 6番のりば ・ T3 1階 5番のりば — 緑の LCB カウンターで切符を買うか、のりばで Suica/PASMO をタッチ。",
+          "東京駅・銀座方面の TYO-NRT バスに乗車（20〜30分間隔）。",
+          "乗換なし・直行 — 約65分（交通状況により変動）。",
+          "東京駅 八重洲口、または銀座駅のバス停で下車。"
+        ],
+        "easy": [
+          "T1 または T2・3 地下1階 JR駅 — 窓口・券売機で成田エクスプレス（N'EX）の切符を購入。",
+          "N'EX 東京・新宿方面に乗車 — 東京駅が最初の主要停車駅。",
+          "乗換なし・直行 — 約53分。",
+          "東京駅で下車 — 八重洲口・丸の内口（銀座は徒歩10分または地下鉄1駅）。"
+        ],
+        "taxi": [
+          "T1・T2 1階到着ロビー — 外のタクシー乗り場（または GO Taxi・Uber）。",
+          "運転手に「東京駅 / 銀座」と伝えてください — 定額 約¥24,000。",
+          "乗換なし・直行 — 約65分。",
+          "東京・銀座のホテル前に直接到着します。"
+        ]
+      },
+      "shibuya": {
+        "cheap": [
+          "T1 または T2・3 地下1階 京成駅 — 券売機・窓口でスカイライナーの切符を購入。",
+          "京成スカイライナー 京成上野方面に乗車し、日暮里で下車（約36分）。",
+          "日暮里で JR 山手線 上野・東京・渋谷方面に乗換 — 約30分。",
+          "渋谷駅で下車 — ハチ公口 → 渋谷スクランブル交差点。"
+        ],
+        "easy": [
+          "T1 または T2・3 地下1階 JR駅 — 成田エクスプレス（N'EX）の指定席券を購入。",
+          "N'EX 新宿・渋谷方面に乗車（東京駅で車両が分割されるので車両番号を確認）。",
+          "乗換なし・直行 — 約78分、荷物置き場が広め。",
+          "渋谷駅で下車 — ハチ公口。"
+        ],
+        "taxi": [
+          "T1・T2 1階到着ロビー — 外のタクシー乗り場（または GO Taxi・Uber）。",
+          "運転手に「渋谷」と伝えてください — 定額 約¥28,000。",
+          "乗換なし・直行 — 約80分。",
+          "渋谷のホテル前に直接到着します。"
+        ]
+      },
+      "ueno": {
+        "cheap": [
+          "T1 または T2・3 地下1階 京成駅 — 券売機で切符を購入（Suica/PASMO 可）。",
+          "京成本線 快速特急・特急 京成上野方面に乗車 — スカイライナーではなく、ライナー券が不要な列車。",
+          "乗換なし・直行 — 約75分。",
+          "京成上野駅で下車 — JR・地下鉄上野と地下で直結。浅草は銀座線2駅または徒歩15分。"
+        ],
+        "easy": [
+          "T1 または T2・3 地下1階 京成駅 — 券売機・窓口・オンラインでスカイライナーの切符を購入。",
+          "京成スカイライナー 京成上野方面に乗車（無停車、指定席）。",
+          "乗換なし・直行 — 約41分（日本最速の空港列車）。",
+          "京成上野駅で下車 → 上野・浅草。"
+        ],
+        "taxi": [
+          "T1・T2 1階到着ロビー — 外のタクシー乗り場（または GO Taxi・Uber）。",
+          "運転手に「上野」と伝えてください — 定額 約¥23,000。",
+          "乗換なし・直行 — 約65分。",
+          "上野・浅草のホテル前に直接到着します。"
+        ]
+      }
+    },
+    "HND": {
+      "shinjuku": {
+        "cheap": [
+          "T3：2階到着ロビーの京急改札（T1・T2は地下1階）— Suica/PASMO をタッチするか切符を購入。",
+          "京急空港線 品川方面に乗車（都営浅草線直通列車でも品川で下車）。",
+          "品川で JR 山手線 渋谷・新宿方面に乗換 — 約25分（JR改札で Suica タッチ）。合計約38分。",
+          "新宿駅（東口・西口）または渋谷駅（ハチ公口）で下車。"
+        ],
+        "easy": [
+          "T3 1階到着ロビー — 外の空港リムジンバスのりば（カウンター・券売機で切符購入または IC カード タッチ）。",
+          "新宿・渋谷方面の空港リムジンバスに乗車（深夜0時過ぎまで運行）。",
+          "乗換なし・直行 — 約45分。",
+          "ホテル前、または新宿・渋谷のバス停で下車。"
+        ],
+        "taxi": [
+          "T3 1階到着タクシー乗り場（T1・T2も1階）— または GO Taxi・Uber を呼ぶ。",
+          "運転手に「新宿 / 渋谷」と伝えてください — 定額 約¥9,500–11,000。",
+          "乗換なし・直行 — 約35分。",
+          "新宿・渋谷のホテル前に直接到着します。"
+        ]
+      },
+      "tokyo": {
+        "cheap": [
+          "T3：2階到着ロビー・3階出発ロビーの東京モノレール改札（T1・T2は地下1階）— 切符購入または Suica/PASMO タッチ。",
+          "東京モノレール（羽田エクスプレス・快速）浜松町方面に乗車 — 約13分。",
+          "浜松町で JR 山手線・京浜東北線 東京・有楽町方面に乗換 — 3駅（約5分）。合計約28分。",
+          "東京駅で下車（八重洲口・丸の内口）— 銀座は徒歩10分または有楽町1駅。"
+        ],
+        "easy": [
+          "T3：2階到着ロビー 京急改札（T1・T2は地下1階）— Suica/PASMO をタッチ。",
+          "都営浅草線直通の京急列車（西馬込・日本橋方面）に乗車 — 乗換不要。",
+          "乗換なし・直行 — 約35分。",
+          "東銀座（銀座）または宝町（東京駅東側）で下車。"
+        ],
+        "taxi": [
+          "T3 1階到着タクシー乗り場（T1・T2も1階）— または GO Taxi・Uber。",
+          "運転手に「東京駅 / 銀座」と伝えてください — 定額 約¥8,000。",
+          "乗換なし・直行 — 約25分。",
+          "東京・銀座のホテル前に直接到着します。"
+        ]
+      }
+    },
+    "KIX": {
+      "namba": {
+        "cheap": [
+          "T1は2階へ上がり連絡通路を渡って関西空港駅へ（南海改札は右、青いJRは左）。T2は無料シャトルでエアロプラザへ先に。切符購入または ICOCA/Suica タッチ。",
+          "南海 空港急行 難波方面に乗車 — 予約不要、約15分間隔。",
+          "乗換なし・直行 — 約44分（ラピート ¥1,490 指定席なら約34分にアップグレード可）。",
+          "南海難波駅で下車 — なんばウォーク・道頓堀方面の表示に従い徒歩約5分。"
+        ],
+        "easy": [
+          "T1 2階連絡通路 → 関西空港駅 南海改札（T2は無料シャトルでエアロプラザ・T1へ先に）。券売機・窓口・オンラインでラピート券（¥1,490 指定席）を購入。",
+          "南海 ラピート 特急 難波方面に乗車（発車案内で α/β を確認）。",
+          "乗換なし・直行 — 約34分、快適な指定席＋荷物スペース。",
+          "南海難波駅で下車 → 道頓堀・難波。"
+        ],
+        "taxi": [
+          "T1 1階到着ロビー — 外のタクシー乗り場（T2はターミナル外のタクシー乗り場）。",
+          "運転手に「難波」と伝えてください。",
+          "乗換なし・直行 — 約50分（約¥19,000）。",
+          "難波のホテル前に直接到着します。"
+        ]
+      },
+      "umeda": {
+        "cheap": [
+          "T1 2階連絡通路 → 関西空港駅 JR改札（青い表示；T2は無料シャトルでエアロプラザへ先に）。切符購入または ICOCA タッチ。",
+          "JR 関空快速 大阪駅方面に乗車（約65分・¥1,210）— または JR はるか 特急 大阪・新大阪方面（約48分・¥2,200 指定席）。",
+          "乗換なし・直行。",
+          "大阪駅で下車 — 御堂筋口から梅田・ハービス・新阪急ホテル方面へ。"
+        ],
+        "easy": [
+          "T1 1階到着ロビー — 外のリムジンバス乗り場（バスの表示）。券売機・窓口で切符購入または IC カード タッチ。",
+          "梅田（ハービスOSAKA・新阪急ホテル）方面のリムジンバスに乗車。",
+          "乗換なし・直行 — 約60分。",
+          "ハービスOSAKA・新阪急ホテルで下車 → 梅田・大阪駅へ徒歩。"
+        ],
+        "taxi": [
+          "T1 1階到着ロビー — 外のタクシー乗り場（T2はターミナル外のタクシー乗り場）。",
+          "運転手に「梅田 / 大阪駅」と伝えてください。",
+          "乗換なし・直行 — 約55分（約¥21,000）。",
+          "梅田のホテル前に直接到着します。"
+        ]
+      }
+    },
+    "FUK": {
+      "hakata": {
+        "cheap": [
+          "国際線ターミナル：無料シャトルバス（5番のりば、約10分）で国内線南側へ → 地下鉄は地下2階アクセスホール（表示に従う）。タッチ決済 Visa/Mastercard または IC カードで改札通過。",
+          "地下鉄 空港線 姪浜（メイノハマ）方面に乗車 — 2駅で博多。",
+          "乗換なし・直行 — 約5分（¥260）。",
+          "博多駅で下車 — JR博多シティ・博多口/筑紫口方面の表示に従ってください。"
+        ],
+        "easy": [
+          "国際線ターミナル 1階到着ロビー — すぐ外のタクシー乗り場（または GO Taxi・Uber）。",
+          "運転手に「博多駅」と伝えてください。",
+          "乗換なし・直行 — 約12分（約¥1,600–1,800）。",
+          "ホテル・博多駅前に直接到着します。"
+        ],
+        "taxi": [
+          "国際線ターミナル 1階到着ロビー — すぐ外のタクシー乗り場（または GO Taxi・Uber）。",
+          "運転手に「博多駅」と伝えてください。",
+          "乗換なし・直行 — 約12分（約¥1,600–1,800）。",
+          "ホテル・博多駅前に直接到着します。"
+        ]
+      },
+      "tenjin": {
+        "cheap": [
+          "国際線ターミナル：無料シャトルバス（5番のりば、約10分）で国内線南側へ → 地下鉄 地下2階。タッチ決済 Visa/Mastercard または IC カードで改札通過。",
+          "地下鉄 空港線 姪浜方面に乗車 — 4駅で天神。",
+          "乗換なし・直行 — 約11分（¥260）。",
+          "天神駅で下車 — 天神地下街・大名・今泉方面の出口表示に従ってください。"
+        ],
+        "easy": [
+          "国際線ターミナル 1階到着ロビー — すぐ外のタクシー乗り場（または GO Taxi・Uber）。",
+          "運転手に「天神」と伝えてください。",
+          "乗換なし・直行 — 約18分（約¥2,200–2,600）。",
+          "天神のホテル前に直接到着します。"
+        ],
+        "taxi": [
+          "国際線ターミナル 1階到着ロビー — すぐ外のタクシー乗り場（または GO Taxi・Uber）。",
+          "運転手に「天神」と伝えてください。",
+          "乗換なし・直行 — 約18分（約¥2,200–2,600）。",
+          "天神のホテル前に直接到着します。"
+        ]
+      }
+    },
+    "MEL": {
+      "cbd": {
+        "cheap": [
+          "T1/T3/T4 前広場（T2は徒歩2分）— SkyBus カウンター・売店でマイキーカード（A$6）を購入・チャージし、901番のりばへ。",
+          "スマートバス 901番 ブロードメドウズ駅方面に乗車（約20分、15〜20分間隔）。",
+          "ブロードメドウズでクレイギーバーン線 フリンダース・ストリート（シティループ）方面に乗換 — 約35分。マイキー1日上限 A$10.60。",
+          "サザンクロスまたはフリンダース・ストリート駅で下車 — CBD中心部。"
+        ],
+        "easy": [
+          "T1/T3/T4 前広場（T2は徒歩2分）— すぐ前の SkyBus バス停。SkyBus キオスク・オンラインで切符を購入。",
+          "SkyBus メルボルン シティ・エクスプレス サザンクロス駅方面に乗車（24時間、15分間隔）。",
+          "乗換なし・直行 — 約30分（無料 Wi-Fi）。",
+          "サザンクロス駅で下車 — CBD・SkyBus ターミナル。"
+        ],
+        "taxi": [
+          "T1〜T4 外の「Taxi」表示に従って公式乗り場へ（または紫色の Rideshare 表示から乗り場へ）。",
+          "Uber・DiDi アプリで配車（6桁 PIN 待ち）するか、運転手に「サザンクロス / CBD」と伝える。",
+          "乗換なし・直行 — 約30分（約A$70）。",
+          "CBDのホテル前に直接到着します。"
+        ]
+      },
+      "stkilda": {
+        "cheap": [
+          "T1/T3/T4 前広場 — CBD外のトラムにはマイキーが必要なので SkyBus カウンターで購入し、SkyBus バス停へ。",
+          "SkyBus メルボルン シティ・エクスプレス サザンクロス駅方面に乗車（約30分）。",
+          "サザンクロスで96番トラム（セントキルダ・ビーチ方面）または12番トラム（フィッツロイ・ストリート方面）に乗換 — マイキータッチ、約20分（無料トラムゾーンはCBDまで）。",
+          "セントキルダ・ビーチ・ルナパーク（96番）またはフィッツロイ・ストリート（12番）で下車。サウスバンクはサザンクロスからヤラ川を渡って徒歩10分。"
+        ],
+        "easy": [
+          "T1〜T4 外の紫色 Rideshare 表示に従ってライドシェア乗り場（または公式タクシー乗り場）へ。",
+          "Uber・DiDi アプリで配車（6桁 PIN 待ち）。",
+          "乗換なし・直行 — 約35分。",
+          "セントキルダ・サウスバンクのホテル前に直接到着します。"
+        ],
+        "taxi": [
+          "T1〜T4 外の「Taxi」表示に従って公式乗り場へ（または紫色の Rideshare 表示から乗り場へ）。",
+          "Uber・DiDi アプリで配車するか、運転手に「セントキルダ / サウスバンク」と伝えてください。",
+          "乗換なし・直行 — 約35分（約A$78）。",
+          "セントキルダ・サウスバンクのホテル前に直接到着します。"
+        ]
+      }
+    },
+    "SYD": {
+      "cbd": {
+        "cheap": [
+          "T1 到着層 → 「Buses」表示に従ってターミナル1公共バス停へ。車内でオパール・タッチ決済カードをタッチ。",
+          "420番バス マスコット駅方面に乗車（行先が Mascot か確認 — 一部はバーウッド行）— 約15〜20分。",
+          "マスコット駅で T8 エアポート&サウス線 セントラル・シティサークル方面に乗換 — 約15〜20分。マスコットから乗れば A$18.61 の空港駅料金なし。",
+          "セントラル・タウンホール・ウィンヤード・サーキュラーキーで下車 → CBDのホテル。"
+        ],
+        "easy": [
+          "T1 到着層：A出口を出て右へ突き当たり、到着ホールAの裏 — 国際線空港駅。オパール・タッチ決済でタッチ（A$18.61 空港駅料金込み）。",
+          "T8 エアポート&サウス線 セントラル・シティサークル方面に乗車 — 約10分間隔。",
+          "乗換なし・直行 — セントラル・サーキュラーキーまで約18分（オフピーク A$21.64）。",
+          "セントラル・タウンホール・ウィンヤード・サーキュラーキーで下車。"
+        ],
+        "taxi": [
+          "T1 到着層 — 「Taxi」表示に従って外の公式乗り場へ（Uber は Rideshare 表示 → 乗り場）。",
+          "運転手に CBD のホテルを伝えるか、Uber アプリで乗り場を指定。",
+          "乗換なし・直行 — 約25分（約A$55）。",
+          "CBDのホテル前に直接到着します。"
+        ]
+      },
+      "bondi": {
+        "cheap": [
+          "T1 到着層：A出口を右へ突き当たり、到着ホールAの裏 国際線空港駅 — オパール・タッチ決済でタッチ。",
+          "T8 エアポート&サウス線 シティサークル方面に乗り、セントラルで下車（約15分）。",
+          "セントラルで T4 イースタン・サバーブズ線 ボンダイ・ジャンクション方面に乗換（約10分）→ 333・380番バス ボンダイ・ビーチ方面（約15分、同じカード）。",
+          "ボンダイ・ビーチ（キャンベル・パレード）で下車 → ビーチ前。"
+        ],
+        "easy": [
+          "T1 到着層 — 外の Rideshare 表示に従って Uber 乗り場（または公式タクシー乗り場）へ。",
+          "Uber を呼ぶか、タクシーでボンダイ・ビーチ・ジャンクションへ。",
+          "乗換なし・直行 — 約30分（約A$62）。",
+          "ボンダイのホテル前に直接到着します。"
+        ],
+        "taxi": [
+          "T1 到着層 — 「Taxi」表示に従って外の公式乗り場へ（Uber は Rideshare 表示 → 乗り場）。",
+          "運転手に「ボンダイ・ビーチ / ボンダイ・ジャンクション」と伝えてください。",
+          "乗換なし・直行 — 約30分（約A$62）。",
+          "ボンダイのホテル前に直接到着します。"
+        ]
+      }
+    },
+    "TPE": {
+      "taipei_main": {
+        "cheap": [
+          "T1・T2 1階到着ロビー — 外のバス停（国光客運 1819 の表示）。車内で現金 NT$135 または悠遊カードで支払い。",
+          "国光客運 1819番バス 台北駅方面に乗車（24時間、15〜30分間隔）。",
+          "乗換なし・直行 — 約55分。",
+          "台北駅で下車 — 西門は MRT ブルーライン1駅または徒歩約12分。地下通路の出口に従ってホテルへ。"
+        ],
+        "easy": [
+          "到着層で紫色の「空港MRT」表示に従い A12（第1ターミナル）・A13（第2ターミナル）駅へ。悠遊カードまたはタッチ決済クレジットカードで改札をタッチ。",
+          "紫色の直達車（Express）台北駅方面に乗車 — 青い普通車（Commuter）ではありません。",
+          "乗換なし・直行 — 約36分。",
+          "台北駅（A1）で下車 — 地下通路を進んでホテルへ。西門はブルーライン1駅。"
+        ],
+        "taxi": [
+          "T1・T2 1階到着ロビー — 外の空港タクシー乗り場（Uber は乗り場で呼ぶ）。",
+          "運転手に「台北車站 / 西門（台北駅・西門）」と伝えてください。",
+          "乗換なし・直行 — 約45分（約NT$1,300）。",
+          "台北駅・西門のホテル前に直接到着します。"
+        ]
+      },
+      "taipei101": {
+        "cheap": [
+          "到着層で紫色の「空港MRT」表示に従い A12（第1ターミナル）・A13（第2ターミナル）駅へ。悠遊カードまたはタッチ決済でタッチ。",
+          "紫色の空港MRT 直達車（Express）台北駅方面に乗車（約36分）。",
+          "台北駅で MRT レッドライン（淡水–信義）象山方面に乗換 — 約10分で台北101/世貿中心駅。",
+          "台北101/世貿中心駅で下車 → 台北101・信義方面の表示に従ってください。"
+        ],
+        "easy": [
+          "T1・T2 1階到着ロビー — 外の空港タクシー乗り場（Uber は乗り場で呼ぶ）。",
+          "運転手に「台北101 / 信義」と伝えてください。",
+          "乗換なし・直行 — 約50分（約NT$1,400）。",
+          "信義のホテル前に直接到着します。"
+        ],
+        "taxi": [
+          "T1・T2 1階到着ロビー — 外の空港タクシー乗り場（Uber は乗り場で呼ぶ）。",
+          "運転手に「台北101 / 信義」と伝えてください。",
+          "乗換なし・直行 — 約50分（約NT$1,400）。",
+          "信義のホテル前に直接到着します。"
+        ]
+      }
+    },
+    "BKK": {
+      "siam": {
+        "cheap": [
+          "到着2階 → 地下1階へ（ARL 空港鉄道の表示）。券売機・カウンターで ARL 切符を購入（パヤータイまで ฿45）。",
+          "ARL シティライン パヤータイ方面に乗車（約30分）。",
+          "パヤータイで BTS スクムビット線 クーコット方面に乗換 — BTS 切符を購入（現金・ラビットカード）。サイアムは2駅、アソークは7駅（約15分）。",
+          "サイアム駅（1〜6番出口 → サイアムパラゴン・MBK）またはアソーク駅（3〜4番出口 → ターミナル21・スクムビット）で下車。"
+        ],
+        "easy": [
+          "到着層 → 1階（1F）4/7番ゲート付近の公式公衆タクシーカウンター（番号札を取る）、または1階の Grab・Bolt 乗り場表示へ。",
+          "運転手に「サイアム / スクムビット アソーク」と伝え「メーターで」と依頼（Grab・Bolt はアプリの固定料金）— ฿50 空港料金＋高速代 約฿75 が別途。",
+          "乗換なし・直行 — 約40〜70分（高速代用に ฿100 札を用意）。",
+          "サイアム・アソークのホテル前に直接到着します。"
+        ],
+        "taxi": [
+          "到着層 → 1階（1F）4/7番ゲート付近の公式公衆タクシーカウンター（番号札を取る）、または1階の Grab・Bolt 乗り場表示へ。",
+          "運転手に「サイアム / スクムビット アソーク」と伝え「メーターで」と依頼 — ฿50 空港料金＋高速代 約฿75 が別途。",
+          "乗換なし・直行 — 約40〜70分（高速代用に ฿100 札を用意）。",
+          "サイアム・アソークのホテル前に直接到着します。"
+        ]
+      },
+      "khaosan": {
+        "cheap": [
+          "到着2階 → 1階 7番出口 — すぐ外に S1 バス停。車内で現金 ฿60 を支払い。",
+          "BMTA S1 空港バス カオサン・サナムルアン方面に乗車 — 30分間隔、06:00〜20:00のみ（20時以降は Grab・タクシー）。",
+          "乗換なし・直行 — 約60〜90分（交通状況により変動）。",
+          "カオサン通り付近（タナオ通り・ワット・ボウォンニウェート停）またはサナムルアン終点で下車。"
+        ],
+        "easy": [
+          "到着層 → 1階 4/7番ゲート付近の公式タクシーカウンター（番号札）または1階の Grab・Bolt 乗り場表示へ。",
+          "運転手に「カオサン通り」と伝え「メーターで」と依頼（Grab・Bolt はアプリの固定料金）— ฿50 空港料金＋高速代 約฿75 が別途。",
+          "乗換なし・直行 — 約45〜75分。",
+          "カオサン・旧市街のホテル前に直接到着します。"
+        ],
+        "taxi": [
+          "到着層 → 1階 4/7番ゲート付近の公式タクシーカウンター（番号札）または1階の Grab・Bolt 乗り場表示へ。",
+          "運転手に「カオサン通り」と伝え「メーターで」と依頼 — ฿50 空港料金＋高速代 約฿75 が別途。",
+          "乗換なし・直行 — 約45〜75分。",
+          "カオサン・旧市街のホテル前に直接到着します。"
+        ]
+      }
+    },
+    "SIN": {
+      "marina": {
+        "cheap": [
+          "T2・T3 から「MRT」表示に従いチャンギ空港駅（CG2）へ — T1 はスカイトレイン・ジュエル経由の徒歩、T4 は T2 到着1番ドアから無料シャトル。タッチ決済 Visa/Mastercard/Apple Pay で改札をタッチ。",
+          "CG シャトル列車でタナメラまで2駅 → 同じホームの反対側でイーストウエスト線 Tuas Link（市内）方面の列車に乗換。",
+          "シティホール・ラッフルズプレイスまで約35〜40分 — タナメラ発市内方面の終電は約23:18。",
+          "シティホールまたはラッフルズプレイスで下車。マリーナベイ・サンズはラッフルズプレイスでノースサウス線（マリーナサウスピア方面）1駅 マリーナベイ。"
+        ],
+        "easy": [
+          "到着1階（T1・T2・T3）— 「Taxi」表示に従って外の公式タクシー乗り場、または到着乗り場で Grab・タクシーアプリを呼ぶ。",
+          "運転手にマリーナベイ・シティホールのホテルを伝えてください（メーター＋空港割増、約S$28–40）。",
+          "乗換なし・直行 — ECP 高速経由 約22分。",
+          "ホテルのロビー前に直接到着します。"
+        ],
+        "taxi": [
+          "到着1階（T1・T2・T3）— 「Taxi」表示に従って外の公式タクシー乗り場、または到着乗り場で Grab・タクシーアプリを呼ぶ。",
+          "運転手にマリーナベイ・シティホールのホテルを伝えてください（メーター＋空港割増、約S$28–40）。",
+          "乗換なし・直行 — ECP 高速経由 約22分。",
+          "ホテルのロビー前に直接到着します。"
+        ]
+      },
+      "orchard": {
+        "cheap": [
+          "T2・T3 から「MRT」表示に従いチャンギ空港駅（CG2）へ — T1 はスカイトレイン・ジュエル経由の徒歩、T4 は T2 到着1番ドアから無料シャトル。タッチ決済でタッチ。",
+          "CG シャトル列車でタナメラまで → 同じホームの反対側でイーストウエスト線 Tuas Link（市内）方面の列車に乗換。",
+          "ブギスは約30分でブギス駅（EW12）下車。オーチャードはシティホールでノースサウス線 ジュロンイースト方面に乗換3駅（約5分）、合計約48分。",
+          "オーチャード駅（アイオン・タングス・オーチャード通りの出口）またはブギス駅（ブギス・ジャンクション）で下車。"
+        ],
+        "easy": [
+          "到着1階（T1・T2・T3）— 外の公式タクシー乗り場、または到着乗り場で Grab・タクシーアプリを呼ぶ。",
+          "運転手にオーチャード・ブギスのホテルを伝えてください（メーター＋空港割増、約S$30）。",
+          "乗換なし・直行 — 約25分。",
+          "ホテルのロビー前に直接到着します。"
+        ],
+        "taxi": [
+          "到着1階（T1・T2・T3）— 外の公式タクシー乗り場、または到着乗り場で Grab・タクシーアプリを呼ぶ。",
+          "運転手にオーチャード・ブギスのホテルを伝えてください（メーター＋空港割増、約S$30）。",
+          "乗換なし・直行 — 約25分。",
+          "ホテルのロビー前に直接到着します。"
+        ]
+      }
+    },
+    "LHR": {
+      "central": {
+        "cheap": [
+          "到着層で「Underground」表示に従いピカデリー線駅（ヒースロー T2&3 / T4 / T5）へ。タッチ決済・Apple Pay・オイスターで改札をタッチ（1人1枚）。",
+          "ピカデリー線 コックフォスターズ（ロンドン中心部）方面に乗車 — 数分間隔。",
+          "乗換なし・直行 — ピカデリーサーカス・レスタースクエア・ホルボーンまで約50分。",
+          "ピカデリーサーカス・レスタースクエア・コベントガーデン・ホルボーンで下車 — オックスフォードサーカスはセントラル・ベーカールー線1〜2駅または徒歩10分。"
+        ],
+        "easy": [
+          "紫色の「Elizabeth line」表示に従い T2/3・T4・T5 のホームへ。タッチ決済・オイスターでタッチ（1人1枚）。£26 のヒースロー・エクスプレスを勧める係員は無視してください。",
+          "エリザベス線 アビーウッド・シェンフィールド方面（パディントン・ボンドストリート・トテナムコートロード経由）に乗車。",
+          "乗換なし・直行 — 約35分。£16.30 のゾーン1〜6 1日上限に含まれます。",
+          "ボンドストリート（オックスフォードストリート）・トテナムコートロード（ソーホー）・リバプールストリートで下車。"
+        ],
+        "taxi": [
+          "到着層で「Taxi」表示に従い公式ブラックキャブ乗り場へ（Uber はアプリの乗り場へ）。",
+          "運転手に中心部・ソーホー・オックスフォードのホテルを伝えてください（約£45–70）。",
+          "乗換なし・直行 — 約55分。",
+          "ホテル前に直接到着します。"
+        ]
+      },
+      "paddington": {
+        "cheap": [
+          "紫色の「Elizabeth line」表示に従い T2/3・T4・T5 のホームへ。タッチ決済・オイスターでタッチ（1人1枚）。",
+          "エリザベス線 パディントン方面に乗車。",
+          "乗換なし・直行 — 約27分。£16.30 の1日上限に含まれます。",
+          "パディントン駅で下車 — プレッド・ストリート・ホテル方面の出口に従ってください。"
+        ],
+        "easy": [
+          "「Heathrow Express」表示に従ってください — T2/3 と T5 のみ発車（T4 からはエリザベス線で T2/3 へ無料移動）。券売機・アプリで切符を購入（当日 £26、30日前予約で £10）。",
+          "ヒースロー・エクスプレス ロンドン・パディントン方面に乗車（無停車、15分間隔）。",
+          "乗換なし・無停車 — 約15分。",
+          "ロンドン・パディントン駅で下車 — 駅の出口・ホテル方面の表示に従ってください。"
+        ],
+        "taxi": [
+          "到着層で「Taxi」表示に従い公式ブラックキャブ乗り場へ（Uber はアプリの乗り場へ）。",
+          "運転手にパディントンのホテルを伝えてください（約£45–65）。",
+          "乗換なし・直行 — 約50分。",
+          "ホテル前に直接到着します。"
+        ]
+      }
+    },
+    "CDG": {
+      "central": {
+        "cheap": [
+          "「RER B / Paris par train」表示に従い：T2 → T2内のシャルル・ド・ゴール2 TGV駅（徒歩10〜15分）、T1 → 無料 CDGVAL シャトルで CDG1（T3は徒歩5分）。Bonjour RATP・イル・ド・フランス・モビリテのアプリまたは駅券売機で €14 の「パリ地域↔空港」切符を購入。",
+          "RER B パリ方面（北駅・シャトレ–レ・アル・サン・ミッシェル–ノートルダム）に乗車 — 10〜15分間隔。",
+          "乗換なし・直行 — 約28〜38分。スリに注意（荷物は前に）。",
+          "北駅・シャトレ–レ・アル・サン・ミッシェル–ノートルダムで下車 → 右岸・ルーヴル方面。"
+        ],
+        "easy": [
+          "到着層 — 外の公式「Taxis Parisiens」乗り場（ターミナル内の客引きは無視）。",
+          "運転手に右岸のホテルを伝えてください — 公式定額 €56（4人まで）。",
+          "乗換なし・直行 — 約45〜65分。",
+          "ホテル前に直接到着します。"
+        ],
+        "taxi": [
+          "到着層 — 外の公式「Taxis Parisiens」乗り場（ターミナル内の客引きは無視）。",
+          "運転手に右岸のホテルを伝えてください — 公式定額 €56（4人まで）。",
+          "乗換なし・直行 — 約45〜65分。",
+          "ホテル前に直接到着します。"
+        ]
+      },
+      "leftbank": {
+        "cheap": [
+          "「RER B / Paris par train」表示に従い：T2 → T2内のシャルル・ド・ゴール2 TGV駅（徒歩10〜15分）、T1 → 無料 CDGVAL シャトルで CDG1（T3は徒歩5分）。アプリまたは駅券売機で €14 の「パリ地域↔空港」切符を購入。",
+          "RER B パリ方面（サン・ミッシェル–ノートルダム）に乗車。",
+          "サン・ミッシェル–ノートルダムまで直行 約42分。エッフェル塔はそこで RER C シャン・ド・マルス–トゥール・エッフェル方面 1駅。",
+          "サン・ミッシェル–ノートルダム（サンジェルマン）またはシャン・ド・マルス–トゥール・エッフェルで下車。"
+        ],
+        "easy": [
+          "到着層 — 外の公式「Taxis Parisiens」乗り場（ターミナル内の客引きは無視）。",
+          "運転手に左岸のホテルを伝えてください — 公式定額 €65（4人まで）。",
+          "乗換なし・直行 — 約55分。",
+          "ホテル前に直接到着します。"
+        ],
+        "taxi": [
+          "到着層 — 外の公式「Taxis Parisiens」乗り場（ターミナル内の客引きは無視）。",
+          "運転手に左岸のホテルを伝えてください — 公式定額 €65（4人まで）。",
+          "乗換なし・直行 — 約55分。",
+          "ホテル前に直接到着します。"
+        ]
+      }
+    },
+    "DAD": {
+      "mykhe": {
+        "cheap": [
+          "到着層 — Grab アプリでグラブバイク（バイクタクシー）を呼び、ターミナル外の指定乗り場で合流（ターミナル内の客引きは無視）。",
+          "グラブバイクでミーケー・ビーチ・ハン川方面へ — または空港正門外のバス停から市内バス（現金）。",
+          "乗換なし・直行 — 約15分（空港が市内中心部にあります）。",
+          "ヴォー・グエン・ザップ通り（ミーケー海岸道路）またはハン川・ドラゴンブリッジ周辺のホテル前で下車。"
+        ],
+        "easy": [
+          "到着層を出て Grab の乗り場レーンへ（ターミナル内で手を振る運転手は無視。空港ゲート料金 ₫10,000 追加）。",
+          "Grab アプリで GrabCar を呼ぶ（固定 約₫110,000）か、メーター制タクシー（マイリン・ビナサン）。",
+          "乗換なし・直行 — 約15分。",
+          "ミーケー・ハン川のホテル前に直接到着します。"
+        ],
+        "taxi": [
+          "到着層を出て Grab の乗り場レーンへ（ターミナル内で手を振る運転手は無視。空港ゲート料金 ₫10,000 追加）。",
+          "Grab アプリで GrabCar を呼ぶ（固定 約₫110,000）か、メーター制タクシー（マイリン・ビナサン）。",
+          "乗換なし・直行 — 約15分。",
+          "ミーケー・ハン川のホテル前に直接到着します。"
+        ]
+      },
+      "hoian": {
+        "cheap": [
+          "到着層 — ターミナル内の乗合シャトルのカウンターを確認（またはオンライン予約）し、カウンターで支払い。",
+          "乗合シャトルバス ホイアン旧市街方面に乗車 — 昼間は1時間ごと（最終 約21:00）。",
+          "乗換なし・直行 — 約50分。",
+          "ホイアン旧市街またはホテルの下車地点で降りてください。"
+        ],
+        "easy": [
+          "到着層外の Grab 乗り場レーンへ（ターミナル内の客引きは無視。空港ゲート料金 ₫10,000 追加）。",
+          "Grab アプリで GrabCar・専用車を呼ぶ（約₫360,000）か、事前予約の専用送迎（₫320k–380k）。",
+          "乗換なし・直行 — 約45分。",
+          "ホイアンのホテル・旧市街前に直接到着します。"
+        ],
+        "taxi": [
+          "到着層外の Grab 乗り場レーンへ（ターミナル内の客引きは無視。空港ゲート料金 ₫10,000 追加）。",
+          "Grab アプリで GrabCar・専用車を呼ぶ（約₫360,000）か、事前予約の専用送迎（₫320k–380k）。",
+          "乗換なし・直行 — 約45分。",
+          "ホイアンのホテル・旧市街前に直接到着します。"
+        ]
+      }
+    },
+    "DPS": {
+      "canggu": {
+        "cheap": [
+          "到着層 — タクシーの客引きを抜けて国際線到着の外にある公式 Grab ラウンジ・ライドシェア乗り場へ。Grab または Gojek アプリを開く。",
+          "GrabCar・GoCar でチャングー・スミニャック方面を予約（アプリの固定料金）。",
+          "乗換なし・直行 — 約45〜75分（バリは渋滞がひどい）。",
+          "ホテル・ヴィラの前に直接到着します。"
+        ],
+        "easy": [
+          "到着ホール — 事前予約のプライベート送迎ドライバーがネームボードを持って待っています（アプリ配車は Grab ラウンジで合流）。",
+          "ドライバーと定額料金（Rp 250,000）と目的地を確認。",
+          "乗換なし・直行 — 約50分。",
+          "ホテル・ヴィラの前に直接到着します。"
+        ],
+        "taxi": [
+          "到着ホール — 事前予約のプライベート送迎ドライバーがネームボードを持って待っています（アプリ配車は Grab ラウンジで合流）。",
+          "ドライバーと定額料金（Rp 250,000）と目的地を確認。",
+          "乗換なし・直行 — 約50分。",
+          "チャングー・スミニャックのホテル・ヴィラの前に直接到着します。"
+        ]
+      },
+      "ubud": {
+        "cheap": [
+          "到着層 — タクシーの客引きを抜けて国際線到着の外にある公式 Grab ラウンジ・ライドシェア乗り場へ。Grab または Gojek アプリを開く。",
+          "GrabCar・GoCar でウブド方面を予約（アプリの固定料金）。",
+          "乗換なし・直行 — 約75〜100分（午後は90分以上見ておく）。",
+          "ウブドのホテル・ヴィラの前に直接到着します。"
+        ],
+        "easy": [
+          "到着ホール — 事前予約のプライベート送迎ドライバーがネームボードを持って待っています。",
+          "ドライバーと定額料金（Rp 380,000）と目的地を確認。",
+          "乗換なし・直行 — 約80分（エアコン車・荷物の手伝い付き）。",
+          "ウブドのホテル・ヴィラの前に直接到着します。"
+        ],
+        "taxi": [
+          "到着ホール — 事前予約のプライベート送迎ドライバーがネームボードを持って待っています。",
+          "ドライバーと定額料金（Rp 380,000）と目的地を確認。",
+          "乗換なし・直行 — 約80分。",
+          "ウブドのホテル・ヴィラの前に直接到着します。"
+        ]
+      }
+    },
+    "FCO": {
+      "termini": {
+        "cheap": [
+          "T3 到着層を出てバス・シャトルの表示に従い、ターミナル外のバス乗り場へ（Terravision・SIT の表示）。カウンター・オンライン・車内で切符を購入。",
+          "Terravision または SIT シャトルバス ローマ・テルミニ方面に乗車。",
+          "乗換なし・直行 — 約50分（交通状況により変動）。",
+          "ローマ・テルミニ（Via Marsala・Via Giolitti 側）で下車 → ホテルまで徒歩・地下鉄。"
+        ],
+        "easy": [
+          "T1・T3 から列車の表示に従いフィウミチーノ空港駅へ（ターミナルから連絡通路）。タッチ決済 Visa/Mastercard で改札をタッチ、または €14 の切符を購入。",
+          "レオナルド・エクスプレス ローマ・テルミニ方面に乗車（無停車、15分間隔）。",
+          "乗換なし・直行 — 約32分。",
+          "ローマ・テルミニで下車 — 出口・地下鉄方面の表示に従ってホテルへ。"
+        ],
+        "taxi": [
+          "T3 到着層 — 外の公式白タクシー乗り場（ターミナル内の客引きは無視）。",
+          "運転手にアウレリアヌス城壁内のホテルを伝えてください — 公式定額 €55（4人まで）。",
+          "乗換なし・直行 — 約45分。",
+          "ホテル前に直接到着します。"
+        ]
+      }
+    },
+    "BCN": {
+      "catalunya": {
+        "cheap": [
+          "T2：屋根付き通路の「Rodalies / R2 Nord」表示に従い Aeroport 駅へ。T1：無料 T1–T2 シャトルバスを先に利用。駅券売機で T-Casual カード（€12.55、10回 — R2＋メトロ）を購入。",
+          "R2 Nord バルセロナ方面（サンツ・パセイグ・デ・グラシア・エル・クロット＝アラゴー）に乗車 — 約30分間隔。",
+          "パセイグ・デ・グラシアでメトロ L3 トリニタット・ノバ方面に乗換 — 1駅でカタルーニャ広場（合計約35分）。",
+          "カタルーニャ駅で下車 — カタルーニャ広場・ラ・ランブラ方面の出口に従ってください。"
+        ],
+        "easy": [
+          "T1：到着層（0階）の外、アエロブス A1 乗り場。T2：T2B/T2C の外、アエロブス A2 乗り場。券売機・オンライン・車内で切符を購入。",
+          "アエロブス A1（T1）または A2（T2）カタルーニャ広場方面に乗車 — 24時間、約10分間隔。",
+          "乗換なし・直行 — 約35分（荷物置き場・Wi-Fi あり）。",
+          "カタルーニャ広場（終点）で下車 → ホテルまで徒歩。"
+        ],
+        "taxi": [
+          "到着層 — 外の公式黒黄タクシー乗り場（または FreeNow・Uber を呼ぶ）。",
+          "運転手に「カタルーニャ広場」と伝えてください（約€35–42）。",
+          "乗換なし・直行 — 約25分。",
+          "ホテル前に直接到着します。"
+        ]
+      }
+    },
+    "JFK": {
+      "manhattan": {
+        "cheap": [
+          "ターミナルから「AirTrain」表示に従いエアトレイン駅へ。改札で OMNY・タッチ決済をタッチ（$8.75）。",
+          "エアトレイン ジャメイカ駅方面に乗車（LIRR・E ライン乗換）。",
+          "ジャメイカで乗換：LIRR ペン・ステーション・グランド・セントラル・マディソン（約20分、CityTicket 約$5）または E ライン ワールドトレードセンター方面（約40分、$2.90）— 乗換1回、合計約55分。",
+          "ペン・ステーション（34丁目）・グランド・セントラル（42丁目）またはミッドタウンの E ライン駅で下車 → ホテルまで徒歩。"
+        ],
+        "easy": [
+          "到着層で「Taxi」表示に従い公式イエローキャブ乗り場へ（ターミナル内の客引きは無視）。Uber・Lyft は指定乗り場で呼ぶ。",
+          "運転手にマンハッタンのホテルを伝えてください — 公式定額 $70＋通行料・割増（合計 約$85、4人まで）。",
+          "乗換なし・直行 — 約50〜75分。",
+          "ホテル前に直接到着します。"
+        ],
+        "taxi": [
+          "到着層で「Taxi」表示に従い公式イエローキャブ乗り場へ（ターミナル内の客引きは無視）。Uber・Lyft は指定乗り場で呼ぶ。",
+          "運転手にマンハッタンのホテルを伝えてください — 公式定額 $70＋通行料・割増（合計 約$85、4人まで）。",
+          "乗換なし・直行 — 約50〜75分。",
+          "ホテル前に直接到着します。"
+        ]
+      }
+    },
+    "LAX": {
+      "downtown": {
+        "cheap": [
+          "到着層を出て青い「FlyAway」表示に従い、外側の車道にあるバス停へ。車内でタッチ決済 Visa/Mastercard または FlyAway アプリで支払い。",
+          "FlyAway バス ユニオン駅方面に乗車（無停車、30分間隔、24時間）。",
+          "乗換なし・直行 — 約40分（交通状況により変動）。",
+          "ユニオン駅で下車 — ダウンタウン LA。メトロ・メトロリンクへの乗換は駅構内。"
+        ],
+        "easy": [
+          "到着層を出て外の無料の緑色 LAX-it シャトルで LAX-it ロットへ（Uber・Lyft・タクシー乗り場 — ターミナル前の車道では乗れません）。",
+          "アプリで Uber・Lyft を呼ぶか、LAX-it ロットのタクシー列に並ぶ。",
+          "乗換なし・直行 — 約35分。",
+          "ダウンタウン LA のホテル前に直接到着します。"
+        ],
+        "taxi": [
+          "到着層を出て外の無料の緑色 LAX-it シャトルで LAX-it ロットへ（Uber・Lyft・タクシー乗り場 — ターミナル前の車道では乗れません）。",
+          "アプリで Uber・Lyft を呼ぶか、LAX-it ロットのタクシー列に並ぶ。",
+          "乗換なし・直行 — 約35分。",
+          "ダウンタウン LA のホテル前に直接到着します。"
+        ]
+      },
+      "hollywood": {
+        "cheap": [
+          "到着層を出て青い「FlyAway」表示に従い、外側の車道にあるバス停へ。車内のタッチ決済または FlyAway アプリで支払い。",
+          "FlyAway バス ユニオン駅方面に乗車（無停車 約40分）。",
+          "ユニオン駅でメトロ B ライン（レッド）ノースハリウッド方面に乗換 — ハリウッド/バイン・ハリウッド/ハイランドまで約20分。サンタモニカは B ラインで 7th St/メトロセンターへ行き、E ライン ダウンタウン・サンタモニカ方面（約50分）。TAP・タッチ決済でタッチ（$1.75）。",
+          "ハリウッド/バイン・ハリウッド/ハイランドまたはダウンタウン・サンタモニカで下車。"
+        ],
+        "easy": [
+          "到着層を出て外の無料の緑色 LAX-it シャトルで LAX-it ロットへ（Uber・Lyft 乗り場）。",
+          "アプリで Uber・Lyft をハリウッド・サンタモニカ方面へ呼ぶ。",
+          "乗換なし・直行 — 約40分。",
+          "ホテル前に直接到着します。"
+        ],
+        "taxi": [
+          "到着層を出て外の無料の緑色 LAX-it シャトルで LAX-it ロットへ（Uber・Lyft・タクシー乗り場）。",
+          "アプリで Uber・Lyft を呼ぶか、タクシー列からハリウッド・サンタモニカ方面へ。",
+          "乗換なし・直行 — 約40分。",
+          "ホテル前に直接到着します。"
+        ]
+      }
+    },
+    "YVR": {
+      "downtown": {
+        "cheap": [
+          "国際線到着層で「Canada Line / SkyTrain」表示に従い YVR–Airport 駅へ。改札で Visa/Mastercard/Apple Pay をタッチ（C$9.20、C$5 の YVR 追加運賃込み）。",
+          "カナダライン ウォーターフロント（ダウンタウン終点）方面に乗車 — 約6〜10分間隔。",
+          "乗換なし・直行 — ダウンタウンまで約26分。",
+          "バンクーバー・シティ・センター（グランビル/ジョージア）またはウォーターフロント（カナダプレイス・ギャスタウン）で下車。"
+        ],
+        "easy": [
+          "国際線到着層 — 「Taxi」表示に従って外の公式タクシー乗り場へ（Uber は指定乗り場で呼ぶ）。",
+          "運転手にダウンタウンのホテルを伝えてください — ゾーン定額 約C$36–41（カード可）。",
+          "乗換なし・直行 — 約30分。",
+          "ホテル前に直接到着します。"
+        ],
+        "taxi": [
+          "国際線到着層 — 「Taxi」表示に従って外の公式タクシー乗り場へ（Uber は指定乗り場で呼ぶ）。",
+          "運転手にダウンタウンのホテルを伝えてください — ゾーン定額 約C$36–41（カード可）。",
+          "乗換なし・直行 — 約30分。",
+          "ホテル前に直接到着します。"
+        ]
+      }
+    }
+  }
+};
+
 const CARD_TIPS_I18N = {
   ko: {
     ICN: [
@@ -3059,6 +6463,7 @@ function render() {
         <div class="fact"><span>${t("transfers")}</span><span>${z.cheap.transfer}</span></div>
       </div>
       <p class="tip-text">${z.cheap.tip}</p>
+      ${routeGuideHtml(state.airport, state.zone, "cheap")}
     </div>
 
     <div class="card">
@@ -3075,6 +6480,7 @@ function render() {
         <div class="fact"><span>${t("transfers")}</span><span>${taxiBeat ? t("doorToDoor") : z.easy.transfer}</span></div>
       </div>
       <p class="tip-text">${taxiBeat ? t("taxiTip", state.pax) : z.easy.tip}</p>
+      ${routeGuideHtml(state.airport, state.zone, taxiBeat ? "taxi" : "easy")}
       <div class="btn-row">
         <a class="btn-link" href="${ride.url}" target="_blank" rel="noopener">${t("openRide", rideName)}</a>
         <button class="cta-btn" style="margin-top:0;" onclick="showToast(t('toastAffiliate'))">${t("bookTicket")}</button>
