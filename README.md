@@ -1,0 +1,26 @@
+# Airport → City Cheat Sheet
+
+Cheapest vs easiest route, last train times, and transit card setup in one tap — for 20 major airports.
+
+A single-file static web app: no build step, no dependencies. Open `index.html` in a browser or host it anywhere.
+
+## Features
+
+- **20 airports** — ICN, GMP, NRT, HND, KIX, FUK, TPE, BKK, SIN, DAD, DPS, MEL, SYD, LHR, CDG, FCO, BCN, JFK, LAX, YVR
+- **Cheapest vs easiest route** — fare, travel time, transfers, and last train/bus times for each airport → neighborhood pair
+- **Taxi / ride-hailing advice** — picks the better option based on traveler count and luggage size
+- **Late-night alternatives** — what to do when the last train has gone
+- **Transit card setup** — T-money, Climate Card, Suica/PASMO, and local tips
+- **Luggage storage & delivery** notes for select areas
+- **Departure-time calculator** — works backwards from your flight time, with a one-click calendar alert (`.ics`)
+- **Local ride-hailing deep links** — Kakao T, DiDi, GO, Grab, Uber
+- **Pre-arrival check & eSIM** tips
+- **Shareable route summary**
+
+## Run locally
+
+Open `index.html` in a browser, or serve the folder:
+
+```bash
+python3 -m http.server 8000
+```

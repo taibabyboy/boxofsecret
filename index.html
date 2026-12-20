@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Airport → City Cheat Sheet</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F0F2F5;
+    --text: #111214;
+    --quiet: #6B7078;
+    --faint: #9AA0A8;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --green: #16803C;
+    --green-bg: #EAF6EE;
+    --amber: #B45309;
+    --amber-bg: #FEF3C7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .08);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --green: #4ADE80;
+      --green-bg: rgb(74 222 128 / .14);
+      --amber: #FBBF24;
+      --amber-bg: rgb(251 191 36 / .14);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    display: grid;
+    gap: 12px;
+  }
+  .header { padding: 4px 4px 2px; }
+  .header h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .header p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: var(--quiet);
+  }
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 16px;
+  }
+  .section-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--quiet);
+    margin: 0 0 10px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    appearance: none;
+    border: none;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .chip:active { transform: scale(.97); }
+  .chip.active {
+    background: var(--key);
+    color: var(--on-key);
+    font-weight: 600;
+  }
+  .row-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .seg-group {
+    display: flex;
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .seg {
+    flex: 1;
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 38px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .seg:active { transform: scale(.97); }
+  .seg.active {
+    background: var(--card);
+    color: var(--text);
+  }
+  .route-grid {
+    display: grid;
+    gap: 12px;
+  }
+  @media (min-width: 680px) {
+    .route-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .route-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .tag.green { background: var(--green-bg); color: var(--green); }
+  .tag.amber { background: var(--amber-bg); color: var(--amber); }
+  .fare-big {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin: 2px 0 4px;
+  }
+  .fare-sub {
+    font-size: 13px;
+    color: var(--quiet);
+    margin: 0 0 12px;
+  }
+  .route-name {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  .facts {
+    display: grid;
+    gap: 8px;
+  }
+  .fact {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .fact span:first-child { color: var(--quiet); font-size: 13px; }
+  .fact span:last-child { font-weight: 600; text-align: right; }
+  .tip-text {
+    margin: 12px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--quiet);
+  }
+  .cta-btn {
+    margin-top: 12px;
+    width: 100%;
+    appearance: none;
+    border: none;
+    background: var(--key);
+    color: var(--on-key);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 44px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .cta-btn:active { transform: scale(.97); }
+  .cta-note {
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: var(--faint);
+    text-align: center;
+  }
+  .btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .btn-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    background: var(--fill);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 44px;
+    border-radius: 12px;
+    padding: 0 10px;
+    text-align: center;
+    transition: transform 120ms ease-out;
+  }
+  .btn-link:active { transform: scale(.97); }
+  .time-input {
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    min-height: 44px;
+    width: 100%;
+    border-radius: 12px;
+    padding: 0 12px;
+  }
+  .dep-result {
+    margin-top: 12px;
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .dep-big {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .driver-box {
+    background: var(--key);
+    color: var(--on-key);
+    border-radius: 16px;
+    padding: 18px 16px;
+    margin-top: 10px;
+  }
+  .driver-local {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0 0 6px;
+  }
+  .driver-sub {
+    font-size: 13px;
+    opacity: 0.78;
+    margin: 0;
+  }
+  .list-items {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .list-items li {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .list-items strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(16px);
+    background: var(--key);
+    color: var(--on-key);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <h1>Airport → City Cheat Sheet</h1>
+    <p>Cheapest vs easiest route, last train times, and transit card setup in one tap.</p>
+  </div>
+
+  <div class="card">
+    <p class="section-label">1. Region & Arrival Airport</p>
+    <div class="chips" id="regionChips" style="margin-bottom:10px;"></div>
+    <div class="chips" id="airportChips"></div>
+
+    <p class="section-label" style="margin-top:14px;">2. Hotel Area</p>
+    <div class="chips" id="zoneChips"></div>
+
+    <div class="row-controls">
+      <div>
+        <p class="section-label">Travelers</p>
+        <div class="seg-group" id="paxSeg">
+          <button class="seg" data-val="1">1</button>
+          <button class="seg" data-val="2">2</button>
+          <button class="seg" data-val="3">3</button>
+          <button class="seg" data-val="4">4+</button>
+        </div>
+      </div>
+      <div>
+        <p class="section-label">Luggage</p>
+        <div class="seg-group" id="bagSeg">
+          <button class="seg" data-val="light">Carry-on</button>
+          <button class="seg" data-val="heavy">Big Bags</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="route-grid" id="routes"></div>
+  <div class="card" id="driverCard"></div>
+  <div class="card" id="departureCard">
+    <p class="section-label">3. When Should I Leave? (Departure Calculator)</p>
+    <div class="row-controls" style="margin-top:0;">
+      <div>
+        <p class="section-label" style="margin-bottom:6px;">Flight Departure</p>
+        <input type="time" class="time-input" id="flightTime" value="14:00">
+      </div>
+      <div>
+        <p class="section-label" style="margin-bottom:6px;">Flight Type</p>
+        <div class="seg-group" id="flightSeg">
+          <button class="seg" data-val="intl">Int'l (3h)</button>
+          <button class="seg" data-val="dom">Dom (1.5h)</button>
+        </div>
+      </div>
+    </div>
+    <div class="dep-result" id="depResult"></div>
+    <button class="cta-btn" id="icsBtn" type="button">Add Departure Alert to Calendar (.ics)</button>
+  </div>
+  <div class="card" id="nightCard"></div>
+  <div class="card" id="luggageCard"></div>
+  <div class="card" id="cardSetup"></div>
+  <div class="card" id="entryCard"></div>
+  <div style="text-align:center;padding:6px 0 4px;">
+    <button class="chip" id="reportBtn" type="button" style="min-height:38px;font-size:12px;color:var(--quiet);">Report Outdated Price / Time</button>
+    <p id="reportNote" style="display:none;margin:8px 0 0;font-size:12px;color:var(--quiet);line-height:1.45;">When deployed on the web, this button links directly to your Google Form so travelers report fare/last-train changes for free.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SEOUL_CARD_TIPS = [
+  { title: "T-money Card (Physical)", text: "Buy at airport CU/GS25 (₩3,000–5,000) and top up with KRW cash only." },
+  { title: "Climate Card (Short Stay Pass)", text: "Unlimited Seoul subway & buses: 1-day ₩5,000 / 3-day ₩10,000 / 5-day ₩15,000 (excludes airport bus & Shinbundang)." },
+  { title: "Taxi App", text: "Use Uber (works globally with foreign cards) or KakaoT." }
+];
+
+const TOKYO_CARD_TIPS = [
+  { title: "Apple Pay Suica / PASMO (Best)", text: "Add Suica directly in iPhone Wallet in 30 seconds — top up with foreign Visa/Mastercard." },
+  { title: "Tokyo Subway 24/48/72h Pass", text: "Worth it if taking 4+ metro rides/day (does not cover JR lines)." },
+  { title: "Taxi App", text: "GO Taxi or Uber works smoothly in central Tokyo." }
+];
+
+const DATA = {
+  ICN: {
+    label: "🇰🇷 ICN · Incheon",
+    currency: "₩",
+    zones: {
+      hongdae: {
+        name: "Hongdae / Sinchon",
+        cheap: { name: "AREX All-Stop Train", perPax: 4550, time: "53 min", last: "23:32 (T1)", transfer: "0 transfers (Hongik Univ.)", tip: "For Sinchon, get off at Hongik Univ. and take 1 stop on Line 2 or a 5-min taxi." },
+        easy: { name: "Airport Limousine 6002", perPax: 17000, time: "65 min", last: "23:05 (T1)", transfer: "Direct to Hongdae / Sinchon", tip: "Stops right at both Hongdae & Sinchon main streets. Driver loads heavy bags." },
+        taxi: { perGroup: 65000, time: "55 min" },
+        night: "N6000 / N6001 Night Bus runs ~00:00–04:00 to Seoul Stn / Gangnam (₩17,000), or Uber / KakaoT (~₩65,000+).",
+        affiliate: "Book AREX / Limousine QR Ticket (Affiliate)"
+      },
+      myeongdong: {
+        name: "Myeongdong / Seoul Stn",
+        cheap: { name: "AREX All-Stop + Line 4", perPax: 4750, time: "68 min", last: "23:32 (T1)", transfer: "1 transfer", tip: "AREX Express (₩11,000, 43 min) is faster to Seoul Stn with reserved seats." },
+        easy: { name: "Airport Limousine 6015", perPax: 17000, time: "75 min", last: "23:20 (T1)", transfer: "Direct to hotel", tip: "Drops right in front of major Myeongdong hotels." },
+        taxi: { perGroup: 72000, time: "65 min" },
+        night: "N6001 Night Bus to Seoul Station (~00:15–04:00), or Uber / KakaoT (~₩75,000+).",
+        affiliate: "Book AREX Express + T-money Bundle (Affiliate)"
+      },
+      yongsan: {
+        name: "Yongsan",
+        cheap: { name: "AREX + Line 1 / Gyeongui", perPax: 4650, time: "65 min", last: "23:32 (T1)", transfer: "1 transfer (Seoul Stn / Gongdeok)", tip: "Transfer at Gongdeok (Line 6/Gyeongui) or Seoul Stn (Line 1) directly to Yongsan." },
+        easy: { name: "Airport Limousine 6001 / 6030", perPax: 17000, time: "70 min", last: "22:50 (T1)", transfer: "Direct", tip: "6001/6030 stops right at Yongsan Stn & Ichon/Hannam hotels." },
+        taxi: { perGroup: 70000, time: "60 min" },
+        night: "N6001 Night Bus to Seoul Stn + 5-min taxi to Yongsan, or Uber direct (~₩70,000+).",
+        affiliate: "Book AREX / Limousine Ticket (Affiliate)"
+      },
+      seongsu: {
+        name: "Seongsu",
+        cheap: { name: "AREX + Line 2 (Hongik Univ.)", perPax: 4950, time: "85 min", last: "23:10 (T1)", transfer: "1 transfer (Line 2 Loop)", tip: "Zero extra transfers! Ride Line 2 directly from Hongik Univ. to Seongsu Stn." },
+        easy: { name: "Airport Limousine 6013", perPax: 17000, time: "85 min", last: "22:40 (T1)", transfer: "Direct to Seongsu / Konkuk", tip: "Stops near Seongsu & Konkuk Univ. Avoids rush-hour Line 2 crowds with bags." },
+        taxi: { perGroup: 82000, time: "70 min" },
+        night: "N6002 Night Bus to Dongdaemun/Wangsimni + short taxi, or Uber (~₩85,000+).",
+        affiliate: "Book Seoul Limousine QR Ticket (Affiliate)"
+      },
+      gangnam: {
+        name: "Gangnam",
+        cheap: { name: "AREX + Line 9 Express", perPax: 5150, time: "78 min", last: "23:10 (T1)", transfer: "1 transfer (Gimpo)", tip: "Avoid rush hour (08–09, 18–19) if carrying large suitcases." },
+        easy: { name: "Airport Limousine 6009 / 6020", perPax: 17000, time: "75 min", last: "23:10 (T1)", transfer: "Direct", tip: "Much easier than subway stairs with big luggage." },
+        taxi: { perGroup: 82000, time: "70 min" },
+        night: "N6000 Night Bus to Express Bus Terminal / Gangnam (~00:00–03:50), or Uber (~₩85,000+).",
+        affiliate: "Book Gangnam Limousine Bus QR (Affiliate)"
+      },
+      bundang: {
+        name: "Bundang (Seohyeon / Pangyo)",
+        cheap: { name: "AREX + Line 9 + Shinbundang", perPax: 7150, time: "105 min", last: "22:40 (T1)", transfer: "2 transfers", tip: "Shinbundang Line charges an extra distance fare and excludes Climate Card." },
+        easy: { name: "Gyeonggi Bus 5300 / 5400", perPax: 12700, time: "75 min", last: "22:20 (T1)", transfer: "Direct (Reserved seat)", tip: "Cheaper than Seoul limousines! Reserve on Bustago/TmoneyGO (T1 Bay 9 / T2 B1 Bay 39)." },
+        taxi: { perGroup: 90000, time: "75 min" },
+        night: "Take N6000 Night Bus to Gangnam/Express Bus Terminal, then late-night taxi to Bundang.",
+        luggage: "T-Locker coin lockers at Seohyeon / Pangyo stations, or T-Luggage at Suseo Stn (Line 3).",
+        affiliate: "Reserve 5300 / 5400 Bus Info (Affiliate)"
+      },
+      itaewon: {
+        name: "Itaewon / Hannam",
+        cheap: { name: "AREX + Line 6 (Gongdeok)", perPax: 4650, time: "70 min", last: "23:20 (T1)", transfer: "1 transfer (Gongdeok)", tip: "Direct Line 6 ride from Gongdeok to Itaewon or Hangangjin (Hannam)." },
+        easy: { name: "Airport Limousine 6030", perPax: 17000, time: "75 min", last: "22:40 (T1)", transfer: "Direct to Itaewon / Hannam", tip: "Stops right at Hamilton Hotel (Itaewon) & Grand Hyatt / Hannam." },
+        taxi: { perGroup: 73000, time: "65 min" },
+        night: "N6001 Night Bus to Seoul Stn + 10-min taxi, or Uber / KakaoT (~₩75,000+).",
+        luggage: "T-Locker inside Itaewon Stn (Exit 1/4) or Hangangjin Stn; Bounce luggage spots along Itaewon-ro.",
+        affiliate: "Book Airport Limousine / eSIM (Affiliate)"
+      },
+      dongdaemun: {
+        name: "Dongdaemun / DDP",
+        cheap: { name: "AREX + Line 4 (Seoul Stn)", perPax: 4750, time: "72 min", last: "23:25 (T1)", transfer: "1 transfer", tip: "AREX to Seoul Stn, then Line 4 straight to Dongdaemun History & Culture Park." },
+        easy: { name: "Airport Limousine 6001 / 6002", perPax: 17000, time: "80 min", last: "23:05 (T1)", transfer: "Direct to DDP / Hotels", tip: "6001 stops right at Toyoko Inn / DDP; 6002 stops at Dongdaemun Stn." },
+        taxi: { perGroup: 78000, time: "70 min" },
+        night: "N6002 Night Bus runs ~00:00–03:50 to Dongdaemun, or Uber (~₩80,000+).",
+        luggage: "T-Locker at DDP Station (Lines 2/4/5) or T-Luggage Jongno 3-ga (2 stops away, 09:00–22:00).",
+        affiliate: "Book Airport Limousine QR Ticket (Affiliate)"
+      },
+      jamsil: {
+        name: "Jamsil (Lotte World)",
+        cheap: { name: "AREX + Line 9 Express (Gimpo)", perPax: 5350, time: "90 min", last: "22:55 (T1)", transfer: "1 transfer (Gimpo)", tip: "Line 9 Express goes to Sports Complex / Seokchon, or Line 2 from Hongik Univ." },
+        easy: { name: "Airport Limousine 6000 / 6006", perPax: 17000, time: "85 min", last: "22:50 (T1)", transfer: "Direct to Lotte World / Jamsil", tip: "Drops right in front of Lotte World & Jamsil Station." },
+        taxi: { perGroup: 90000, time: "75 min" },
+        night: "N6000 Night Bus to Gangnam + 15-min taxi to Jamsil, or Uber (~₩92,000+).",
+        luggage: "T-Luggage Jamsil Stn (inside Exit 3 & 4, 09:00–22:00, from ₩2,700) — same-day airport delivery available!",
+        affiliate: "Book Jamsil Limousine / Lotte World Ticket (Affiliate)"
+      }
+    },
+    cardTips: SEOUL_CARD_TIPS
+  },
+  GMP: {
+    label: "🇰🇷 GMP · Gimpo",
+    currency: "₩",
+    zones: {
+      hongdae: {
+        name: "Hongdae / Sinchon",
+        cheap: { name: "AREX All-Stop Train", perPax: 1550, time: "14 min", last: "23:55", transfer: "0 transfers", tip: "Fastest & cheapest! Only 2 stops to Hongik Univ." },
+        easy: { name: "Uber / Taxi Direct", perPax: 22000, time: "25 min", last: "24/7", transfer: "Door-to-door", tip: "With 2+ people or big bags, a 25-min taxi is super cheap and effortless." },
+        taxi: { perGroup: 22000, time: "25 min" },
+        night: "AREX runs until ~23:55. After midnight, Uber / KakaoT (~₩25,000–30,000).",
+        affiliate: "Get Korea eSIM + T-money Pack (Affiliate)"
+      },
+      myeongdong: {
+        name: "Myeongdong / Seoul Stn",
+        cheap: { name: "AREX All-Stop to Seoul Stn", perPax: 1650, time: "22 min", last: "23:55", transfer: "0–1 transfer", tip: "22 mins straight to Seoul Station; 1 stop on Line 4 to Myeongdong." },
+        easy: { name: "Airport Bus 6021 / Taxi", perPax: 7500, time: "45 min", last: "22:50", transfer: "Direct", tip: "Bus 6021 goes straight to Myeongdong, or taxi (~₩28,000) for groups." },
+        taxi: { perGroup: 28000, time: "35 min" },
+        night: "After 23:55, Uber / KakaoT (~₩32,000).",
+        affiliate: "Get Korea eSIM + T-money Pack (Affiliate)"
+      },
+      yongsan: {
+        name: "Yongsan",
+        cheap: { name: "AREX + Line 6 (Gongdeok)", perPax: 1650, time: "28 min", last: "23:50", transfer: "1 transfer", tip: "Transfer at Gongdeok to Line 6 or Gyeongui-Jungang." },
+        easy: { name: "Uber / Taxi Direct", perPax: 26000, time: "30 min", last: "24/7", transfer: "Door-to-door", tip: "Very close to Gimpo; taxi is great with luggage." },
+        taxi: { perGroup: 26000, time: "30 min" },
+        night: "After midnight, Uber / KakaoT (~₩30,000).",
+        affiliate: "Get Korea eSIM + T-money Pack (Affiliate)"
+      },
+      seongsu: {
+        name: "Seongsu",
+        cheap: { name: "AREX + Line 2 (Hongik Univ.)", perPax: 1950, time: "48 min", last: "23:35", transfer: "1 transfer", tip: "Direct Line 2 transfer at Hongik Univ. to Seongsu." },
+        easy: { name: "Line 9 Express + Line 2", perPax: 2050, time: "45 min", last: "23:30", transfer: "1 transfer (Dangsan)", tip: "Or Uber/Taxi (~₩38,000) if carrying heavy bags." },
+        taxi: { perGroup: 38000, time: "45 min" },
+        night: "After 23:35, Uber / KakaoT (~₩42,000).",
+        affiliate: "Get Korea eSIM + T-money Pack (Affiliate)"
+      },
+      gangnam: {
+        name: "Gangnam",
+        cheap: { name: "Line 9 Express (Gold Line)", perPax: 1850, time: "32 min", last: "23:45", transfer: "0 transfers", tip: "Line 9 Express starts at Gimpo — guaranteed seat if you board here!" },
+        easy: { name: "Airport Limousine 6000 / 6101", perPax: 7500, time: "50 min", last: "22:50", transfer: "Direct", tip: "Drops at Express Bus Terminal & Gangnam major hotels." },
+        taxi: { perGroup: 36000, time: "40 min" },
+        night: "After 23:45, Uber / KakaoT (~₩40,000).",
+        affiliate: "Get Korea eSIM + T-money Pack (Affiliate)"
+      },
+      bundang: {
+        name: "Bundang (Seohyeon / Yatap)",
+        cheap: { name: "Line 9 Express + Shinbundang", perPax: 3850, time: "55 min", last: "23:10", transfer: "1 transfer (Sinnonhyeon)", tip: "Smooth 1-transfer ride via Sinnonhyeon." },
+        easy: { name: "Gyeonggi Bus 5100", perPax: 6600, time: "65 min", last: "22:30", transfer: "Direct", tip: "Direct bus to Yatap, Seohyeon, Migeum & Ori." },
+        taxi: { perGroup: 52000, time: "55 min" },
+        night: "After 23:10, Uber / KakaoT (~₩58,000).",
+        luggage: "T-Luggage at Gimpo Airport Stn (Line 5 B1, 09:00–22:00) or T-Locker at Seohyeon.",
+        affiliate: "Get Korea eSIM + T-money Pack (Affiliate)"
+      },
+      itaewon: {
+        name: "Itaewon / Hannam",
+        cheap: { name: "AREX + Line 6 (Gongdeok)", perPax: 1750, time: "34 min", last: "23:45", transfer: "1 transfer", tip: "Quick transfer at Gongdeok onto Line 6." },
+        easy: { name: "Uber / Taxi Direct", perPax: 30000, time: "35 min", last: "24/7", transfer: "Door-to-door", tip: "Fast and cheap for 2+ people with luggage." },
+        taxi: { perGroup: 30000, time: "35 min" },
+        night: "After 23:45, Uber / KakaoT (~₩34,000).",
+        luggage: "T-Locker inside Itaewon Stn (Exit 1/4) or T-Luggage at Gimpo Airport Stn (Line 5 B1).",
+        affiliate: "Get Korea eSIM + T-money Pack (Affiliate)"
+      },
+      dongdaemun: {
+        name: "Dongdaemun / DDP",
+        cheap: { name: "Line 5 Direct or AREX + Line 4", perPax: 1850, time: "42 min", last: "23:40", transfer: "0–1 transfer", tip: "Line 5 goes straight to DDP with 0 transfers!" },
+        easy: { name: "Airport Limousine 6021 / Taxi", perPax: 7500, time: "50 min", last: "22:50", transfer: "Direct", tip: "Line 5 subway is often faster than bus during traffic." },
+        taxi: { perGroup: 34000, time: "45 min" },
+        night: "After 23:40, Uber / KakaoT (~₩38,000).",
+        luggage: "T-Locker at DDP Station or T-Luggage Jongno 3-ga (09:00–22:00).",
+        affiliate: "Get Korea eSIM + T-money Pack (Affiliate)"
+      },
+      jamsil: {
+        name: "Jamsil (Lotte World)",
+        cheap: { name: "Line 9 Express + Line 2", perPax: 2150, time: "50 min", last: "23:30", transfer: "1 transfer (Sports Complex)", tip: "Line 9 Express from Gimpo gets you there fast." },
+        easy: { name: "Uber / Taxi Direct", perPax: 46000, time: "50 min", last: "24/7", transfer: "Door-to-door", tip: "Worth it for 3+ people with suitcases." },
+        taxi: { perGroup: 46000, time: "50 min" },
+        night: "After 23:30, Uber / KakaoT (~₩50,000).",
+        luggage: "T-Luggage Jamsil Stn (Exit 3 & 4, 09:00–22:00, from ₩2,700).",
+        affiliate: "Book Lotte World / eSIM Pack (Affiliate)"
+      }
+    },
+    cardTips: SEOUL_CARD_TIPS
+  },
+  NRT: {
+    label: "🇯🇵 NRT · Narita",
+    currency: "¥",
+    zones: {
+      shinjuku: {
+        name: "Shinjuku",
+        cheap: { name: "Keisei Skyliner + JR Yamanote", perPax: 2780, time: "65 min", last: "22:30", transfer: "1 transfer (Nippori)", tip: "Skyliner is fast with guaranteed seat. Local train takes ~95 min (¥1,350)." },
+        easy: { name: "Narita Express (N'EX) Direct", perPax: 3250, time: "85 min", last: "21:44", transfer: "0 transfers", tip: "Direct to Shinjuku Station with dedicated luggage racks." },
+        taxi: { perGroup: 28000, time: "80 min" },
+        night: "Airport Limousine Bus ends ~22:30. After 23:00, fixed-fare taxi (~¥28,000–32,000).",
+        affiliate: "Book Keisei Skyliner Discount QR (Affiliate)"
+      },
+      tokyo: {
+        name: "Tokyo Stn / Ginza",
+        cheap: { name: "TYO-NRT Low-Cost Bus", perPax: 1500, time: "65 min", last: "23:10", transfer: "0 transfers", tip: "Best price-to-comfort ratio in Tokyo! Pay Suica at stop." },
+        easy: { name: "Narita Express (N'EX)", perPax: 3070, time: "53 min", last: "21:44", transfer: "0 transfers", tip: "Fastest & traffic-proof straight into Tokyo Station." },
+        taxi: { perGroup: 24000, time: "65 min" },
+        night: "TYO-NRT bus runs until ~23:10. Late-night arrivals need taxi or airport hotel.",
+        affiliate: "Book Narita Express / Subway Pass (Affiliate)"
+      },
+      shibuya: {
+        name: "Shibuya",
+        cheap: { name: "Keisei Skyliner + Yamanote", perPax: 2780, time: "72 min", last: "22:30", transfer: "1 transfer", tip: "Transfer at Nippori to JR Yamanote Line." },
+        easy: { name: "Narita Express (N'EX) Direct", perPax: 3250, time: "78 min", last: "21:44", transfer: "0 transfers", tip: "Direct to Shibuya with big luggage space." },
+        taxi: { perGroup: 28000, time: "80 min" },
+        night: "Limousine Bus to Shibuya ends ~22:00. Late-night taxi ~¥28,000+.",
+        affiliate: "Book Keisei Skyliner + Subway Pass (Affiliate)"
+      },
+      ueno: {
+        name: "Ueno / Asakusa",
+        cheap: { name: "Keisei Main Line Limited", perPax: 1100, time: "75 min", last: "23:03", transfer: "0 transfers", tip: "Super cheap direct ride to Keisei-Ueno if you have light bags." },
+        easy: { name: "Keisei Skyliner Direct", perPax: 2570, time: "41 min", last: "22:30", transfer: "0 transfers", tip: "Fastest airport train in Japan — 41 min non-stop to Ueno." },
+        taxi: { perGroup: 23000, time: "65 min" },
+        night: "After 23:03, taxi (~¥25,000) or stay near Narita.",
+        affiliate: "Book Keisei Skyliner QR Ticket (Affiliate)"
+      }
+    },
+    cardTips: TOKYO_CARD_TIPS
+  },
+  HND: {
+    label: "🇯🇵 HND · Haneda",
+    currency: "¥",
+    zones: {
+      shinjuku: {
+        name: "Shinjuku / Shibuya",
+        cheap: { name: "Keikyu Line + Yamanote", perPax: 530, time: "38 min", last: "23:45", transfer: "1 transfer (Shinagawa)", tip: "Easy 1-stop transfer at Shinagawa with Apple Pay Suica." },
+        easy: { name: "Airport Limousine Bus", perPax: 1400, time: "45 min", last: "00:20", transfer: "0 transfers", tip: "Runs past midnight and drops right at Shinjuku/Shibuya hotels!" },
+        taxi: { perGroup: 9500, time: "35 min" },
+        night: "Late-night Limousine Bus runs until ~00:20, or fixed-fare taxi (~¥9,500–11,000).",
+        affiliate: "Book Haneda Limousine Bus / Pass (Affiliate)"
+      },
+      tokyo: {
+        name: "Tokyo Stn / Ginza",
+        cheap: { name: "Tokyo Monorail + JR", perPax: 680, time: "28 min", last: "23:42", transfer: "1 transfer (Hamamatsucho)", tip: "Scenic bay view on the Monorail into central Tokyo." },
+        easy: { name: "Keikyu + Asakusa Line / Bus", perPax: 1200, time: "35 min", last: "23:50", transfer: "0 transfers", tip: "Or fixed-fare taxi (~¥8,000) if 3+ people." },
+        taxi: { perGroup: 8000, time: "25 min" },
+        night: "After 23:50, taxi is only ~25 min and ~¥8,000–9,500.",
+        affiliate: "Book Tokyo Subway Pass + eSIM (Affiliate)"
+      }
+    },
+    cardTips: TOKYO_CARD_TIPS
+  },
+  KIX: {
+    label: "🇯🇵 KIX · Kansai",
+    currency: "¥",
+    zones: {
+      namba: {
+        name: "Namba / Dotonbori",
+        cheap: { name: "Nankai Airport Express", perPax: 970, time: "44 min", last: "23:55", transfer: "0 transfers", tip: "No reservation needed. Nankai Rapi:t (¥1,490) gives reserved seats." },
+        easy: { name: "Nankai Rapi:t Limited Express", perPax: 1490, time: "34 min", last: "22:55", transfer: "0 transfers", tip: "Reserved comfy seats + big luggage space." },
+        taxi: { perGroup: 19000, time: "50 min" },
+        night: "Nankai Express runs until 23:55. After midnight, Limousine Bus to Osaka Stn or taxi.",
+        affiliate: "Book Nankai Rapi:t Discount Ticket (Affiliate)"
+      },
+      umeda: {
+        name: "Umeda / Osaka Stn",
+        cheap: { name: "JR Haruka / Airport Rapid", perPax: 1210, time: "65 min", last: "23:32", transfer: "0 transfers", tip: "Haruka Express (¥2,200) is 48 min direct with reserved seats." },
+        easy: { name: "Limousine Bus to Umeda", perPax: 1800, time: "60 min", last: "23:45", transfer: "0 transfers", tip: "Drops right at Herbis Osaka / New Hankyu Hotel." },
+        taxi: { perGroup: 21000, time: "55 min" },
+        night: "Limousine Bus has late runs up to ~23:45 depending on terminal.",
+        affiliate: "Book JR Haruka + ICOCA Bundle (Affiliate)"
+      }
+    },
+    cardTips: [
+      { title: "Apple Pay ICOCA / Suica", text: "Both work seamlessly across Osaka/Kyoto trains, buses, and convenience stores." },
+      { title: "Kansai Railway Pass", text: "Only worth it if doing multiple day trips (Kyoto + Nara + Kobe)." },
+      { title: "Taxi App", text: "GO or Uber; street taxis also take credit cards." }
+    ]
+  },
+  FUK: {
+    label: "🇯🇵 FUK · Fukuoka",
+    currency: "¥",
+    zones: {
+      hakata: {
+        name: "Hakata Station",
+        cheap: { name: "Fukuoka Subway Kuko Line", perPax: 260, time: "5 min", last: "23:52", transfer: "0 transfers", tip: "World's easiest airport! 2 stops (5 mins) to Hakata. Take free shuttle from Int'l Terminal to Domestic Subway." },
+        easy: { name: "Taxi / Uber Direct", perPax: 1600, time: "12 min", last: "24/7", transfer: "Door-to-door", tip: "From International Terminal directly to Hakata, taxi is only ~¥1,500–1,800!" },
+        taxi: { perGroup: 1600, time: "12 min" },
+        night: "Subway ends ~23:52. Taxi is super cheap (~¥1,600–2,000) 24/7.",
+        affiliate: "Book JR Kyushu / Fukuoka Pass (Affiliate)"
+      },
+      tenjin: {
+        name: "Tenjin",
+        cheap: { name: "Fukuoka Subway Kuko Line", perPax: 260, time: "11 min", last: "23:52", transfer: "0 transfers", tip: "11 mins straight to Tenjin! Tap Visa/Mastercard contactless directly at gates." },
+        easy: { name: "Taxi / Uber Direct", perPax: 2200, time: "18 min", last: "24/7", transfer: "Door-to-door", tip: "Best option for 2+ people from International Terminal." },
+        taxi: { perGroup: 2200, time: "18 min" },
+        night: "After 23:52, taxi is only ~¥2,200–2,600.",
+        affiliate: "Book Fukuoka Subway 1-Day Pass (Affiliate)"
+      }
+    },
+    cardTips: [
+      { title: "Tap Credit Card at Subway Gates!", text: "Fukuoka Subway accepts contactless Visa/Mastercard/Amex directly — no IC card needed!" },
+      { title: "Int'l → Domestic Shuttle", text: "Subway is at Domestic Terminal. Take the free 10-min shuttle bus or walk/taxi straight from Int'l." },
+      { title: "Taxi App", text: "Uber or GO Taxi; street taxis are cheap and plentiful." }
+    ]
+  },
+  MEL: {
+    label: "🇦🇺 MEL · Melbourne",
+    currency: "A$",
+    zones: {
+      cbd: {
+        name: "CBD / Southern Cross",
+        cheap: { name: "Bus 901 + Metro Train", perPax: 5.30, time: "65 min", last: "23:40", transfer: "1 transfer", tip: "Myki daily cap A$10.60, but takes twice as long with bags." },
+        easy: { name: "SkyBus Melbourne City Express", perPax: 24.60, time: "30 min", last: "24/7 (Every 15m)", transfer: "0 transfers", tip: "Runs 24/7 right outside T1/T3/T4 straight to Southern Cross." },
+        taxi: { perGroup: 70, time: "30 min" },
+        night: "SkyBus runs 24/7! If 3–4 people with heavy bags, Uber (~A$65–75) is cheaper than SkyBus total.",
+        affiliate: "Book SkyBus Round-Trip Saver (Affiliate)"
+      },
+      stkilda: {
+        name: "St Kilda / Southbank",
+        cheap: { name: "SkyBus Peninsula / City + Tram", perPax: 24.60, time: "50 min", last: "24/7", transfer: "1 transfer", tip: "Take SkyBus to Southern Cross, then tram #96 or #12." },
+        easy: { name: "Uber / Rideshare Direct", perPax: 78, time: "35 min", last: "24/7", transfer: "Door-to-door", tip: "Much easier than hauling luggage onto street trams." },
+        taxi: { perGroup: 78, time: "35 min" },
+        night: "Uber / Taxi 24/7 (~A$75–85).",
+        affiliate: "Book SkyBus Ticket (Affiliate)"
+      }
+    },
+    cardTips: [
+      { title: "Free Tram Zone (CBD)", text: "Every tram inside central Melbourne CBD is completely FREE — no Myki tap needed." },
+      { title: "Myki Card", text: "Android Google Wallet supports digital Myki; iPhone users buy a physical Myki (A$6) at SkyBus/stations." },
+      { title: "Uber Pickup", text: "Follow purple Rideshare signs outside T1–T4; uses a 6-digit PIN queue." }
+    ]
+  },
+  SYD: {
+    label: "🇦🇺 SYD · Sydney",
+    currency: "A$",
+    zones: {
+      cbd: {
+        name: "CBD / Circular Quay",
+        cheap: { name: "Bus 420 + Train (Mascot Hack)", perPax: 6.20, time: "45 min", last: "23:30", transfer: "1 transfer", tip: "Pro hack: Bus 420 to Mascot Station skips the A$18.61 airport station gate fee!" },
+        easy: { name: "T8 Airport Link Train", perPax: 21.64, time: "18 min", last: "00:10", transfer: "0 transfers", tip: "Tap Visa/Mastercard/Apple Pay directly! A$21.64 off-peak / A$22.94 peak." },
+        taxi: { perGroup: 55, time: "25 min" },
+        night: "T8 runs ~05:00–00:10. With 3+ people, Uber (~A$50–60) is actually CHEAPER than 3 train tickets (A$65+)!",
+        affiliate: "Book Sydney Attraction / Opal Guide (Affiliate)"
+      },
+      bondi: {
+        name: "Bondi Beach / Junction",
+        cheap: { name: "T8 Train + T4 + Bus 333", perPax: 24.50, time: "50 min", last: "23:40", transfer: "2 transfers", tip: "Change at Central for T4 to Bondi Junction, then Bus 333." },
+        easy: { name: "Uber / Taxi Direct", perPax: 62, time: "30 min", last: "24/7", transfer: "Door-to-door", tip: "Worth it even for 2 people — saves 2 transfers with luggage." },
+        taxi: { perGroup: 62, time: "30 min" },
+        night: "Uber / Taxi 24/7 (~A$60–70).",
+        affiliate: "Book Sydney Pass / eSIM (Affiliate)"
+      }
+    },
+    cardTips: [
+      { title: "No Opal Card Needed!", text: "Just tap your Visa, Mastercard, Amex, or Apple Pay on any train, ferry, light rail, or bus." },
+      { title: "Airport Station Gate Fee", text: "Boarding at SYD T1/T2/T3 adds an A$18.61 private station fee (capped at A$37.75/week)." },
+      { title: "3+ Travelers = Uber Wins", text: "Because of the per-person A$18.61 train fee, Uber to CBD (~A$55) is cheaper for 3+ people!" }
+    ]
+  },
+  TPE: {
+    label: "🇹🇼 TPE · Taipei",
+    currency: "NT$",
+    zones: {
+      taipei_main: {
+        name: "Taipei Main / Ximen",
+        cheap: { name: "Kuo-Kuang Bus 1819", perPax: 135, time: "55 min", last: "24/7 (Every 15–30m)", transfer: "0 transfers", tip: "Runs 24 hours! Slightly cheaper than MRT and drops right at Taipei Main." },
+        easy: { name: "Taoyuan Airport MRT Express", perPax: 160, time: "36 min", last: "23:37", transfer: "0 transfers", tip: "Purple Express train! Tap EasyCard or contactless credit card." },
+        taxi: { perGroup: 1300, time: "45 min" },
+        night: "Bus 1819 runs 24/7! Or Uber / Taxi (~NT$1,200–1,500).",
+        affiliate: "Book Airport MRT + EasyCard Bundle (Affiliate)"
+      },
+      taipei101: {
+        name: "Taipei 101 / Xinyi",
+        cheap: { name: "Airport MRT + Red Line", perPax: 185, time: "55 min", last: "23:37", transfer: "1 transfer (Taipei Main)", tip: "Transfer to MRT Red Line at Taipei Main Station." },
+        easy: { name: "Uber / Airport Taxi", perPax: 1400, time: "50 min", last: "24/7", transfer: "Door-to-door", tip: "With 3+ people, Uber/Taxi is convenient and affordable." },
+        taxi: { perGroup: 1400, time: "50 min" },
+        night: "Take 24/7 Bus 1819 to Taipei Main, then short Uber/taxi to Xinyi.",
+        affiliate: "Book Taipei MRT Pass + eSIM (Affiliate)"
+      }
+    },
+    cardTips: [
+      { title: "EasyCard / iPASS", text: "Buy at airport MRT counter or 7-Eleven (NT$100 card + top-up cash) for MRT, buses & convenience stores." },
+      { title: "5,000 NTD Lucky Draw", text: "Check Taiwan Tourism arrival campaign before passing customs!" },
+      { title: "Taxi App", text: "Uber works everywhere in Taipei with foreign cards." }
+    ]
+  },
+  BKK: {
+    label: "🇹🇭 BKK · Bangkok",
+    currency: "฿",
+    zones: {
+      siam: {
+        name: "Siam / Sukhumvit (Asok)",
+        cheap: { name: "Airport Rail Link (ARL) + BTS/MRT", perPax: 85, time: "45 min", last: "00:00", transfer: "1 transfer (Makkasan/Phaya Thai)", tip: "Traffic-proof! ARL Phaya Thai (฿45) connects directly to BTS." },
+        easy: { name: "Grab / Bolt / Public Taxi", perPax: 400, time: "40–70 min", last: "24/7", transfer: "Door-to-door", tip: "Always tell taxi driver 'By meter' (+ ฿50 airport fee + ~฿75 tolls). With 2+ people, Grab/Taxi beats ARL!" },
+        taxi: { perGroup: 400, time: "50 min" },
+        night: "ARL stops at 00:00. After midnight, Grab or Public Taxi queue on Level 1 (Gate 4/7).",
+        affiliate: "Book Private Airport Transfer / eSIM (Affiliate)"
+      },
+      khaosan: {
+        name: "Khao San / Old Town",
+        cheap: { name: "S1 Airport Bus", perPax: 60, time: "60 min", last: "20:00", transfer: "0 transfers", tip: "No train goes to Khao San. S1 bus is ฿60 direct until 8pm." },
+        easy: { name: "Grab / Public Taxi", perPax: 420, time: "45–75 min", last: "24/7", transfer: "Door-to-door", tip: "Best choice after 8pm or with luggage." },
+        taxi: { perGroup: 420, time: "55 min" },
+        night: "Grab or Level 1 metered taxi 24/7.",
+        affiliate: "Book Bangkok Airport Pickup (Affiliate)"
+      }
+    },
+    cardTips: [
+      { title: "MRT = Tap Visa/Mastercard!", text: "Bangkok MRT (Blue/Yellow/Pink) lets you tap contactless Visa/Mastercard directly. BTS still needs Rabbit Card or cash." },
+      { title: "Grab & Bolt", text: "Download Grab (most reliable) & Bolt (often cheaper) before landing." },
+      { title: "Public Taxi Fee", text: "Level 1 kiosk taxis add ฿50 airport surcharge + highway tolls (~฿75) on top of the meter." }
+    ]
+  },
+  SIN: {
+    label: "🇸🇬 SIN · Singapore",
+    currency: "S$",
+    zones: {
+      marina: {
+        name: "Marina Bay / City Hall",
+        cheap: { name: "MRT East-West Line", perPax: 2.20, time: "45 min", last: "23:18", transfer: "1 transfer (Tanah Merah)", tip: "Tap Visa/Mastercard/Apple Pay directly at gates — super cheap!" },
+        easy: { name: "Grab / Taxi Direct", perPax: 28, time: "22 min", last: "24/7", transfer: "Door-to-door", tip: "Only 22 mins via ECP highway; great for 2–4 travelers." },
+        taxi: { perGroup: 28, time: "22 min" },
+        night: "MRT ends ~23:18 (last train from Changi). Grab / Taxi runs 24/7 (~S$35–42 with midnight surcharge).",
+        affiliate: "Book Singapore Tourist Pass / Changi Lounge (Affiliate)"
+      },
+      orchard: {
+        name: "Orchard / Bugis",
+        cheap: { name: "MRT East-West / Downtown", perPax: 2.20, time: "48 min", last: "23:18", transfer: "1 transfer", tip: "Tap contactless card at gates; no EZ-Link needed." },
+        easy: { name: "Grab / Taxi Direct", perPax: 30, time: "25 min", last: "24/7", transfer: "Door-to-door", tip: "Fast and air-conditioned straight to hotel lobby." },
+        taxi: { perGroup: 30, time: "25 min" },
+        night: "Grab / Taxi 24/7 (50% midnight surcharge applies 00:00–05:59).",
+        affiliate: "Book Singapore eSIM + Attractions (Affiliate)"
+      }
+    },
+    cardTips: [
+      { title: "Tap Any Contactless Card", text: "Visa, Mastercard, Apple Pay & Google Pay work on all MRT trains and buses (small foreign card fee ~S$0.60/day)." },
+      { title: "Grab / Gojek / CDG Zig", text: "Use Grab or CDG Zig for fixed-fare rides from Changi Arrival pickup bays." },
+      { title: "Jewel Changi", text: "Connected to T1–T3 if you have extra time before checking in!" }
+    ]
+  },
+  LHR: {
+    label: "🇬🇧 LHR · London",
+    currency: "£",
+    zones: {
+      central: {
+        name: "Central / Soho / Oxford",
+        cheap: { name: "Piccadilly Line (Tube)", perPax: 5.90, time: "50 min", last: "23:45", transfer: "0 transfers", tip: "Cheapest by far! £5.90 contactless/Oyster direct to Piccadilly Circus & Leicester Sq." },
+        easy: { name: "Elizabeth Line Direct", perPax: 15.50, time: "35 min", last: "23:50", transfer: "0 transfers", tip: "Half the price of Heathrow Express (£26) and goes straight to Bond St & Tottenham Court Rd!" },
+        taxi: { perGroup: 65, time: "55 min" },
+        night: "Piccadilly Line runs 24h on Fri/Sat nights. Otherwise N9 Night Bus or Uber (£45–70).",
+        affiliate: "Book Heathrow Express Advance (£10) / Oyster (Affiliate)"
+      },
+      paddington: {
+        name: "Paddington",
+        cheap: { name: "Elizabeth Line", perPax: 14.60, time: "27 min", last: "23:50", transfer: "0 transfers", tip: "Counts toward the £16.30 Zones 1–6 daily cap!" },
+        easy: { name: "Heathrow Express (Non-stop)", perPax: 26.00, time: "15 min", last: "23:25", transfer: "0 transfers", tip: "£26 walk-up, or £10 if booked 30+ days ahead! Best if rushing with big luggage." },
+        taxi: { perGroup: 58, time: "50 min" },
+        night: "Uber (~£45–65) or N9 Night Bus to Trafalgar Sq.",
+        affiliate: "Book Heathrow Express Advance Ticket (Affiliate)"
+      }
+    },
+    cardTips: [
+      { title: "Skip the Oyster Card!", text: "Just tap Apple Pay / Google Pay / contactless Visa or Mastercard — same fare and daily cap (£16.30 Zones 1–6)." },
+      { title: "Watch Out at LHR Machines", text: "Staff in purple vests promote £26 Heathrow Express. Follow signs for Elizabeth Line (£14.60) or Underground (£5.90)!" },
+      { title: "1 Card = 1 Person", text: "Each traveler needs their own separate card or phone to tap in/out." }
+    ]
+  },
+  CDG: {
+    label: "🇫🇷 CDG · Paris",
+    currency: "€",
+    zones: {
+      central: {
+        name: "Châtelet / Louvre / Right Bank",
+        cheap: { name: "RER B Train", perPax: 14.00, time: "38 min", last: "23:50", transfer: "0 transfers", tip: "Flat €14 Paris Region <> Airports ticket (valid through 2026). Watch bags closely on RER B!" },
+        easy: { name: "Official Paris Taxi (Flat Rate)", perPax: 56.00, time: "45–65 min", last: "24/7", transfer: "Door-to-door", tip: "Official Right Bank flat rate is €56 (up to 4 pax!). Note: RoissyBus permanently ended March 2026." },
+        taxi: { perGroup: 56, time: "50 min" },
+        night: "RER B stops ~23:50. Official Taxi flat rate (€56 Right Bank / €65 Left Bank) runs 24/7 — ignore touts inside terminal!",
+        affiliate: "Book Paris Airport Private Transfer / Navigo Info (Affiliate)"
+      },
+      leftbank: {
+        name: "Saint-Germain / Eiffel (Left Bank)",
+        cheap: { name: "RER B (Saint-Michel)", perPax: 14.00, time: "42 min", last: "23:50", transfer: "0–1 transfer", tip: "Flat €14 airport ticket on Bonjour RATP / Île-de-France Mobilités app." },
+        easy: { name: "Official Paris Taxi (Flat Rate)", perPax: 65.00, time: "55 min", last: "24/7", transfer: "Door-to-door", tip: "Official Left Bank flat rate is €65 (cheaper than 5 train tickets, stress-free with bags!)." },
+        taxi: { perGroup: 65, time: "55 min" },
+        night: "Use official 'Taxis Parisiens' rank outside Arrivals (€65 flat to Left Bank).",
+        affiliate: "Book Paris Museum Pass + Transfer (Affiliate)"
+      }
+    },
+    cardTips: [
+      { title: "RoissyBus Ended (Mar 2026)", text: "RoissyBus to Opéra is discontinued! Use RER B (€14) or new Express Bus 9517 via Saint-Denis-Pleyel." },
+      { title: "Buy Tickets on Your Phone", text: "Use the 'Île-de-France Mobilités' or 'Bonjour RATP' app (iPhone/Android) — no €2 Navigo Easy card needed." },
+      { title: "Taxi Flat Rate Rule", text: "Only take official 'Taxis Parisiens' at outdoor ranks: €56 Right Bank / €65 Left Bank fixed." }
+    ]
+  },
+  DAD: {
+    label: "🇻🇳 DAD · Da Nang",
+    currency: "₫",
+    zones: {
+      mykhe: {
+        name: "My Khe Beach / Han River",
+        cheap: { name: "GrabBike / Local Bus", perPax: 40000, time: "15 min", last: "24/7 (Grab)", transfer: "Direct", tip: "Airport is right inside the city! Only 10–15 min to beach/downtown." },
+        easy: { name: "GrabCar Direct", perPax: 110000, time: "15 min", last: "24/7", transfer: "Door-to-door", tip: "Ignore drivers waving inside Arrivals. Walk out to Grab pickup lane (+ ₫10k airport gate fee)." },
+        taxi: { perGroup: 110000, time: "15 min" },
+        night: "GrabCar runs 24/7 (~₫110,000–140,000). Pre-booked Klook pickup is great for late flights.",
+        affiliate: "Book Da Nang Private Transfer / eSIM (Affiliate)"
+      },
+      hoian: {
+        name: "Hoi An",
+        cheap: { name: "Shuttle Bus", perPax: 130000, time: "50 min", last: "21:00", transfer: "0 transfers", tip: "Shared shuttles run hourly during daytime." },
+        easy: { name: "GrabCar / Private Transfer", perPax: 360000, time: "45 min", last: "24/7", transfer: "Door-to-door", tip: "For 2–4 people, a private car (₫320k–380k) is cheaper and faster than shuttle!" },
+        taxi: { perGroup: 360000, time: "45 min" },
+        night: "GrabCar or pre-booked private car 24/7.",
+        affiliate: "Book Da Nang → Hoi An Private Car (Affiliate)"
+      }
+    },
+    cardTips: [
+      { title: "Grab App Only", text: "Link your credit card before landing. Never accept unbooked taxi offers inside the terminal." },
+      { title: "Small VND Cash", text: "Keep ₫100k–200k notes for small stalls and airport gate fees." }
+    ]
+  },
+  DPS: {
+    label: "🇮🇩 DPS · Bali",
+    currency: "Rp",
+    zones: {
+      canggu: {
+        name: "Canggu / Seminyak",
+        cheap: { name: "Grab / Gojek (Walk-out)", perPax: 180000, time: "45–75 min", last: "24/7", transfer: "Door-to-door", tip: "Use official Grab Lounge outside International Arrivals — Bali traffic is heavy!" },
+        easy: { name: "Pre-booked Private Transfer", perPax: 250000, time: "50 min", last: "24/7", transfer: "Meet & Greet", tip: "Best value after a long flight: driver waits with name sign, no haggling." },
+        taxi: { perGroup: 250000, time: "50 min" },
+        night: "Pre-booked private driver or Grab Lounge 24/7.",
+        affiliate: "Book Bali Airport Private Pickup (Affiliate)"
+      },
+      ubud: {
+        name: "Ubud",
+        cheap: { name: "GrabCar / GoCar", perPax: 350000, time: "75–100 min", last: "24/7", transfer: "Door-to-door", tip: "Allow 90+ mins during afternoon traffic." },
+        easy: { name: "Pre-booked Private Transfer", perPax: 380000, time: "80 min", last: "24/7", transfer: "Meet & Greet", tip: "Flat rate with AC car and luggage help." },
+        taxi: { perGroup: 380000, time: "80 min" },
+        night: "Pre-booked transfer recommended for midnight arrivals.",
+        affiliate: "Book DPS → Ubud Private Car (Affiliate)"
+      }
+    },
+    cardTips: [
+      { title: "Grab & Gojek", text: "Official Grab Lounge is right outside Arrivals; avoids aggressive taxi touts." },
+      { title: "Klook Airport Pickup", text: "One of the highest-converting affiliate items in Bali!" }
+    ]
+  },
+  FCO: {
+    label: "🇮🇹 FCO · Rome",
+    currency: "€",
+    zones: {
+      termini: {
+        name: "Roma Termini / City Center",
+        cheap: { name: "Terravision / SIT Airport Bus", perPax: 7.00, time: "50 min", last: "23:50", transfer: "0 transfers", tip: "Great budget pick (~€6–7) to Termini." },
+        easy: { name: "Leonardo Express Train", perPax: 14.00, time: "32 min", last: "23:53", transfer: "0 transfers", tip: "Tap contactless card directly at FCO train gates! Every 15 min, traffic-proof." },
+        taxi: { perGroup: 55, time: "45 min" },
+        night: "Cotral Night Bus (€7) or Official White Taxi flat rate (€55 inside Aurelian Walls — 4 pax = cheaper than 4 train tickets!).",
+        affiliate: "Book Leonardo Express / Airport Bus (Affiliate)"
+      }
+    },
+    cardTips: [
+      { title: "Official White Taxi = €55 Flat", text: "Only take white taxis at official ranks; flat €55 to central Rome (ignore inside terminal touts)." },
+      { title: "Tap Contactless on Metro/Train", text: "Tap Visa/Mastercard at Leonardo Express & Rome Metro gates." }
+    ]
+  },
+  BCN: {
+    label: "🇪🇸 BCN · Barcelona",
+    currency: "€",
+    zones: {
+      catalunya: {
+        name: "Plaça de Catalunya / Gothic",
+        cheap: { name: "R2 Nord Train + Metro (T-Casual)", perPax: 1.30, time: "35 min", last: "23:38", transfer: "1 transfer", tip: "T-Casual 10-ride card (€12.55) covers R2 train from T2 (unlike L9 Metro airport surcharge!)." },
+        easy: { name: "Aerobús A1 / A2", perPax: 7.25, time: "35 min", last: "24/7 (Every 10m)", transfer: "0 transfers", tip: "Runs 24/7 straight to Plaça de Catalunya with luggage racks & Wi-Fi." },
+        taxi: { perGroup: 38, time: "25 min" },
+        night: "Aerobús runs 24/7! Or official black-and-yellow taxi (~€35–42).",
+        affiliate: "Book Aerobús 24/7 Ticket (Affiliate)"
+      }
+    },
+    cardTips: [
+      { title: "L9 Metro Surcharge Trap", text: "L9 Airport Metro costs €5.70 extra per ride and isn't on T-Casual. Aerobús (€7.25) or R2 Train is better!" },
+      { title: "FreeNow / Uber", text: "Works across Barcelona; street taxis are metered and reliable." }
+    ]
+  },
+  JFK: {
+    label: "🇺🇸 JFK · New York",
+    currency: "$",
+    zones: {
+      manhattan: {
+        name: "Midtown Manhattan",
+        cheap: { name: "AirTrain + LIRR / Subway", perPax: 11.65, time: "55 min", last: "24/7", transfer: "1 transfer (Jamaica)", tip: "AirTrain ($8.75) + Subway ($2.90) = $11.65. Or AirTrain + LIRR (~$13.75, only 35 min to Penn/Grand Central!)." },
+        easy: { name: "Yellow Cab (Flat Rate)", perPax: 85.00, time: "50–75 min", last: "24/7", transfer: "Door-to-door", tip: "Official Yellow Cab flat rate to Manhattan is $70 + tolls/surcharges (~$85 total, up to 4 pax)." },
+        taxi: { perGroup: 85, time: "60 min" },
+        night: "AirTrain + Subway runs 24/7! Late-night Yellow Cab or Uber (~$75–95).",
+        affiliate: "Book JFK Shared Shuttle / NY Pass (Affiliate)"
+      }
+    },
+    cardTips: [
+      { title: "OMNY = Tap Apple Pay / Card", text: "No MetroCard needed! Tap contactless Visa/Mastercard/Apple Pay on AirTrain & NYC Subway." },
+      { title: "Ignore Terminal Hustlers", text: "Only use official Yellow Cab ranks or Uber/Lyft app pickup zones." }
+    ]
+  },
+  LAX: {
+    label: "🇺🇸 LAX · Los Angeles",
+    currency: "$",
+    zones: {
+      downtown: {
+        name: "Downtown LA (Union Stn)",
+        cheap: { name: "FlyAway Bus (Nonstop)", perPax: 12.75, time: "40 min", last: "24/7 (Every 30m)", transfer: "0 transfers", tip: "Blue FlyAway sign outside Arrivals! Tap Visa/Mastercard onboard." },
+        easy: { name: "Uber / Lyft (LAX-it)", perPax: 55.00, time: "35 min", last: "24/7", transfer: "Shuttle to LAX-it", tip: "Take the green LAX-it shuttle outside Arrivals to reach Uber/Lyft/Taxi lot." },
+        taxi: { perGroup: 55, time: "35 min" },
+        night: "FlyAway to Union Station & Uber from LAX-it both run 24/7.",
+        affiliate: "Book LA Metro / Attraction Pass (Affiliate)"
+      },
+      hollywood: {
+        name: "Hollywood / Santa Monica",
+        cheap: { name: "FlyAway + Metro B/E Line", perPax: 14.50, time: "70 min", last: "23:30", transfer: "1 transfer", tip: "FlyAway to Union Station, then Metro B Line to Hollywood." },
+        easy: { name: "Uber / Lyft (LAX-it)", perPax: 58.00, time: "40 min", last: "24/7", transfer: "Door-to-door", tip: "LA is spread out — Uber/Lyft is usually best with bags." },
+        taxi: { perGroup: 58, time: "40 min" },
+        night: "Uber / Lyft 24/7 from LAX-it lot.",
+        affiliate: "Book LA Airport Private Transfer (Affiliate)"
+      }
+    },
+    cardTips: [
+      { title: "LAX-it Pickup Lot", text: "Uber/Lyft cannot pick up directly at terminal curbs (except Black); take the free green LAX-it shuttle." },
+      { title: "FlyAway = Tap Card", text: "Pay $12.75 directly with contactless card or FlyAway app." }
+    ]
+  },
+  YVR: {
+    label: "🇨🇦 YVR · Vancouver",
+    currency: "C$",
+    zones: {
+      downtown: {
+        name: "Downtown / Waterfront",
+        cheap: { name: "SkyTrain Canada Line", perPax: 9.20, time: "26 min", last: "00:56", transfer: "0 transfers", tip: "26 mins straight downtown! Includes C$5 YVR AddFare (tip: return TO airport is only C$3.20–4.65)." },
+        easy: { name: "Taxi / Uber Direct", perPax: 38.00, time: "30 min", last: "24/7", transfer: "Door-to-door", tip: "Official zone-fare taxis cost ~C$36–41 flat to Downtown." },
+        taxi: { perGroup: 38, time: "30 min" },
+        night: "SkyTrain ends 00:56. NightBus N10 or Uber/Taxi 24/7.",
+        affiliate: "Book Vancouver City Pass / eSIM (Affiliate)"
+      }
+    },
+    cardTips: [
+      { title: "Tap Credit Card at Gates", text: "Visa, Mastercard & Apple Pay work on SkyTrain & buses." },
+      { title: "YVR C$5 AddFare", text: "Only charged when LEAVING the airport by train (not on the way back!)." }
+    ]
+  }
+};
+
+const REGIONS = {
+  east_asia: { label: "East Asia", airports: ["ICN", "GMP", "NRT", "HND", "KIX", "FUK", "TPE"] },
+  sea: { label: "SE Asia", airports: ["BKK", "SIN", "DAD", "DPS"] },
+  aus: { label: "Australia", airports: ["MEL", "SYD"] },
+  europe: { label: "Europe", airports: ["LHR", "CDG", "FCO", "BCN"] },
+  americas: { label: "Americas", airports: ["JFK", "LAX", "YVR"] }
+};
+
+const RIDE_APPS = {
+  ICN: { label: "Open Kakao T", url: "https://www.kakaocorp.com/page/service/service/KakaoT" },
+  GMP: { label: "Open Kakao T", url: "https://www.kakaocorp.com/page/service/service/KakaoT" },
+  NRT: { label: "Open GO Taxi", url: "https://go.mo-t.com/" },
+  HND: { label: "Open GO Taxi", url: "https://go.mo-t.com/" },
+  KIX: { label: "Open GO Taxi", url: "https://go.mo-t.com/" },
+  FUK: { label: "Open GO Taxi", url: "https://go.mo-t.com/" },
+  MEL: { label: "Open DiDi AU", url: "https://web.didiglobal.com/au/" },
+  SYD: { label: "Open DiDi AU", url: "https://web.didiglobal.com/au/" },
+  TPE: { label: "Open Uber TW", url: "https://m.uber.com/ul/?action=setPickup&pickup=my_location" },
+  BKK: { label: "Open Grab TH", url: "https://www.grab.com/th/en/" },
+  SIN: { label: "Open Grab SG", url: "https://www.grab.com/sg/" },
+  DAD: { label: "Open Grab VN", url: "https://www.grab.com/vn/" },
+  DPS: { label: "Open Grab ID", url: "https://www.grab.com/id/" },
+  LHR: { label: "Open Bolt / Uber", url: "https://m.uber.com/ul/?action=setPickup&pickup=my_location" },
+  CDG: { label: "Open Bolt / Uber", url: "https://m.uber.com/ul/?action=setPickup&pickup=my_location" },
+  FCO: { label: "Open FreeNow / Uber", url: "https://m.uber.com/ul/?action=setPickup&pickup=my_location" },
+  BCN: { label: "Open FreeNow / Uber", url: "https://m.uber.com/ul/?action=setPickup&pickup=my_location" },
+  JFK: { label: "Open Uber / Lyft", url: "https://m.uber.com/ul/?action=setPickup&pickup=my_location" },
+  LAX: { label: "Open Uber / Lyft", url: "https://m.uber.com/ul/?action=setPickup&pickup=my_location" },
+  YVR: { label: "Open Uber / Lyft", url: "https://m.uber.com/ul/?action=setPickup&pickup=my_location" }
+};
+
+const ENTRY_CHECK = {
+  ICN: { line: "Check K-ETA exemption & fill out Korea e-Arrival Card online before landing.", esim: "Korea Unlimited eSIM (Airalo / Klook · 10–20% Affiliate)" },
+  GMP: { line: "Check K-ETA exemption & fill out Korea e-Arrival Card online before landing.", esim: "Korea Unlimited eSIM (Airalo / Klook · 10–20% Affiliate)" },
+  NRT: { line: "Generate Visit Japan Web QR code (immigration + customs) before boarding.", esim: "Japan eSIM 5G Data (Airalo / Holafly · 10–20% Affiliate)" },
+  HND: { line: "Generate Visit Japan Web QR code (immigration + customs) before boarding.", esim: "Japan eSIM 5G Data (Airalo / Holafly · 10–20% Affiliate)" },
+  KIX: { line: "Generate Visit Japan Web QR code (immigration + customs) before boarding.", esim: "Japan eSIM 5G Data (Airalo / Holafly · 10–20% Affiliate)" },
+  FUK: { line: "Generate Visit Japan Web QR code (immigration + customs) before boarding.", esim: "Japan eSIM 5G Data (Airalo / Holafly · 10–20% Affiliate)" },
+  TPE: { line: "Submit Taiwan Online Arrival Card & register for the 5,000 NTD Lucky Draw.", esim: "Taiwan Chunghwa eSIM (Klook / Airalo · 10–20% Affiliate)" },
+  BKK: { line: "Complete Thailand Digital Arrival Card (TDAC) within 3 days before arrival.", esim: "Thailand AIS / dtac eSIM (Klook / Airalo · 10–20% Affiliate)" },
+  SIN: { line: "Submit free SG Arrival Card (MyICA app) within 3 days before landing.", esim: "Singapore Singtel / StarHub eSIM (10–20% Affiliate)" },
+  DAD: { line: "Check Vietnam e-Visa (up to 90 days) or 45-day visa-free passport eligibility.", esim: "Vietnam Viettel eSIM (Airalo / Klook · 10–20% Affiliate)" },
+  DPS: { line: "Pay Bali Tourism Levy (IDR 150k) & fill Electronic Customs Declaration (ECD) QR.", esim: "Indonesia Telkomsel eSIM (Airalo / Klook · 10–20% Affiliate)" },
+  MEL: { line: "Apply for Australian ETA (App) & strictly declare ALL food, wood, or meds at ABF.", esim: "Australia Optus / Telstra eSIM (Airalo · 10–20% Affiliate)" },
+  SYD: { line: "Apply for Australian ETA (App) & strictly declare ALL food, wood, or meds at ABF.", esim: "Australia Optus / Telstra eSIM (Airalo · 10–20% Affiliate)" },
+  LHR: { line: "Apply for UK ETA online before flying (mandatory for visa-exempt passports).", esim: "UK / Europe 30-Day eSIM (Airalo / Holafly · 10–20% Affiliate)" },
+  CDG: { line: "Check Schengen EES / ETIAS requirements & keep passport stamped/scanned.", esim: "Europe Multi-Country eSIM (Airalo / Holafly · 10–20% Affiliate)" },
+  FCO: { line: "Check Schengen EES / ETIAS requirements & watch belongings on city transit.", esim: "Europe Multi-Country eSIM (Airalo / Holafly · 10–20% Affiliate)" },
+  BCN: { line: "Check Schengen EES / ETIAS requirements & use official Aerobús/R2 routes.", esim: "Europe Multi-Country eSIM (Airalo / Holafly · 10–20% Affiliate)" },
+  JFK: { line: "Verify approved US ESTA before check-in; allow 60+ min for JFK immigration.", esim: "USA T-Mobile / AT&T eSIM (Airalo · 10–20% Affiliate)" },
+  LAX: { line: "Verify approved US ESTA before check-in; allow 60+ min for TBIT immigration.", esim: "USA T-Mobile / AT&T eSIM (Airalo · 10–20% Affiliate)" },
+  YVR: { line: "Apply for Canadian eTA (CAD $7) online before boarding; use ArriveCAN Express.", esim: "Canada / North America eSIM (Airalo · 10–20% Affiliate)" }
+};
+
+const LOCAL_PHRASES = {
+  ICN: z => ({ main: `${z.name.split(" / ")[0]} 방면으로 가주세요`, sub: `Please take me to ${z.name} (Korea)` }),
+  GMP: z => ({ main: `${z.name.split(" / ")[0]} 방면으로 가주세요`, sub: `Please take me to ${z.name} (Korea)` }),
+  NRT: z => ({ main: `${z.name} までお願いします`, sub: `To ${z.name}, please (Japan)` }),
+  HND: z => ({ main: `${z.name} までお願いします`, sub: `To ${z.name}, please (Japan)` }),
+  KIX: z => ({ main: `${z.name} までお願いします`, sub: `To ${z.name}, please (Japan)` }),
+  FUK: z => ({ main: `${z.name} までお願いします`, sub: `To ${z.name}, please (Japan)` }),
+  TPE: z => ({ main: `請載我到 ${z.name}`, sub: `Please take me to ${z.name} (Taiwan)` }),
+  BKK: z => ({ main: `ไป ${z.name} ครับ/ค่ะ (เปิดมิเตอร์ด้วยนะคะ/ครับ)`, sub: `To ${z.name}, by meter please (Thailand)` }),
+  SIN: z => ({ main: `To ${z.name}, please`, sub: `Singapore destination` }),
+  DAD: z => ({ main: `Làm ơn chở tôi đến ${z.name}`, sub: `Please take me to ${z.name} (Vietnam)` }),
+  DPS: z => ({ main: `Tolong antar ke ${z.name}`, sub: `Please take me to ${z.name} (Bali)` }),
+  MEL: z => ({ main: `To ${z.name}, please`, sub: `Melbourne destination` }),
+  SYD: z => ({ main: `To ${z.name}, please`, sub: `Sydney destination` }),
+  LHR: z => ({ main: `To ${z.name}, please`, sub: `London destination` }),
+  CDG: z => ({ main: `Bonjour, à ${z.name} s'il vous plaît`, sub: `Official flat fare €56 Right Bank / €65 Left Bank` }),
+  FCO: z => ({ main: `Salve, ${z.name} per favore (€55 tariffa fissa)`, sub: `Official white taxi flat fare inside Rome Walls` }),
+  BCN: z => ({ main: `Hola, a ${z.name} por favor`, sub: `Barcelona destination` }),
+  JFK: z => ({ main: `To ${z.name}, please (Flat rate)`, sub: `Official NYC Yellow Cab flat rate $70 + tolls` }),
+  LAX: z => ({ main: `To ${z.name}, please`, sub: `Los Angeles destination` }),
+  YVR: z => ({ main: `To ${z.name}, please`, sub: `Vancouver destination` })
+};
+
+const params = new URLSearchParams(window.location.search);
+let state = {
+  region: params.get("rg") || sessionStorage.getItem("rg") || "east_asia",
+  airport: params.get("ap") || sessionStorage.getItem("ap") || "ICN",
+  zone: params.get("zn") || sessionStorage.getItem("zn") || "hongdae",
+  pax: Number(params.get("pax") || sessionStorage.getItem("px") || 1),
+  bag: params.get("bag") || sessionStorage.getItem("bg") || "light",
+  flightTime: sessionStorage.getItem("ft") || "14:00",
+  flightType: sessionStorage.getItem("ftype") || "intl"
+};
+
+function fmt(cur, num) {
+  const dec = ["A$", "S$", "£", "€", "$", "C$"].includes(cur) && (num % 1 !== 0);
+  return cur + (dec ? num.toFixed(2) : Math.round(num).toLocaleString("en-US"));
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.classList.remove("show"), 2000);
+}
+
+function render() {
+  if (!REGIONS[state.region]) state.region = "east_asia";
+  if (!REGIONS[state.region].airports.includes(state.airport)) {
+    state.airport = REGIONS[state.region].airports[0];
+  }
+  const ap = DATA[state.airport];
+  if (!ap.zones[state.zone]) {
+    state.zone = Object.keys(ap.zones)[0];
+  }
+  sessionStorage.setItem("rg", state.region);
+  sessionStorage.setItem("ap", state.airport);
+  sessionStorage.setItem("zn", state.zone);
+  sessionStorage.setItem("px", state.pax);
+  sessionStorage.setItem("bg", state.bag);
+
+  const rgWrap = document.getElementById("regionChips");
+  rgWrap.innerHTML = "";
+  Object.entries(REGIONS).forEach(([rk, rv]) => {
+    const b = document.createElement("button");
+    b.className = "chip" + (rk === state.region ? " active" : "");
+    b.textContent = rv.label;
+    b.onclick = () => { state.region = rk; state.airport = rv.airports[0]; render(); };
+    rgWrap.appendChild(b);
+  });
+
+  const apWrap = document.getElementById("airportChips");
+  apWrap.innerHTML = "";
+  REGIONS[state.region].airports.forEach(k => {
+    const v = DATA[k];
+    const b = document.createElement("button");
+    b.className = "chip" + (k === state.airport ? " active" : "");
+    b.textContent = v.label;
+    b.onclick = () => { state.airport = k; render(); };
+    apWrap.appendChild(b);
+  });
+
+  const znWrap = document.getElementById("zoneChips");
+  znWrap.innerHTML = "";
+  Object.entries(ap.zones).forEach(([k, v]) => {
+    const b = document.createElement("button");
+    b.className = "chip" + (k === state.zone ? " active" : "");
+    b.textContent = v.name;
+    b.onclick = () => { state.zone = k; render(); };
+    znWrap.appendChild(b);
+  });
+
+  document.querySelectorAll("#paxSeg .seg").forEach(b => {
+    b.classList.toggle("active", Number(b.dataset.val) === state.pax);
+    b.onclick = () => { state.pax = Number(b.dataset.val); render(); };
+  });
+  document.querySelectorAll("#bagSeg .seg").forEach(b => {
+    b.classList.toggle("active", b.dataset.val === state.bag);
+    b.onclick = () => { state.bag = b.dataset.val; render(); };
+  });
+
+  const z = ap.zones[state.zone];
+  const cur = ap.currency;
+  const cheapTotal = z.cheap.perPax * state.pax;
+  const easyTotal = z.easy.perPax * state.pax;
+  const taxiBeat = z.taxi.perGroup <= easyTotal;
+  const recEasy = state.bag === "heavy" || taxiBeat;
+
+  document.getElementById("routes").innerHTML = `
+    <div class="card">
+      <div class="route-top">
+        <span class="tag green">Cheapest</span>
+        ${!recEasy ? '<span class="tag amber">Recommended</span>' : ''}
+      </div>
+      <div class="fare-big">${fmt(cur, cheapTotal)}</div>
+      <p class="fare-sub">${state.pax} ${state.pax > 1 ? 'people' : 'person'} · ${fmt(cur, z.cheap.perPax)} / pax</p>
+      <div class="route-name">${z.cheap.name}</div>
+      <div class="facts">
+        <div class="fact"><span>Travel Time</span><span>${z.cheap.time}</span></div>
+        <div class="fact"><span>Last Departure</span><span>${z.cheap.last}</span></div>
+        <div class="fact"><span>Transfers</span><span>${z.cheap.transfer}</span></div>
+      </div>
+      <p class="tip-text">${z.cheap.tip}</p>
+    </div>
+
+    <div class="card">
+      <div class="route-top">
+        <span class="tag amber">${taxiBeat ? 'Taxi / Uber Wins!' : 'Easiest · Luggage'}</span>
+        ${recEasy ? '<span class="tag green">Recommended</span>' : ''}
+      </div>
+      <div class="fare-big">${taxiBeat ? fmt(cur, z.taxi.perGroup) : fmt(cur, easyTotal)}</div>
+      <p class="fare-sub">${taxiBeat ? `Split by ${state.pax}: ${fmt(cur, z.taxi.perGroup / state.pax)} / pax` : `${state.pax} ${state.pax > 1 ? 'people' : 'person'} · ${fmt(cur, z.easy.perPax)} / pax`}</p>
+      <div class="route-name">${taxiBeat ? 'Uber / Taxi Direct' : z.easy.name}</div>
+      <div class="facts">
+        <div class="fact"><span>Travel Time</span><span>${taxiBeat ? z.taxi.time : z.easy.time}</span></div>
+        <div class="fact"><span>Last Departure</span><span>${taxiBeat ? '24/7' : z.easy.last}</span></div>
+        <div class="fact"><span>Transfers</span><span>${taxiBeat ? 'Door-to-door' : z.easy.transfer}</span></div>
+      </div>
+      <p class="tip-text">${taxiBeat ? `With ${state.pax} travelers, a taxi/ride-share costs about the same or less than express/limousine tickets!` : z.easy.tip}</p>
+      <div class="btn-row">
+        <a class="btn-link" href="${RIDE_APPS[state.airport].url}" target="_blank" rel="noopener">${RIDE_APPS[state.airport].label}</a>
+        <button class="cta-btn" style="margin-top:0;" onclick="showToast('Affiliate link slot (Klook / Agoda / SkyBus)')">Book Ticket</button>
+      </div>
+      <p class="cta-note">Local ride app link · Ticket button = 5–8% affiliate slot</p>
+    </div>
+  `;
+
+  renderDriverAndShare(z, cur, cheapTotal, easyTotal, recEasy);
+  renderDeparture(z, recEasy);
+
+  document.getElementById("nightCard").innerHTML = `
+    <p class="section-label">4. Late-Night Arrival Backup</p>
+    <p style="margin:0;font-size:14px;line-height:1.55;">${z.night}</p>
+  `;
+
+  const luggageText = z.luggage || (
+    state.airport === "ICN" || state.airport === "GMP"
+      ? "T-Luggage staffed storage (09:00–22:00, from ₩2,700/3h) at Seoul Stn, Hongik Univ., Myeongdong, Gangnam, Jamsil & Gimpo Airport; T-Locker coin lockers at most stations."
+      : "Station coin lockers available at major hubs; use Bounce / ecbo cloak apps to reserve shop storage near hotels."
+  );
+  document.getElementById("luggageCard").innerHTML = `
+    <p class="section-label">5. Luggage Storage & Delivery</p>
+    <p style="margin:0;font-size:14px;line-height:1.55;">${luggageText}</p>
+  `;
+
+  document.getElementById("cardSetup").innerHTML = `
+    <p class="section-label">6. Transit Card & App Cheat Sheet</p>
+    <ul class="list-items">
+      ${ap.cardTips.map(c => `<li><strong>${c.title}</strong>${c.text}</li>`).join("")}
+    </ul>
+  `;
+
+  const ec = ENTRY_CHECK[state.airport];
+  document.getElementById("entryCard").innerHTML = `
+    <p class="section-label">7. Pre-Arrival Check & Instant eSIM</p>
+    <p style="margin:0;font-size:14px;line-height:1.5;">${ec.line}</p>
+    <button class="cta-btn" type="button" onclick="showToast('eSIM affiliate slot (Airalo / Holafly / Klook)')">${ec.esim}</button>
+    <p class="cta-note">High-conversion slot: 10–20% commission per eSIM</p>
+  `;
+}
+
+function renderDriverAndShare(z, cur, cheapTotal, easyTotal, recEasy) {
+  const phrase = LOCAL_PHRASES[state.airport](z);
+  const el = document.getElementById("driverCard");
+  const base = window.location.href.split("?")[0];
+  const url = `${base}?rg=${state.region}&ap=${state.airport}&zn=${state.zone}&pax=${state.pax}&bag=${state.bag}`;
+  const summary = `[${state.airport} → ${z.name} (${state.pax} pax)] Cheapest: ${z.cheap.name} (${fmt(cur, cheapTotal)}) · Easiest: ${z.easy.name} (${fmt(cur, easyTotal)})`;
+  el.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <p class="section-label" style="margin:0;">Show Driver / Station Staff</p>
+      <button class="chip" style="min-height:36px;font-size:13px;" id="shareBtn" type="button">Share Route</button>
+    </div>
+    <div class="driver-box">
+      <p class="driver-local">${phrase.main}</p>
+      <p class="driver-sub">${phrase.sub}</p>
+    </div>
+    <div id="shareBox" style="display:none;margin-top:10px;background:var(--fill);border-radius:12px;padding:12px;font-size:13px;line-height:1.45;user-select:text;-webkit-user-select:text;word-break:break-all;">
+      <strong style="display:block;margin-bottom:4px;">Press & hold to copy & send:</strong>
+      ${summary}<br>${url}
+    </div>
+  `;
+  document.getElementById("shareBtn").onclick = () => {
+    const box = document.getElementById("shareBox");
+    box.style.display = box.style.display === "none" ? "block" : "none";
+  };
+}
+
+function parseMinutes(str) {
+  const m = String(str).match(/(\d+)/);
+  return m ? Number(m[1]) : 60;
+}
+
+function renderDeparture(z, recEasy) {
+  const ftInput = document.getElementById("flightTime");
+  ftInput.value = state.flightTime;
+  ftInput.onchange = () => {
+    state.flightTime = ftInput.value || "14:00";
+    sessionStorage.setItem("ft", state.flightTime);
+    render();
+  };
+  document.querySelectorAll("#flightSeg .seg").forEach(b => {
+    b.classList.toggle("active", b.dataset.val === state.flightType);
+    b.onclick = () => {
+      state.flightType = b.dataset.val;
+      sessionStorage.setItem("ftype", state.flightType);
+      render();
+    };
+  });
+
+  const [fh, fm] = (state.flightTime || "14:00").split(":").map(Number);
+  const flightMins = fh * 60 + fm;
+  const checkinBuffer = state.flightType === "intl" ? 180 : 90;
+  const baseTravel = parseMinutes(recEasy ? z.easy.time : z.cheap.time);
+  const approxDep = flightMins - checkinBuffer - baseTravel;
+  const depH = ((Math.floor(approxDep / 60) % 24) + 24) % 24;
+  const rushHour = (depH >= 7 && depH <= 9) || (depH >= 17 && depH <= 19);
+  const rushExtra = rushHour ? 25 : 0;
+  const totalBefore = checkinBuffer + baseTravel + rushExtra;
+  const leaveMins = ((flightMins - totalBefore) % 1440 + 1440) % 1440;
+  const lh = String(Math.floor(leaveMins / 60)).padStart(2, "0");
+  const lm = String(leaveMins % 60).padStart(2, "0");
+
+  document.getElementById("depResult").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+      <span style="font-size:13px;color:var(--quiet);font-weight:600;">Leave by</span>
+      ${rushHour ? '<span class="tag amber">Rush hour +25m added</span>' : '<span class="tag green">Normal traffic</span>'}
+    </div>
+    <div class="dep-big" style="margin:6px 0 4px;">${lh}:${lm}</div>
+    <p style="margin:0;font-size:13px;color:var(--quiet);line-height:1.45;">
+      ${state.flightType === "intl" ? "3h" : "1.5h"} airport check-in + ${baseTravel}m travel${rushExtra ? " + 25m rush-hour buffer" : ""} before ${state.flightTime} flight.
+    </p>
+  `;
+
+  document.getElementById("icsBtn").onclick = () => {
+    const now = new Date();
+    const y = now.getFullYear();
+    const mo = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    const dtStart = `${y}${mo}${d}T${lh}${lm}00`;
+    const endMins = (leaveMins + 30) % 1440;
+    const eh = String(Math.floor(endMins / 60)).padStart(2, "0");
+    const em = String(endMins % 60).padStart(2, "0");
+    const dtEnd = `${y}${mo}${d}T${eh}${em}00`;
+    const ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//AirportCheatSheet//EN",
+      "BEGIN:VEVENT",
+      `DTSTART:${dtStart}`,
+      `DTEND:${dtEnd}`,
+      `SUMMARY:Leave for ${state.airport} Airport (Flight ${state.flightTime})`,
+      `DESCRIPTION:From ${z.name} to ${state.airport}. Recommended route: ${recEasy ? z.easy.name : z.cheap.name}.`,
+      "BEGIN:VALARM",
+      "TRIGGER:-PT30M",
+      "ACTION:DISPLAY",
+      "DESCRIPTION:Leave for airport in 30 minutes",
+      "END:VALARM",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `leave-for-${state.airport}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
+}
+
+render();
+document.getElementById("reportBtn").onclick = () => {
+  const n = document.getElementById("reportNote");
+  n.style.display = n.style.display === "none" ? "block" : "none";
+};
+</script>
+</body>
+</html>
