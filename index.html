@@ -621,6 +621,49 @@
     .tab-btn .tab-ico { font-size: 16px; }
   }
 
+  /* ---- Luggage size/count, route mode filter, bag advice ---- */
+  .row-controls.single { grid-template-columns: 1fr; }
+  .bag-controls { margin-top: 14px; }
+  .bag-controls .section-label { margin-bottom: 8px; }
+  .sub-label { margin: 10px 0 6px; font-size: 12px; font-weight: 600; color: var(--quiet); }
+  .bag-controls .sub-label.first { margin-top: 0; }
+  .bag-size-group .seg {
+    flex: 1 1 0; min-width: 0; min-height: 46px; padding: 5px 3px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    line-height: 1.2; white-space: normal;
+  }
+  .bag-size-group .bs-inch { font-size: 12.5px; font-weight: 700; }
+  .bag-size-group .bs-kind { font-size: 11px; font-weight: 600; color: var(--quiet); }
+  .bag-size-group.off { opacity: .45; }
+  .bag-count-group .seg { min-height: 44px; }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-chip {
+    appearance: none; border: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    min-height: 44px; padding: 0 12px; border-radius: 999px;
+    background: var(--card); color: var(--text);
+    font-family: inherit; font-size: 13px; font-weight: 600;
+    cursor: pointer; white-space: nowrap;
+    transition: transform 120ms ease-out;
+  }
+  .filter-chip:active { transform: scale(.97); }
+  .filter-chip.active { background: var(--key); color: var(--on-key); }
+  @media (max-width: 420px) {
+    .filter-bar { gap: 5px; }
+    .filter-chip { min-height: 44px; padding: 0 9px; font-size: 12px; gap: 3px; }
+  }
+  .filter-empty { text-align: center; }
+  .filter-empty-txt { margin: 4px 0 12px; font-size: 14px; color: var(--quiet); line-height: 1.5; }
+  .filter-empty .chip { min-height: 44px; }
+  .bag-warn {
+    grid-column: 1 / -1;
+    display: flex; align-items: flex-start; gap: 6px;
+    background: var(--amber-bg); color: var(--amber);
+    border-radius: 12px; padding: 10px 12px;
+    font-size: 13px; font-weight: 600; line-height: 1.45;
+  }
+  .bag-warn-emo { flex: none; line-height: 1.35; }
+  .bag-taxi-hint { margin: 8px 0 0; font-size: 12.5px; font-weight: 600; color: var(--amber); line-height: 1.45; }
   /* ---- Map, mini map, hotel search, luggage effort, visual timeline ---- */
   svg text { font-family: Pretendard, system-ui, -apple-system, sans-serif; }
   .map-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -674,13 +717,13 @@
   .map-actions .map-primary { background: var(--key); color: var(--on-key); }
   .map-note { margin: 8px 0 0; font-size: 12px; color: var(--quiet); line-height: 1.5; }
   .map-sub-link { color: var(--text); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
-  .hotel-box { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--fill); }
+  .hotel-box { margin-top: 10px; background: var(--fill); border-radius: 14px; padding: 12px 13px; }
   .hotel-label { display: block; font-size: 13px; font-weight: 700; color: var(--text); }
   .hotel-hint { margin: 4px 0 0; font-size: 12px; color: var(--quiet); line-height: 1.5; }
   .hotel-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-top: 8px; }
   .hotel-input {
     min-width: 0; width: 100%; appearance: none; border: none;
-    background: var(--fill); color: var(--text); font-family: inherit;
+    background: var(--card); color: var(--text); font-family: inherit;
     font-size: 14px; min-height: 44px; border-radius: 12px; padding: 0 12px;
   }
   .hotel-input::placeholder { color: var(--faint); }
@@ -753,7 +796,7 @@
     <p class="section-label" style="margin-top:14px;" data-i18n="hotelArea">2. Hotel Area</p>
     <div class="chips" id="zoneChips"></div>
 
-    <div class="row-controls">
+    <div class="row-controls single">
       <div>
         <p class="section-label" data-i18n="travelers">Travelers</p>
         <div class="seg-group" id="paxSeg">
@@ -763,12 +806,22 @@
           <button class="seg" data-val="4">4+</button>
         </div>
       </div>
-      <div>
-        <p class="section-label" data-i18n="luggage">Luggage</p>
-        <div class="seg-group" id="bagSeg">
-          <button class="seg" data-val="light" data-i18n="carryOn">Carry-on</button>
-          <button class="seg" data-val="heavy" data-i18n="bigBags">Big Bags</button>
-        </div>
+    </div>
+    <div class="bag-controls">
+      <p class="section-label" data-i18n="luggage">Luggage</p>
+      <p class="sub-label first" data-i18n="bagSizeLabel">Carrier size</p>
+      <div class="seg-group bag-size-group" id="bagSizeSeg" role="group" data-i18n-aria="bagSizeLabel">
+        <button class="seg" type="button" data-val="carry"><span class="bs-inch" data-i18n="bagInchCarry">≤20 in</span><span class="bs-kind" data-i18n="bagKindCarry">Carry-on</span></button>
+        <button class="seg" type="button" data-val="mid"><span class="bs-inch" data-i18n="bagInchMid">24 in</span><span class="bs-kind" data-i18n="bagKindMid">Medium</span></button>
+        <button class="seg" type="button" data-val="large"><span class="bs-inch" data-i18n="bagInchLarge">28+ in</span><span class="bs-kind" data-i18n="bagKindLarge">Large</span></button>
+      </div>
+      <p class="sub-label" data-i18n="bagCountLabel">Carrier count</p>
+      <div class="seg-group bag-count-group" id="bagCountSeg" role="group" data-i18n-aria="bagCountLabel">
+        <button class="seg" type="button" data-val="0">0</button>
+        <button class="seg" type="button" data-val="1">1</button>
+        <button class="seg" type="button" data-val="2">2</button>
+        <button class="seg" type="button" data-val="3">3</button>
+        <button class="seg" type="button" data-val="4">4+</button>
       </div>
     </div>
   </div>
@@ -790,7 +843,17 @@
 
   <section class="tab-panel" id="panel-city" data-tab="city" role="tabpanel" aria-labelledby="tab-city">
     <section class="card map-card" id="mapCard"></section>
+    <div class="filter-bar" id="routeFilter" role="group" data-i18n-aria="filterAria">
+      <button class="filter-chip active" type="button" data-mode="all" data-i18n="filterAll">All</button>
+      <button class="filter-chip" type="button" data-mode="train" data-i18n="filterTrain">🚆 Train/Metro</button>
+      <button class="filter-chip" type="button" data-mode="bus" data-i18n="filterBus">🚌 Bus</button>
+      <button class="filter-chip" type="button" data-mode="taxi" data-i18n="filterTaxi">🚕 Taxi</button>
+    </div>
     <div class="route-grid" id="routes"></div>
+    <div class="card filter-empty" id="routeEmpty" hidden>
+      <p class="filter-empty-txt" data-i18n="filterEmpty">No recommended routes with this mode for this trip.</p>
+      <button class="chip" id="routeEmptyBtn" type="button" data-i18n="filterShowAll">Show all</button>
+    </div>
     <div class="card" id="driverCard"></div>
     <div class="card" id="nightCard"></div>
   </section>
@@ -1601,6 +1664,28 @@ const I18N = {
     luggage: "Luggage",
     carryOn: "Carry-on",
     bigBags: "Big Bags",
+    bagSizeLabel: "Carrier size",
+    bagCountLabel: "Carrier count",
+    bagInchCarry: "≤20 in",
+    bagKindCarry: "Carry-on",
+    bagInchMid: "24 in",
+    bagKindMid: "Medium",
+    bagInchLarge: "28+ in",
+    bagKindLarge: "Large",
+    noBags: "No carrier",
+    bagSizeShort_carry: "≤20 in",
+    bagSizeShort_mid: "24 in",
+    bagSizeShort_large: "28+ in",
+    tripMeta: (n, bag) => `${n} ${n > 1 ? "travelers" : "traveler"} · ${bag}`,
+    bagVanWarn: (n, sz) => `${n} × ${sz} suitcases won't fit in a standard taxi trunk — take the airport limousine or a large taxi/van.`,
+    bagTaxiHint: "With luggage, request a large taxi/van for extra trunk space.",
+    filterAria: "Filter routes by transport mode",
+    filterAll: "All",
+    filterTrain: "🚆 Train/Metro",
+    filterBus: "🚌 Bus",
+    filterTaxi: "🚕 Taxi",
+    filterEmpty: "No recommended routes with this mode for this trip.",
+    filterShowAll: "Show all",
     tabAria: "Travel guide sections",
     tabCity: "Get to City",
     tabReturn: "Airport Return",
@@ -1675,7 +1760,7 @@ const I18N = {
     naverTransit: "Naver Map (alt.)",
     googleTransit: "Google Maps · Transit directions",
     googleDrive: "Google Maps · Drive",
-    mapNoteKakao: "Opens KakaoMap with airport → destination pre-filled.",
+    mapNoteKakao: (from, to) => `Opens KakaoMap with ${from} → ${to} pre-filled.`,
     mapNoteGoogle: "Opens Google Maps with airport → destination pre-filled.",
     hotelTitle: "Going to a specific hotel or address?",
     hotelHint: "Type a hotel name or address to open directions from the airport with origin & destination filled in.",
@@ -1716,6 +1801,28 @@ const I18N = {
     luggage: "짐",
     carryOn: "기내용",
     bigBags: "큰 짐",
+    bagSizeLabel: "캐리어 크기",
+    bagCountLabel: "캐리어 개수",
+    bagInchCarry: "20인치 이하",
+    bagKindCarry: "기내용",
+    bagInchMid: "24인치",
+    bagKindMid: "중형",
+    bagInchLarge: "28인치 이상",
+    bagKindLarge: "대형",
+    noBags: "캐리어 없음",
+    bagSizeShort_carry: "20인치 이하",
+    bagSizeShort_mid: "24인치",
+    bagSizeShort_large: "28인치 이상",
+    tripMeta: (n, bag) => `${n}명 · ${bag}`,
+    bagVanWarn: (n, sz) => `${sz} 캐리어 ${n}개는 일반 택시 트렁크에 안 들어가요. 공항 리무진이나 대형택시(밴)를 이용하세요.`,
+    bagTaxiHint: "짐이 있으면 대형택시(밴)를 요청하면 트렁크가 넉넉해요.",
+    filterAria: "교통수단별 경로 필터",
+    filterAll: "전체",
+    filterTrain: "🚆 기차·지하철",
+    filterBus: "🚌 버스",
+    filterTaxi: "🚕 택시",
+    filterEmpty: "이 구간엔 해당 수단 추천 경로가 없어요",
+    filterShowAll: "전체 보기",
     tabAria: "여행 가이드 탭",
     tabCity: "시내 이동",
     tabReturn: "공항 출발",
@@ -1790,7 +1897,7 @@ const I18N = {
     naverTransit: "네이버지도 (보조)",
     googleTransit: "구글맵 · 대중교통 길찾기",
     googleDrive: "구글맵 · 자동차",
-    mapNoteKakao: "공항 → 도착지가 자동 입력된 카카오맵 길찾기가 열립니다.",
+    mapNoteKakao: (from, to) => `${from} → ${to} 카카오맵 길찾기가 열립니다.`,
     mapNoteGoogle: "공항 → 도착지가 자동 입력된 구글맵 길찾기가 열립니다.",
     hotelTitle: "호텔명·주소로 맞춤 길찾기",
     hotelHint: "묵을 호텔 이름이나 주소를 입력하면 공항에서 그곳까지 출발·도착이 자동 입력된 길찾기가 바로 열립니다.",
@@ -1831,6 +1938,28 @@ const I18N = {
     luggage: "荷物",
     carryOn: "機内持込",
     bigBags: "大型荷物",
+    bagSizeLabel: "キャリーサイズ",
+    bagCountLabel: "キャリー個数",
+    bagInchCarry: "20インチ以下",
+    bagKindCarry: "機内持込",
+    bagInchMid: "24インチ",
+    bagKindMid: "中型",
+    bagInchLarge: "28インチ以上",
+    bagKindLarge: "大型",
+    noBags: "キャリーなし",
+    bagSizeShort_carry: "20インチ以下",
+    bagSizeShort_mid: "24インチ",
+    bagSizeShort_large: "28インチ以上",
+    tripMeta: (n, bag) => `${n}人・${bag}`,
+    bagVanWarn: (n, sz) => `${sz}キャリー${n}個は一般的なタクシーのトランクに入りません。空港リムジンか大型タクシー（バン）をご利用ください。`,
+    bagTaxiHint: "荷物がある場合は大型タクシー（バン）を頼むとトランクに余裕があります。",
+    filterAria: "交通手段でルートを絞り込む",
+    filterAll: "すべて",
+    filterTrain: "🚆 電車・地下鉄",
+    filterBus: "🚌 バス",
+    filterTaxi: "🚕 タクシー",
+    filterEmpty: "この区間にこの交通手段のおすすめルートはありません",
+    filterShowAll: "すべて見る",
     tabAria: "旅行ガイドのタブ",
     tabCity: "市内アクセス",
     tabReturn: "空港へ戻る",
@@ -1905,7 +2034,7 @@ const I18N = {
     naverTransit: "NAVERマップ（補助）",
     googleTransit: "Googleマップ・公共交通ルート",
     googleDrive: "Googleマップ・車",
-    mapNoteKakao: "空港 → 目的地が自動入力されたカカオマップの経路検索が開きます。",
+    mapNoteKakao: (from, to) => `${from} → ${to} のカカオマップ経路検索が開きます。`,
     mapNoteGoogle: "空港 → 目的地が自動入力されたGoogleマップの経路検索が開きます。",
     hotelTitle: "ホテル名・住所でルート検索",
     hotelHint: "泊まるホテル名や住所を入力すると、空港からその場所までの出発地・目的地が自動入力されたルート検索が開きます。",
@@ -6783,6 +6912,23 @@ function routeLegs(raw) {
   return primary.split(/\s*\+\s*/).map(x => x.trim()).filter(Boolean);
 }
 
+/* Transport mode per route for the mode filter: train (rail/metro) · bus · taxi */
+function legModes(text) {
+  const s = String(text || "");
+  const out = new Set();
+  if (/GrabBike|Grab|Gojek|Uber|Taxi|택시|タクシー|우버|DiDi|Rideshare|라이드셰어|ライドシェア|Bolt|Cabify|Yellow Cab|옐로캡|イエローキャブ|카카오\s*T|Kakao\s*T|Private Transfer|프라이빗|専用送迎|Pre-booked/i.test(s)) out.add("taxi");
+  if (/Limousine|리무진|リムジン|\bBus\b|버스|バス|Shuttle|셔틀|シャトル|Aerobús|SkyBus|FlyAway|TYO-NRT|Kuo-Kuang|궈광|国光|Terravision|\bSIT\b|\bS1\b|Gyeonggi|경기버스|京畿バス/i.test(s)) out.add("bus");
+  if (!out.size) out.add("train");
+  return out;
+}
+function routeModes(raw) {
+  const legs = String(raw || "").split(/\s+or\s+|또는|または/i)[0]
+    .split(/\s*\+\s*/).map(x => x.trim()).filter(Boolean);
+  const out = new Set();
+  legs.forEach(l => legModes(l).forEach(m => out.add(m)));
+  return Array.from(out);
+}
+
 function legStyle(text) {
   const s = String(text || "");
   const has = re => re.test(s);
@@ -7068,6 +7214,21 @@ function buildMiniMapSvg(apCode, zoneKey, z, timeText, kmTxt) {
   return out;
 }
 
+/* Exact Korean station names + coords so KakaoMap / Naver directions resolve (not "찾을 수 없음") */
+const KAKAO_STATIONS = {
+  ICN: { name: "인천공항1터미널역", lat: 37.44750, lng: 126.45278 },
+  GMP: { name: "김포공항역", lat: 37.56250, lng: 126.80083 },
+  hongdae: { name: "홍대입구역", lat: 37.55667, lng: 126.92361 },
+  myeongdong: { name: "명동역", lat: 37.56083, lng: 126.98667 },
+  yongsan: { name: "용산역", lat: 37.52971, lng: 126.96474 },
+  seongsu: { name: "성수역", lat: 37.54458, lng: 127.05597 },
+  gangnam: { name: "강남역", lat: 37.49793, lng: 127.02758 },
+  bundang: { name: "서현역", lat: 37.38512, lng: 127.12329 },
+  itaewon: { name: "이태원역", lat: 37.53444, lng: 126.99389 },
+  dongdaemun: { name: "동대문역사문화공원역", lat: 37.56514, lng: 127.00783 },
+  jamsil: { name: "잠실역", lat: 37.51325, lng: 127.10011 }
+};
+
 function kakaoPoint(name, lat, lng) {
   const clean = String(name).replace(/,/g, " ").replace(/\//g, "·").replace(/\s+/g, " ").trim();
   return encodeURIComponent(clean) + "," + lat.toFixed(5) + "," + lng.toFixed(5);
@@ -7075,17 +7236,17 @@ function kakaoPoint(name, lat, lng) {
 
 function mapLinks(apCode, z) {
   const A = AIRPORT_GEO[apCode], D = ZONE_GEO[apCode][state.zone];
-  const apName = airportShortName(apCode);
   if (apCode === "ICN" || apCode === "GMP") {
-    const p1 = kakaoPoint(apName, A[0], A[1]);
-    const p2 = kakaoPoint(z.name, D[0], D[1]);
-    const sName = encodeURIComponent(apName.replace(/,/g, " ").replace(/\//g, "·"));
-    const eName = encodeURIComponent(String(z.name).replace(/,/g, " ").replace(/\//g, "·"));
+    const S = KAKAO_STATIONS[apCode], E = KAKAO_STATIONS[state.zone];
+    const p1 = kakaoPoint(S.name, S.lat, S.lng);
+    const p2 = kakaoPoint(E.name, E.lat, E.lng);
+    const sName = encodeURIComponent(S.name);
+    const eName = encodeURIComponent(E.name);
     return {
       kr: true,
       kTransit: `https://map.kakao.com/link/by/traffic/${p1}/${p2}`,
       kCar: `https://map.kakao.com/link/by/car/${p1}/${p2}`,
-      nTransit: `https://map.naver.com/p/directions/${A[1]},${A[0]},${sName},,/${D[1]},${D[0]},${eName},,/-/transit`
+      nTransit: `https://map.naver.com/p/directions/${S.lng},${S.lat},${sName},,/${E.lng},${E.lat},${eName},,/-/transit`
     };
   }
   const o = `${A[0]},${A[1]}`, d = `${D[0]},${D[1]}`;
@@ -7122,7 +7283,7 @@ function renderMapCard(z, recEasy) {
       <a class="btn-link map-primary" id="mapKakaoTransit" href="${links.kTransit}" target="_blank" rel="noopener">🗺️ ${escHtml(t("kakaoTransit"))}</a>
       <a class="btn-link" id="mapKakaoCar" href="${links.kCar}" target="_blank" rel="noopener">🚗 ${escHtml(t("kakaoCar"))}</a>
     </div>
-    <p class="map-note">${escHtml(t("mapNoteKakao"))} · <a class="map-sub-link" id="mapNaver" href="${links.nTransit}" target="_blank" rel="noopener">${escHtml(t("naverTransit"))}</a></p>` : `
+    <p class="map-note">${escHtml(t("mapNoteKakao", KAKAO_STATIONS[ap].name, KAKAO_STATIONS[state.zone].name))} · <a class="map-sub-link" id="mapNaver" href="${links.nTransit}" target="_blank" rel="noopener">${escHtml(t("naverTransit"))}</a></p>` : `
     <div class="map-actions">
       <a class="btn-link map-primary" id="mapGoogleTransit" href="${links.gTransit}" target="_blank" rel="noopener">🚇 ${escHtml(t("googleTransit"))}</a>
       <a class="btn-link" id="mapGoogleDrive" href="${links.gDrive}" target="_blank" rel="noopener">🚗 ${escHtml(t("googleDrive"))}</a>
@@ -7133,9 +7294,6 @@ function renderMapCard(z, recEasy) {
       <p class="section-label" style="margin:0;">${escHtml(t("mapTitle"))}</p>
       <span class="map-dist">${escHtml(t("mapDistKm", kmTxt))}</span>
     </div>
-    ${krBanner}
-    ${buildMiniMapSvg(ap, state.zone, z, timeText, kmTxt)}
-    ${actions}
     <div class="hotel-box">
       <label class="hotel-label" for="hotelInput">🏨 ${escHtml(t("hotelTitle"))}</label>
       <p class="hotel-hint">${escHtml(t("hotelHint"))}</p>
@@ -7145,6 +7303,9 @@ function renderMapCard(z, recEasy) {
       </div>
       <p class="hotel-note" id="hotelNote" role="status"></p>
     </div>
+    ${krBanner}
+    ${buildMiniMapSvg(ap, state.zone, z, timeText, kmTxt)}
+    ${actions}
   `;
   const hi = document.getElementById("hotelInput");
   if (hi) {
@@ -7204,8 +7365,9 @@ async function openHotelDirections() {
     } catch (e) { hit = null; }
     let url;
     if (hit) {
-      const p1 = encodeURIComponent(clean(apName)) + "," + A[0].toFixed(5) + "," + A[1].toFixed(5);
-      const p2 = encodeURIComponent(clean(q)) + "," + hit.lat.toFixed(5) + "," + hit.lng.toFixed(5);
+      const S = KAKAO_STATIONS[ap];
+      const p1 = kakaoPoint(S.name, S.lat, S.lng);
+      const p2 = kakaoPoint(clean(q), hit.lat, hit.lng);
       url = `https://map.kakao.com/link/by/traffic/${p1}/${p2}`;
       state.hotelNote = t("hotelOpenNote");
     } else {
@@ -7227,7 +7389,16 @@ async function openHotelDirections() {
 const params = new URLSearchParams(window.location.search);
 const TABS = ["city", "return", "luggage", "pre"];
 const validTab = t => (TABS.includes(t) ? t : "city");
-const hasQueryState = ["rg", "ap", "zn", "pax", "bag"].some(k => params.get(k));
+const BAG_SIZES = ["carry", "mid", "large"];
+const validBagSize = v => (BAG_SIZES.includes(v) ? v : "carry");
+const validBagCount = v => {
+  const n = Number(v);
+  return Number.isFinite(n) && n >= 0 ? Math.min(4, Math.round(n)) : 1;
+};
+const FILTERS = ["all", "train", "bus", "taxi"];
+const validFilter = v => (FILTERS.includes(v) ? v : "all");
+const legacyBag = params.get("bag") || sessionStorage.getItem("bg") || "";
+const hasQueryState = ["rg", "ap", "zn", "pax", "bag", "bs", "bc", "mode"].some(k => params.get(k));
 // Selector starts collapsed when returning or arriving from a shared link.
 let selectorOpen = hasQueryState ? false : !sessionStorage.getItem("ap");
 let state = {
@@ -7235,7 +7406,9 @@ let state = {
   airport: params.get("ap") || sessionStorage.getItem("ap") || "ICN",
   zone: params.get("zn") || sessionStorage.getItem("zn") || "hongdae",
   pax: Number(params.get("pax") || sessionStorage.getItem("px") || 1),
-  bag: params.get("bag") || sessionStorage.getItem("bg") || "light",
+  bagSize: validBagSize(params.get("bs") || sessionStorage.getItem("bs") || (legacyBag === "heavy" ? "large" : "carry")),
+  bagCount: validBagCount(params.get("bc") || sessionStorage.getItem("bc") || 1),
+  filter: validFilter(params.get("mode") || sessionStorage.getItem("mode") || "all"),
   flightTime: sessionStorage.getItem("ft") || "14:00",
   flightType: sessionStorage.getItem("ftype") || "intl",
   lang: detectLang(),
@@ -7251,7 +7424,9 @@ function syncUrl() {
   q.set("ap", state.airport);
   q.set("zn", state.zone);
   q.set("pax", String(state.pax));
-  q.set("bag", state.bag);
+  q.set("bs", state.bagSize);
+  q.set("bc", String(state.bagCount));
+  q.set("mode", state.filter);
   q.set("tab", state.tab);
   q.set("lang", state.lang);
   q.set("cur", state.cur);
@@ -7389,6 +7564,21 @@ function driverTranslatorUrl(text, apCode) {
   return `https://translate.google.com/?sl=${encodeURIComponent(sl)}&tl=${encodeURIComponent(tl)}&text=${encodeURIComponent(text)}&op=translate`;
 }
 
+function applyRouteFilter() {
+  const f = state.filter || "all";
+  let shown = 0;
+  document.querySelectorAll("#routes .route-card").forEach(c => {
+    const modes = String(c.dataset.mode || "").split(",").filter(Boolean);
+    const on = f === "all" || modes.includes(f);
+    c.hidden = !on;
+    if (on) shown++;
+  });
+  const warn = document.getElementById("bagWarn");
+  if (warn) warn.hidden = f !== "all" && shown === 0;
+  const empty = document.getElementById("routeEmpty");
+  if (empty) empty.hidden = !(f !== "all" && shown === 0);
+}
+
 function render() {
   if (!REGIONS[state.region]) state.region = "east_asia";
   if (!REGIONS[state.region].airports.includes(state.airport)) {
@@ -7402,7 +7592,9 @@ function render() {
   sessionStorage.setItem("ap", state.airport);
   sessionStorage.setItem("zn", state.zone);
   sessionStorage.setItem("px", state.pax);
-  sessionStorage.setItem("bg", state.bag);
+  sessionStorage.setItem("bs", state.bagSize);
+  sessionStorage.setItem("bc", String(state.bagCount));
+  sessionStorage.setItem("mode", state.filter);
 
   document.documentElement.lang = state.lang;
   document.title = t("pageTitle");
@@ -7443,27 +7635,55 @@ function render() {
     b.classList.toggle("active", Number(b.dataset.val) === state.pax);
     b.onclick = () => { state.pax = Number(b.dataset.val); render(); };
   });
-  document.querySelectorAll("#bagSeg .seg").forEach(b => {
-    b.classList.toggle("active", b.dataset.val === state.bag);
-    b.onclick = () => { state.bag = b.dataset.val; render(); };
+  document.querySelectorAll("#bagSizeSeg .seg").forEach(b => {
+    b.classList.toggle("active", b.dataset.val === state.bagSize);
+    b.onclick = () => { state.bagSize = validBagSize(b.dataset.val); render(); };
   });
+  document.querySelectorAll("#bagCountSeg .seg").forEach(b => {
+    b.classList.toggle("active", Number(b.dataset.val) === state.bagCount);
+    b.onclick = () => { state.bagCount = validBagCount(b.dataset.val); render(); };
+  });
+  const sizeSeg = document.getElementById("bagSizeSeg");
+  if (sizeSeg) sizeSeg.classList.toggle("off", state.bagCount === 0);
+  document.querySelectorAll("#routeFilter .filter-chip").forEach(b => {
+    const on = b.dataset.mode === state.filter;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.onclick = () => { state.filter = validFilter(b.dataset.mode); render(); };
+  });
+  const emptyBtn = document.getElementById("routeEmptyBtn");
+  if (emptyBtn) emptyBtn.onclick = () => { state.filter = "all"; render(); };
 
   const baseZ = ap.zones[state.zone];
   const z = localizedZone(state.airport, state.zone);
   const cur = ap.currency;
   const cheapTotal = z.cheap.perPax * state.pax;
   const easyTotal = z.easy.perPax * state.pax;
-  const taxiBeat = z.taxi.perGroup <= easyTotal;
-  const recEasy = state.bag === "heavy" || taxiBeat;
+  const cnt = state.bagCount;
+  const countLabel = cnt >= 4 ? "4+" : String(cnt);
+  const sizeLabelShort = t("bagSizeShort_" + state.bagSize);
+  const bagTxt = cnt === 0 ? t("noBags") : `${sizeLabelShort} × ${countLabel}`;
+  const bagUnits = cnt * ({ carry: 1, mid: 1.75, large: 2.5 }[state.bagSize] || 1);
+  const vanNeeded = cnt > 0 && bagUnits > 4;
+  const heavyLug = cnt > 0 && (state.bagSize === "large" || (state.bagSize === "mid" && cnt >= 2) || cnt >= 3);
+  const taxiBeat = !vanNeeded && z.taxi.perGroup <= easyTotal;
+  const recEasy = vanNeeded || heavyLug || taxiBeat;
 
   document.getElementById("selSummaryRoute").textContent = `${airportLabel(state.airport)} → ${z.name}`;
-  document.getElementById("selSummaryMeta").textContent = t("paxMeta", state.pax, state.bag === "heavy");
+  document.getElementById("selSummaryMeta").textContent = t("tripMeta", state.pax, bagTxt);
+
+  const cheapModes = routeModes(z.cheap.name);
+  const secondModes = taxiBeat ? ["taxi"] : routeModes(z.easy.name);
+  const bagWarnHtml = vanNeeded
+    ? `<div class="bag-warn" id="bagWarn" role="note"><span class="bag-warn-emo" aria-hidden="true">🧳</span><span>${escHtml(t("bagVanWarn", countLabel, sizeLabelShort))}</span></div>`
+    : "";
 
   const ride = RIDE_APPS[state.airport];
   const rideName = ride.label.replace(/^Open\s+/, "");
 
   document.getElementById("routes").innerHTML = `
-    <div class="card">
+    ${bagWarnHtml}
+    <div class="card route-card" data-mode="${cheapModes.join(",")}">
       <div class="route-top">
         <span class="tag green">${t("cheapest")}</span>
         ${!recEasy ? `<span class="tag amber">${t("recommended")}</span>` : ''}
@@ -7482,7 +7702,7 @@ function render() {
       ${routeGuideHtml(state.airport, state.zone, "cheap")}
     </div>
 
-    <div class="card">
+    <div class="card route-card" data-mode="${secondModes.join(",")}">
       <div class="route-top">
         <span class="tag amber">${taxiBeat ? t("taxiWinsTag") : t("easiestLuggage")}</span>
         ${recEasy ? `<span class="tag green">${t("recommended")}</span>` : ''}
@@ -7498,6 +7718,7 @@ function render() {
         <div class="fact"><span>${t("transfers")}</span><span>${taxiBeat ? t("doorToDoor") : z.easy.transfer}</span></div>
       </div>
       <p class="tip-text">${taxiBeat ? t("taxiTip", state.pax) : z.easy.tip}</p>
+      ${taxiBeat && cnt > 0 ? `<p class="bag-taxi-hint">🧳 ${escHtml(t("bagTaxiHint"))}</p>` : ""}
       ${routeGuideHtml(state.airport, state.zone, taxiBeat ? "taxi" : "easy")}
       <div class="btn-row">
         <a class="btn-link" href="${ride.url}" target="_blank" rel="noopener">${t("openRide", rideName)}</a>
@@ -7507,6 +7728,7 @@ function render() {
     </div>
   `;
 
+  applyRouteFilter();
   state.hotelNote = "";
   renderMapCard(z, recEasy);
   renderDriverAndShare(z, baseZ, cur, cheapTotal, easyTotal, recEasy);
@@ -7555,7 +7777,7 @@ function renderDriverAndShare(z, baseZ, cur, cheapTotal, easyTotal, recEasy) {
   if (driverSpeech.active || driverSpeech.utter) stopDriverSpeech();
   const transHref = driverTranslatorUrl(phrase.main, state.airport).replace(/&/g, "&amp;");
   const base = window.location.href.split("?")[0];
-  const url = `${base}?rg=${state.region}&ap=${state.airport}&zn=${state.zone}&pax=${state.pax}&bag=${state.bag}&lang=${state.lang}&cur=${state.cur}`;
+  const url = `${base}?rg=${state.region}&ap=${state.airport}&zn=${state.zone}&pax=${state.pax}&bs=${state.bagSize}&bc=${state.bagCount}&mode=${state.filter}&lang=${state.lang}&cur=${state.cur}`;
   const summary = t("shareSummary", state.airport, z.name, state.pax, z.cheap.name, fmtPlainWithConv(cur, cheapTotal), z.easy.name, fmtPlainWithConv(cur, easyTotal));
   el.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
