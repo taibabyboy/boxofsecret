@@ -402,6 +402,48 @@
     opacity: 0.78;
     margin: 0;
   }
+  .driver-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .driver-act {
+    appearance: none;
+    -webkit-appearance: none;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 8px;
+    border: 1.5px solid rgb(255 255 255 / .30);
+    border-radius: 12px;
+    background: rgb(255 255 255 / .12);
+    color: var(--on-key);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .driver-act:active { transform: scale(.97); }
+  .driver-act:focus-visible { outline: 2px solid var(--on-key); outline-offset: 2px; }
+  .driver-act.speaking {
+    background: var(--on-key);
+    border-color: var(--on-key);
+    color: var(--key);
+  }
+  @media (prefers-color-scheme: dark) {
+    .driver-act { border-color: rgb(17 18 20 / .30); background: rgb(17 18 20 / .08); }
+  }
+  @media (max-width: 420px) {
+    .driver-act { font-size: 12px; padding: 0 6px; gap: 3px; }
+  }
   .list-items {
     display: grid;
     gap: 8px;
@@ -1505,6 +1547,25 @@ const LOCAL_PHRASES = {
   YVR: z => ({ main: `To ${z.name}, please`, sub: `Vancouver destination` })
 };
 
+/* ---- Driver phrase TTS language (BCP-47) & translator target language ---- */
+const AIRPORT_SPEECH_LANG = {
+  ICN: "ko-KR", GMP: "ko-KR",
+  NRT: "ja-JP", HND: "ja-JP", KIX: "ja-JP", FUK: "ja-JP",
+  TPE: "zh-TW", BKK: "th-TH", DAD: "vi-VN", DPS: "id-ID",
+  SIN: "en-SG",
+  MEL: "en-AU", SYD: "en-AU",
+  LHR: "en-GB",
+  JFK: "en-US", LAX: "en-US", YVR: "en-US",
+  CDG: "fr-FR", FCO: "it-IT", BCN: "es-ES"
+};
+const AIRPORT_TRANSLATE_LANG = {
+  ICN: "ko", GMP: "ko",
+  NRT: "ja", HND: "ja", KIX: "ja", FUK: "ja",
+  TPE: "zh-TW", BKK: "th", DAD: "vi", DPS: "id",
+  SIN: "en", MEL: "en", SYD: "en", LHR: "en", JFK: "en", LAX: "en", YVR: "en",
+  CDG: "fr", FCO: "it", BCN: "es"
+};
+
 /* ================= Multi-language (EN / KO / JA) & multi-currency ================= */
 const FALLBACK_RATES = {
   USD: 1, KRW: 1342.84, JPY: 161.71, EUR: 0.9356, AUD: 1.5482,
@@ -1562,6 +1623,11 @@ const I18N = {
     showDriver: "Show Driver / Station Staff",
     shareRoute: "Share Route",
     holdToCopy: "Press & hold to copy & send:",
+    speakVoice: "🔊 Play Voice",
+    stopVoice: "⏹️ Stop",
+    openTranslator: "🌐 Open Translator",
+    toastTtsUnsupported: "Voice playback isn't supported in this browser.",
+    toastTtsError: "Couldn't play the voice. Please try again.",
     nightBackup: "Late-Night / Early-Morning Backup",
     depTitle: "When Should I Leave? (Departure Calculator)",
     flightDeparture: "Flight Departure",
@@ -1672,6 +1738,11 @@ const I18N = {
     showDriver: "기사님·역무원에게 보여주세요",
     shareRoute: "경로 공유",
     holdToCopy: "길게 눌러 복사·전송:",
+    speakVoice: "🔊 음성 듣기",
+    stopVoice: "⏹️ 멈추기",
+    openTranslator: "🌐 번역기 열기",
+    toastTtsUnsupported: "이 브라우저에서는 음성 재생을 지원하지 않아요.",
+    toastTtsError: "음성을 재생할 수 없어요. 잠시 후 다시 시도해 주세요.",
     nightBackup: "심야·새벽 대안",
     depTitle: "언제 출발할까? (출발 시간 계산)",
     flightDeparture: "항공편 출발 시각",
@@ -1782,6 +1853,11 @@ const I18N = {
     showDriver: "運転手・駅員に見せてください",
     shareRoute: "ルート共有",
     holdToCopy: "長押ししてコピー・送信:",
+    speakVoice: "🔊 音声を再生",
+    stopVoice: "⏹️ 停止",
+    openTranslator: "🌐 翻訳を開く",
+    toastTtsUnsupported: "このブラウザは音声再生に対応していません。",
+    toastTtsError: "音声を再生できませんでした。もう一度お試しください。",
     nightBackup: "深夜・早朝の代替手段",
     depTitle: "何時に出る?（出発時刻計算）",
     flightDeparture: "フライト出発時刻",
@@ -7231,6 +7307,88 @@ function showToast(msg) {
   window._tt = setTimeout(() => t.classList.remove("show"), 2000);
 }
 
+/* ---- Driver card: speech synthesis (TTS) ---- */
+const driverSpeech = { active: false, utter: null };
+
+function setDriverSpeakBtn(speaking) {
+  const btn = document.getElementById("driverSpeakBtn");
+  if (!btn) return;
+  btn.textContent = speaking ? t("stopVoice") : t("speakVoice");
+  btn.classList.toggle("speaking", speaking);
+  btn.setAttribute("aria-pressed", speaking ? "true" : "false");
+}
+
+function resetDriverSpeech() {
+  driverSpeech.active = false;
+  driverSpeech.utter = null;
+  setDriverSpeakBtn(false);
+}
+
+function stopDriverSpeech() {
+  try {
+    if (window.speechSynthesis && typeof window.speechSynthesis.cancel === "function") {
+      window.speechSynthesis.cancel();
+    }
+  } catch (e) { /* ignore */ }
+  resetDriverSpeech();
+}
+
+function speakDriverPhrase(text, apCode) {
+  const synth = window.speechSynthesis;
+  const Utter = window.SpeechSynthesisUtterance;
+  if (!synth || typeof Utter !== "function" || typeof synth.speak !== "function") {
+    showToast(t("toastTtsUnsupported"));
+    return;
+  }
+  // Second tap while playing -> stop and restore button.
+  if (driverSpeech.active) {
+    stopDriverSpeech();
+    return;
+  }
+  try { synth.cancel(); } catch (e) { /* ignore */ }
+  const lang = AIRPORT_SPEECH_LANG[apCode] || "en-US";
+  let utter;
+  try {
+    utter = new Utter(text);
+  } catch (e) {
+    showToast(t("toastTtsError"));
+    return;
+  }
+  utter.lang = lang;
+  utter.rate = 0.92;
+  let voices = [];
+  try { voices = synth.getVoices ? (synth.getVoices() || []) : []; } catch (e) { voices = []; }
+  const want = lang.toLowerCase();
+  const wantPrefix = want.split("-")[0];
+  const norm = v => String(v.lang || "").replace(/_/g, "-").toLowerCase();
+  const voice = voices.find(v => norm(v) === want) || voices.find(v => norm(v).split("-")[0] === wantPrefix);
+  if (voice) utter.voice = voice;
+
+  const finish = (err) => {
+    if (driverSpeech.utter !== utter) return;
+    resetDriverSpeech();
+    if (err && err !== "canceled" && err !== "interrupted") showToast(t("toastTtsError"));
+  };
+  utter.onend = () => finish(null);
+  utter.onerror = (ev) => finish(ev && ev.error);
+
+  driverSpeech.active = true;
+  driverSpeech.utter = utter;
+  setDriverSpeakBtn(true);
+  try {
+    synth.speak(utter);
+  } catch (e) {
+    finish("error");
+  }
+}
+
+function driverTranslatorUrl(text, apCode) {
+  const sl = LANGS.includes(state.lang) ? state.lang : "en";
+  let tl = AIRPORT_TRANSLATE_LANG[apCode] || "en";
+  if (tl === sl) tl = "en";
+  return `https://translate.google.com/?sl=${encodeURIComponent(sl)}&tl=${encodeURIComponent(tl)}&text=${encodeURIComponent(text)}&op=translate`;
+}
+
 function render() {
   if (!REGIONS[state.region]) state.region = "east_asia";
   if (!REGIONS[state.region].airports.includes(state.airport)) {
@@ -7393,6 +7551,9 @@ function renderDriverAndShare(z, baseZ, cur, cheapTotal, easyTotal, recEasy) {
   const subFn = PHRASE_SUB_I18N[state.lang] && PHRASE_SUB_I18N[state.lang][state.airport];
   const subText = subFn ? subFn(baseZ) : phrase.sub;
   const el = document.getElementById("driverCard");
+  // Stop any speech from a previous render before the button is replaced.
+  if (driverSpeech.active || driverSpeech.utter) stopDriverSpeech();
+  const transHref = driverTranslatorUrl(phrase.main, state.airport).replace(/&/g, "&amp;");
   const base = window.location.href.split("?")[0];
   const url = `${base}?rg=${state.region}&ap=${state.airport}&zn=${state.zone}&pax=${state.pax}&bag=${state.bag}&lang=${state.lang}&cur=${state.cur}`;
   const summary = t("shareSummary", state.airport, z.name, state.pax, z.cheap.name, fmtPlainWithConv(cur, cheapTotal), z.easy.name, fmtPlainWithConv(cur, easyTotal));
@@ -7404,6 +7565,10 @@ function renderDriverAndShare(z, baseZ, cur, cheapTotal, easyTotal, recEasy) {
     <div class="driver-box">
       <p class="driver-local">${phrase.main}</p>
       <p class="driver-sub">${subText}</p>
+      <div class="driver-actions">
+        <button class="driver-act" id="driverSpeakBtn" type="button" aria-pressed="false">${t("speakVoice")}</button>
+        <a class="driver-act" id="driverTranslateLink" href="${transHref}" target="_blank" rel="noopener">${t("openTranslator")}</a>
+      </div>
     </div>
     <div id="shareBox" style="display:none;margin-top:10px;background:var(--fill);border-radius:12px;padding:12px;font-size:13px;line-height:1.45;user-select:text;-webkit-user-select:text;word-break:break-all;">
       <strong style="display:block;margin-bottom:4px;">${t("holdToCopy")}</strong>
@@ -7414,6 +7579,8 @@ function renderDriverAndShare(z, baseZ, cur, cheapTotal, easyTotal, recEasy) {
     const box = document.getElementById("shareBox");
     box.style.display = box.style.display === "none" ? "block" : "none";
   };
+  const speakBtn = document.getElementById("driverSpeakBtn");
+  if (speakBtn) speakBtn.addEventListener("click", () => speakDriverPhrase(phrase.main, state.airport));
 }
 
 function parseMinutes(str) {
