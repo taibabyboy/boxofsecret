@@ -651,7 +651,15 @@
   #regionChips { margin-bottom: 6px; }
   #selectorCard .chip { min-height: 38px; padding: 0 11px; font-size: 13px; }
   #selectorCard .chip.chip-sm { min-height: 36px; padding: 0 10px; font-size: 12.5px; }
-  #selectorCard .chip.sel-view-btn { background: var(--key); color: var(--on-key); font-weight: 600; }
+  #selectorDone {
+    appearance: none; border: none; width: 100%;
+    margin-top: 14px; min-height: 52px; padding: 0 16px;
+    border-radius: 16px; background: var(--key); color: var(--on-key);
+    font-family: inherit; font-size: 15px; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform 120ms ease-out;
+  }
+  #selectorDone:active { transform: scale(.98); }
   #selectorCard .row-controls { margin-top: 9px; }
   #selectorCard .bag-controls { margin-top: 9px; }
   #selectorCard .bag-controls .section-label { margin-bottom: 5px; }
@@ -662,9 +670,9 @@
   #selectorCard .bag-count-group .seg { min-height: 36px; }
   #selectorCard .bs-inch { font-size: 12px; }
   #selectorCard .bs-kind { font-size: 10.5px; }
-  #mapCard, #routeFilter { scroll-margin-top: 12px; }
+  #mapCard, #routeFilter, #routes { scroll-margin-top: 12px; }
   @media (min-width: 680px) {
-    #mapCard, #routeFilter { scroll-margin-top: 76px; }
+    #mapCard, #routeFilter, #routes { scroll-margin-top: 76px; }
   }
   .tabbar {
     display: grid;
@@ -961,22 +969,9 @@
     <p data-i18n="sub">Cheapest vs easiest route, last train times, and transit card setup in one tap.</p>
   </div>
 
-  <button class="card sel-summary" id="selSummary" type="button" aria-expanded="true" aria-controls="selectorCard" hidden>
-    <span class="sel-summary-main">
-      <span class="sel-summary-kicker" data-i18n="tripKicker">Your trip</span>
-      <span class="sel-summary-route" id="selSummaryRoute"></span>
-      <span class="sel-summary-meta" id="selSummaryMeta"></span>
-    </span>
-    <span class="sel-summary-edit" data-i18n="change">Change</span>
-  </button>
-
   <div class="card" id="selectorCard">
     <div class="selector-head">
       <p class="section-label" style="margin:0;" data-i18n="tripSettings">Trip Settings</p>
-      <div class="selector-head-actions">
-        <button class="chip chip-sm sel-view-btn" id="selectorViewRoutes" type="button" data-i18n="viewRoutes">View Routes ↓</button>
-        <button class="chip chip-sm" id="selectorDone" type="button" data-i18n="done">Done ✓</button>
-      </div>
     </div>
     <p class="section-label" data-i18n="regionAndAirport">1. Region & Arrival Airport</p>
     <div class="chips" id="regionChips"></div>
@@ -1013,6 +1008,7 @@
         <button class="seg" type="button" data-val="4">4+</button>
       </div>
     </div>
+    <button id="selectorDone" type="button" data-i18n="done">Done ✓</button>
   </div>
 
   <nav class="tabbar" id="tabbar" role="tablist" aria-label="Travel guide sections" data-i18n-aria="tabAria">
@@ -1031,7 +1027,6 @@
   </nav>
 
   <section class="tab-panel" id="panel-city" data-tab="city" role="tabpanel" aria-labelledby="tab-city">
-    <section class="card map-card" id="mapCard"></section>
     <div class="filter-bar" id="routeFilter" role="group" data-i18n-aria="filterAria">
       <button class="filter-chip active" type="button" data-mode="all" aria-pressed="true" data-i18n="filterAll">All</button>
       <button class="filter-chip" type="button" data-mode="train" aria-pressed="false" data-i18n="filterTrain">🚆 Train/Metro</button>
@@ -1043,6 +1038,7 @@
       <p class="filter-empty-txt" data-i18n="filterEmpty">No recommended routes with this mode for this trip.</p>
       <button class="chip" id="routeEmptyBtn" type="button" data-i18n="filterShowAll">Show all</button>
     </div>
+    <section class="card map-card" id="mapCard"></section>
     <div class="card" id="driverCard"></div>
     <div class="card" id="nightCard"></div>
   </section>
@@ -2178,7 +2174,7 @@ const I18N = {
     tripKicker: "Your trip",
     change: "Change",
     tripSettings: "Trip Settings",
-    done: "Done ✓",
+    done: "Done ✓ · View Fares ↓",
     viewRoutes: "View Routes ↓",
     regionAndAirport: "1. Region & Arrival Airport",
     hotelArea: "2. Hotel Area",
@@ -2357,7 +2353,7 @@ const I18N = {
     tripKicker: "내 여행",
     change: "변경",
     tripSettings: "여행 설정",
-    done: "완료 ✓",
+    done: "완료 ✓ · 요금 보기 ↓",
     viewRoutes: "결과 보기 ↓",
     regionAndAirport: "1. 지역 · 도착 공항",
     hotelArea: "2. 숙소 지역",
@@ -2536,7 +2532,7 @@ const I18N = {
     tripKicker: "あなたの旅",
     change: "変更",
     tripSettings: "旅行設定",
-    done: "完了 ✓",
+    done: "完了 ✓ · 料金を見る ↓",
     viewRoutes: "ルートを見る ↓",
     regionAndAirport: "1. 地域・到着空港",
     hotelArea: "2. ホテル周辺エリア",
@@ -8236,7 +8232,8 @@ const toggleMode = (f, mode) => {
 };
 const legacyBag = params.get("bag") || sessionStorage.getItem("bg") || "";
 // Selector starts expanded on first load; only stays collapsed if the user explicitly collapsed it in this session.
-let selectorOpen = (function () { try { return sessionStorage.getItem("selClosed") !== "1"; } catch (e) { return true; } })();
+// Trip / From / To settings stay open at all times.
+let selectorOpen = true;
 // Airport landing pages (/icn/, /nrt/, ...) boot with their own airport & region, overriding any stored session airport.
 const BOOT = (window.__ATC_BOOT && DATA[window.__ATC_BOOT.airport]) ? window.__ATC_BOOT : null;
 const BOOT_REGION = BOOT ? (Object.keys(REGIONS).find(rk => REGIONS[rk].airports.includes(BOOT.airport)) || "east_asia") : null;
@@ -8277,16 +8274,11 @@ function syncUrl() {
   sessionStorage.setItem("tab", state.tab);
 }
 
-function setSelectorOpen(open) {
-  selectorOpen = open;
-  try {
-    if (open) sessionStorage.removeItem("selClosed");
-    else sessionStorage.setItem("selClosed", "1");
-  } catch (e) { /* storage unavailable */ }
-  document.getElementById("selectorCard").hidden = !open;
-  const sum = document.getElementById("selSummary");
-  sum.hidden = open;
-  sum.setAttribute("aria-expanded", open ? "true" : "false");
+function setSelectorOpen() {
+  selectorOpen = true;
+  try { sessionStorage.removeItem("selClosed"); } catch (e) { /* storage unavailable */ }
+  const card = document.getElementById("selectorCard");
+  if (card) card.hidden = false;
 }
 
 function scrollToPanel() {
@@ -8310,7 +8302,6 @@ function setTab(tab, opts = {}) {
     p.classList.toggle("active", p.dataset.tab === state.tab);
   });
   syncUrl();
-  if (opts.collapseSelector !== false && selectorOpen) setSelectorOpen(false);
   if (!opts.noScroll) scrollToPanel();
 }
 
@@ -9022,9 +9013,6 @@ function render() {
   else if (heavyLug) recKind = "easy";
   else recKind = "cheap";
 
-  document.getElementById("selSummaryRoute").textContent = `${airportLabel(state.airport)} → ${z.name}`;
-  document.getElementById("selSummaryMeta").textContent = t("tripMeta", state.pax, bagTxt);
-
   const cheapModes = routeModes(z.cheap.name);
   // When a dedicated taxi card is rendered it owns the taxi filter; the easy card keeps its own transport mode(s).
   const easyCardModesRaw = showTaxiCard ? easyModes.filter(m => m !== "taxi") : easyModes;
@@ -9382,12 +9370,11 @@ function renderDeparture(z, recKind) {
 }
 
 render();
-setSelectorOpen(selectorOpen);
-document.getElementById("selSummary").onclick = () => setSelectorOpen(true);
-document.getElementById("selectorDone").onclick = () => setSelectorOpen(false);
-document.getElementById("selectorViewRoutes").onclick = () => {
-  if (state.tab !== "city") setTab("city", { noScroll: true, collapseSelector: false });
-  const target = document.getElementById("mapCard") || document.getElementById("routeFilter");
+setSelectorOpen();
+// Done applies the trip settings and jumps straight down to the fare cards.
+document.getElementById("selectorDone").onclick = () => {
+  if (state.tab !== "city") setTab("city", { noScroll: true });
+  const target = document.getElementById("routeFilter") || document.getElementById("routes");
   if (target && typeof target.scrollIntoView === "function") target.scrollIntoView({ behavior: "smooth", block: "start" });
 };
 document.querySelectorAll(".tab-btn").forEach(b => {
@@ -9401,7 +9388,7 @@ document.querySelectorAll(".tab-btn").forEach(b => {
     document.getElementById("tab-" + next).focus();
   });
 });
-setTab(state.tab, { noScroll: true, collapseSelector: false });
+setTab(state.tab, { noScroll: true });
 document.getElementById("reportBtn").onclick = () => {
   const n = document.getElementById("reportNote");
   n.style.display = n.style.display === "none" ? "block" : "none";
