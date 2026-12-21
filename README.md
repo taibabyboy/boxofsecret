@@ -17,6 +17,16 @@ A single-file static web app: no build step, no dependencies. Open `index.html` 
 - **Pre-arrival check & eSIM** tips
 - **Shareable route summary**
 
+## SEO landing pages
+
+Each of the 20 airports has a dedicated clean-URL landing page (`/icn/`, `/nrt/`, `/mel/`, ...) with its own title, meta description, canonical, Open Graph/Twitter tags, `WebApplication` + `FAQPage` JSON-LD and a static crawlable summary of fares, travel times, last departures and taxi costs. The pages are generated from the app data in `index.html`:
+
+```bash
+python3 scripts/generate_seo_pages.py
+```
+
+This refreshes the `/<code>/index.html` pages, `sitemap.xml` and the SEO blocks inside the root `index.html` (`SEO_META`, JSON-LD and visible FAQ/airport links). Re-run it after editing fares or zones in `DATA`.
+
 ## Run locally
 
 Open `index.html` in a browser, or serve the folder:

@@ -11,6 +11,90 @@
 <meta property="og:description" content="Airport to city transit cheat sheet for 20 major airports. Compare cheapest vs easiest routes, taxi breakeven, luggage tips, last trains, and local ride apps.">
 <meta property="og:url" content="https://airtocity.com/">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Airport → City Cheat Sheet">
+<meta name="twitter:description" content="Airport to city transit cheat sheet for 20 major airports. Compare cheapest vs easiest routes, taxi breakeven, luggage tips, last trains, and local ride apps.">
+<!-- ROOT_JSONLD_START -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://airtocity.com/#webapp",
+  "name": "AirToCity — Airport → City Cheat Sheet",
+  "url": "https://airtocity.com/",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": [
+    "en",
+    "ko",
+    "ja"
+  ],
+  "description": "Airport to city transit cheat sheet for 20 major airports. Compare cheapest vs easiest routes, taxi breakeven, luggage tips, last trains, and local ride apps.",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AirToCity",
+    "url": "https://airtocity.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://airtocity.com/#faq",
+  "url": "https://airtocity.com/",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is AirToCity?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AirToCity is a free airport-to-city transit cheat sheet covering 20 major airports. For each airport it compares the cheapest train or bus, the easiest limousine or direct route, and taxi costs, with travel times, last departures and late-night alternatives."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which airports does AirToCity cover?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AirToCity covers 20 airports: Incheon (ICN), Gimpo (GMP), Narita (NRT), Haneda (HND), Kansai (KIX), Fukuoka (FUK), Taoyuan (TPE), Suvarnabhumi (BKK), Changi (SIN), Da Nang (DAD), Bali (DPS), Melbourne (MEL), Sydney (SYD), Heathrow (LHR), Charles de Gaulle (CDG), Fiumicino (FCO), Barcelona (BCN), JFK (JFK), LAX (LAX) and Vancouver (YVR)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find the last train or bus from an airport to the city?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open an airport guide or select the airport in the app. Every area card shows the last train or bus time for the cheapest route and the easiest route, plus late-night alternatives after the last departure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is AirToCity free to use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. AirToCity is free and needs no sign-up. Fares are shown in the local currency and can be converted to KRW, JPY, EUR, USD or AUD, and the interface is available in English, Korean and Japanese."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the departure-time calculator work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On the Airport Return tab, enter your flight time and choose international (3 hours before departure) or domestic (1.5 hours before). It works backwards from the airport transfer time and can add a calendar alert (.ics) with the time to leave."
+      }
+    }
+  ]
+}
+</script>
+<!-- ROOT_JSONLD_END -->
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2"> (function () { var script = document.createElement("script"); script.async = 1; script.setAttribute("data-cmp-ab","2"); script.src = 'https://tp-em.com/NjIxNTA1.js?t=621505'; document.head.appendChild(script); })(); </script>
 <style>
   :root {
@@ -832,6 +916,27 @@
   .local-app-chip { appearance: none; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 12px; border-radius: 999px; background: var(--fill); color: var(--text); font-size: 12.5px; font-weight: 600; line-height: 1.2; max-width: 100%; }
   .local-app-chip::after { content: "↗"; font-size: 10px; line-height: 1; color: var(--quiet); }
   .local-app-chip:active { transform: scale(.97); }
+  /* ---- Static SEO landing summary (airport pages) ---- */
+  .seo-landing { padding: 16px 16px 14px; }
+  .seo-kicker { margin: 0 0 4px; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--quiet); }
+  .seo-landing h2 { margin: 0 0 8px; font-size: 19px; line-height: 1.3; letter-spacing: -0.01em; }
+  .seo-landing h2:not(:first-of-type) { margin-top: 16px; }
+  .seo-intro { margin: 0 0 10px; font-size: 13px; line-height: 1.55; color: var(--quiet); }
+  .seo-table-wrap { overflow-x: auto; margin: 4px -4px 6px; padding: 0 4px; -webkit-overflow-scrolling: touch; }
+  .seo-table { width: 100%; min-width: 660px; border-collapse: collapse; font-size: 12px; line-height: 1.4; }
+  .seo-table th, .seo-table td { padding: 7px 8px; border-bottom: 1px solid var(--fill); text-align: left; vertical-align: top; }
+  .seo-table th { font-size: 11px; color: var(--quiet); font-weight: 700; white-space: nowrap; }
+  .seo-table td:first-child { font-weight: 700; white-space: nowrap; }
+  .seo-table tr:last-child td { border-bottom: 0; }
+  .seo-faq-item { border-bottom: 1px solid var(--fill); padding: 8px 0; }
+  .seo-faq-item:last-child { border-bottom: 0; }
+  .seo-faq-item summary { cursor: pointer; font-size: 13px; font-weight: 600; line-height: 1.4; }
+  .seo-faq-item p { margin: 6px 0 2px; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
+  .seo-airport-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 4px; }
+  .seo-airport-links a { display: inline-flex; align-items: center; min-height: 34px; padding: 0 11px; border-radius: 999px; background: var(--fill); color: var(--text); text-decoration: none; font-size: 12.5px; font-weight: 600; }
+  .seo-airport-links a:active { transform: scale(.97); }
+  .seo-airport-links a[aria-current="page"] { background: var(--key); color: var(--on-key); }
+  .seo-note { margin: 8px 0 0; font-size: 11px; color: var(--faint); line-height: 1.45; }
 </style>
 </head>
 <body>
@@ -852,7 +957,7 @@
         <button class="seg" type="button" data-cur="AUD">A$ AUD</button>
       </div>
     </div>
-    <h1 data-i18n="h1">Airport → City Cheat Sheet</h1>
+    <h1 data-i18n="h1" id="appH1">Airport → City Cheat Sheet</h1>
     <p data-i18n="sub">Cheapest vs easiest route, last train times, and transit card setup in one tap.</p>
   </div>
 
@@ -978,6 +1083,26 @@
     </div>
     <div class="card local-apps-card" id="localAppsCard"></div>
   </section>
+
+  <!-- SEO_LANDING_START -->
+  <section class="card seo-landing" id="seoLanding" lang="en">
+    <p class="seo-kicker">Airport → City transfer guides</p>
+    <h2 class="seo-heading">Airport to city transit cheat sheet for 20 major airports</h2>
+    <p class="seo-intro">Compare the cheapest train, bus and taxi options, travel times, last departures and late-night alternatives for 20 airports across Asia, Australia, Europe and North America. Pick an airport below to open its dedicated transfer guide.</p>
+    <h2>Airport guides</h2>
+    <nav class="seo-airport-links" aria-label="Airport transfer guides">
+      <a href="/icn/">ICN · Seoul</a> <a href="/gmp/">GMP · Seoul</a> <a href="/nrt/">NRT · Tokyo</a> <a href="/hnd/">HND · Tokyo</a> <a href="/kix/">KIX · Osaka</a> <a href="/fuk/">FUK · Fukuoka</a> <a href="/mel/">MEL · Melbourne</a> <a href="/syd/">SYD · Sydney</a> <a href="/tpe/">TPE · Taipei</a> <a href="/bkk/">BKK · Bangkok</a> <a href="/sin/">SIN · Singapore</a> <a href="/lhr/">LHR · London</a> <a href="/cdg/">CDG · Paris</a> <a href="/dad/">DAD · Da Nang</a> <a href="/dps/">DPS · Bali</a> <a href="/fco/">FCO · Rome</a> <a href="/bcn/">BCN · Barcelona</a> <a href="/jfk/">JFK · New York</a> <a href="/lax/">LAX · Los Angeles</a> <a href="/yvr/">YVR · Vancouver</a>
+    </nav>
+    <h2>Frequently asked questions</h2>
+    <div class="seo-faq">
+      <details class="seo-faq-item"><summary>What is AirToCity?</summary><p>AirToCity is a free airport-to-city transit cheat sheet covering 20 major airports. For each airport it compares the cheapest train or bus, the easiest limousine or direct route, and taxi costs, with travel times, last departures and late-night alternatives.</p></details>
+      <details class="seo-faq-item"><summary>Which airports does AirToCity cover?</summary><p>AirToCity covers 20 airports: Incheon (ICN), Gimpo (GMP), Narita (NRT), Haneda (HND), Kansai (KIX), Fukuoka (FUK), Taoyuan (TPE), Suvarnabhumi (BKK), Changi (SIN), Da Nang (DAD), Bali (DPS), Melbourne (MEL), Sydney (SYD), Heathrow (LHR), Charles de Gaulle (CDG), Fiumicino (FCO), Barcelona (BCN), JFK (JFK), LAX (LAX) and Vancouver (YVR).</p></details>
+      <details class="seo-faq-item"><summary>How do I find the last train or bus from an airport to the city?</summary><p>Open an airport guide or select the airport in the app. Every area card shows the last train or bus time for the cheapest route and the easiest route, plus late-night alternatives after the last departure.</p></details>
+      <details class="seo-faq-item"><summary>Is AirToCity free to use?</summary><p>Yes. AirToCity is free and needs no sign-up. Fares are shown in the local currency and can be converted to KRW, JPY, EUR, USD or AUD, and the interface is available in English, Korean and Japanese.</p></details>
+      <details class="seo-faq-item"><summary>How does the departure-time calculator work?</summary><p>On the Airport Return tab, enter your flight time and choose international (3 hours before departure) or domestic (1.5 hours before). It works backwards from the airport transfer time and can add a calendar alert (.ics) with the time to leave.</p></details>
+    </div>
+  </section>
+<!-- SEO_LANDING_END -->
 </div>
 
 <div class="toast" id="toast"></div>
@@ -1566,6 +1691,351 @@ const DATA = {
     ]
   }
 };
+
+/* SEO_META_START */
+const SEO_META = {
+  "ICN": {
+    "en": {
+      "pageTitle": "Incheon Airport (ICN) to Seoul: Train, Bus & Taxi Cost, Last Train | AirToCity",
+      "description": "Incheon Airport (ICN) to Seoul: compare fares, travel times, last departures and late-night options for 9 areas — cheapest vs easiest route in one tap.",
+      "h1": "Incheon Airport (ICN) → Seoul Transfer Guide"
+    },
+    "ko": {
+      "pageTitle": "인천공항 (ICN) → 서울: 전철·버스·택시 요금과 막차 정리 | AirToCity",
+      "description": "인천공항 (ICN) → 서울: 가장 싼 길과 쉬운 길의 요금, 소요시간, 막차, 심야 이동 방법을 9개 지역별로 한눈에 비교하세요.",
+      "h1": "인천공항 (ICN) → 서울 이동 가이드"
+    },
+    "ja": {
+      "pageTitle": "仁川空港 (ICN) → ソウル: 電車・バス・タクシー料金と終電まとめ | AirToCity",
+      "description": "仁川空港 (ICN) → ソウル: 最安ルートと楽なルートの料金・所要時間・終電・深夜の移動手段を9エリア別に比較。",
+      "h1": "仁川空港 (ICN) → ソウル アクセスガイド"
+    }
+  },
+  "GMP": {
+    "en": {
+      "pageTitle": "Gimpo Airport (GMP) to Seoul: Train, Bus & Taxi Cost, Last Train | AirToCity",
+      "description": "Gimpo Airport (GMP) to Seoul: compare fares, travel times, last departures and late-night options for 9 areas — cheapest vs easiest route in one tap.",
+      "h1": "Gimpo Airport (GMP) → Seoul Transfer Guide"
+    },
+    "ko": {
+      "pageTitle": "김포공항 (GMP) → 서울: 전철·버스·택시 요금과 막차 정리 | AirToCity",
+      "description": "김포공항 (GMP) → 서울: 가장 싼 길과 쉬운 길의 요금, 소요시간, 막차, 심야 이동 방법을 9개 지역별로 한눈에 비교하세요.",
+      "h1": "김포공항 (GMP) → 서울 이동 가이드"
+    },
+    "ja": {
+      "pageTitle": "金浦空港 (GMP) → ソウル: 電車・バス・タクシー料金と終電まとめ | AirToCity",
+      "description": "金浦空港 (GMP) → ソウル: 最安ルートと楽なルートの料金・所要時間・終電・深夜の移動手段を9エリア別に比較。",
+      "h1": "金浦空港 (GMP) → ソウル アクセスガイド"
+    }
+  },
+  "NRT": {
+    "en": {
+      "pageTitle": "Narita Airport (NRT) to Tokyo: Train, Bus & Taxi Cost, Last Train | AirToCity",
+      "description": "Narita Airport (NRT) to Tokyo: compare fares, travel times, last departures and late-night options for 4 areas — cheapest vs easiest route in one tap.",
+      "h1": "Narita Airport (NRT) → Tokyo Transfer Guide"
+    },
+    "ko": {
+      "pageTitle": "나리타공항 (NRT) → 도쿄: 전철·버스·택시 요금과 막차 정리 | AirToCity",
+      "description": "나리타공항 (NRT) → 도쿄: 가장 싼 길과 쉬운 길의 요금, 소요시간, 막차, 심야 이동 방법을 4개 지역별로 한눈에 비교하세요.",
+      "h1": "나리타공항 (NRT) → 도쿄 이동 가이드"
+    },
+    "ja": {
+      "pageTitle": "成田空港 (NRT) → 東京: 電車・バス・タクシー料金と終電まとめ | AirToCity",
+      "description": "成田空港 (NRT) → 東京: 最安ルートと楽なルートの料金・所要時間・終電・深夜の移動手段を4エリア別に比較。",
+      "h1": "成田空港 (NRT) → 東京 アクセスガイド"
+    }
+  },
+  "HND": {
+    "en": {
+      "pageTitle": "Haneda Airport (HND) to Tokyo: Train, Bus & Taxi Cost, Last Train | AirToCity",
+      "description": "Haneda Airport (HND) to Tokyo: compare fares, travel times, last departures and late-night options for 2 areas — cheapest vs easiest route in one tap.",
+      "h1": "Haneda Airport (HND) → Tokyo Transfer Guide"
+    },
+    "ko": {
+      "pageTitle": "하네다공항 (HND) → 도쿄: 전철·버스·택시 요금과 막차 정리 | AirToCity",
+      "description": "하네다공항 (HND) → 도쿄: 가장 싼 길과 쉬운 길의 요금, 소요시간, 막차, 심야 이동 방법을 2개 지역별로 한눈에 비교하세요.",
+      "h1": "하네다공항 (HND) → 도쿄 이동 가이드"
+    },
+    "ja": {
+      "pageTitle": "羽田空港 (HND) → 東京: 電車・バス・タクシー料金と終電まとめ | AirToCity",
+      "description": "羽田空港 (HND) → 東京: 最安ルートと楽なルートの料金・所要時間・終電・深夜の移動手段を2エリア別に比較。",
+      "h1": "羽田空港 (HND) → 東京 アクセスガイド"
+    }
+  },
+  "KIX": {
+    "en": {
+      "pageTitle": "Kansai Airport (KIX) to Osaka: Train, Bus & Taxi Cost, Last Train | AirToCity",
+      "description": "Kansai Airport (KIX) to Osaka: compare fares, travel times, last departures and late-night options for 2 areas — cheapest vs easiest route in one tap.",
+      "h1": "Kansai Airport (KIX) → Osaka Transfer Guide"
+    },
+    "ko": {
+      "pageTitle": "간사이공항 (KIX) → 오사카: 전철·버스·택시 요금과 막차 정리 | AirToCity",
+      "description": "간사이공항 (KIX) → 오사카: 가장 싼 길과 쉬운 길의 요금, 소요시간, 막차, 심야 이동 방법을 2개 지역별로 한눈에 비교하세요.",
+      "h1": "간사이공항 (KIX) → 오사카 이동 가이드"
+    },
+    "ja": {
+      "pageTitle": "関西空港 (KIX) → 大阪: 電車・バス・タクシー料金と終電まとめ | AirToCity",
+      "description": "関西空港 (KIX) → 大阪: 最安ルートと楽なルートの料金・所要時間・終電・深夜の移動手段を2エリア別に比較。",
+      "h1": "関西空港 (KIX) → 大阪 アクセスガイド"
+    }
+  },
+  "FUK": {
+    "en": {
+      "pageTitle": "Fukuoka Airport (FUK) to Hakata & Tenjin: Train, Bus & Taxi Cost, Last Train | AirToCity",
+      "description": "Fukuoka Airport (FUK) to Hakata & Tenjin: compare fares, travel times, last departures and late-night options for 2 areas — cheapest vs easiest route in one tap.",
+      "h1": "Fukuoka Airport (FUK) → Hakata & Tenjin Transfer Guide"
+    },
+    "ko": {
+      "pageTitle": "후쿠오카공항 (FUK) → 하카타·텐진: 전철·버스·택시 요금과 막차 정리 | AirToCity",
+      "description": "후쿠오카공항 (FUK) → 하카타·텐진: 가장 싼 길과 쉬운 길의 요금, 소요시간, 막차, 심야 이동 방법을 2개 지역별로 한눈에 비교하세요.",
+      "h1": "후쿠오카공항 (FUK) → 하카타·텐진 이동 가이드"
+    },
+    "ja": {
+      "pageTitle": "福岡空港 (FUK) → 博多・天神: 電車・バス・タクシー料金と終電まとめ | AirToCity",
+      "description": "福岡空港 (FUK) → 博多・天神: 最安ルートと楽なルートの料金・所要時間・終電・深夜の移動手段を2エリア別に比較。",
+      "h1": "福岡空港 (FUK) → 博多・天神 アクセスガイド"
+    }
+  },
+  "MEL": {
+    "en": {
+      "pageTitle": "Melbourne Airport (MEL) to Melbourne: Train, Bus & Taxi Cost, Last Train | AirToCity",
+      "description": "Melbourne Airport (MEL) to Melbourne: compare fares, travel times, last departures and late-night options for 2 areas — cheapest vs easiest route in one tap.",
+      "h1": "Melbourne Airport (MEL) → Melbourne Transfer Guide"
+    },
+    "ko": {
+      "pageTitle": "멜버른공항 (MEL) → 멜버른: 전철·버스·택시 요금과 막차 정리 | AirToCity",
+      "description": "멜버른공항 (MEL) → 멜버른: 가장 싼 길과 쉬운 길의 요금, 소요시간, 막차, 심야 이동 방법을 2개 지역별로 한눈에 비교하세요.",
+      "h1": "멜버른공항 (MEL) → 멜버른 이동 가이드"
+    },
+    "ja": {
+      "pageTitle": "メルボルン空港 (MEL) → メルボルン: 電車・バス・タクシー料金と終電まとめ | AirToCity",
+      "description": "メルボルン空港 (MEL) → メルボルン: 最安ルートと楽なルートの料金・所要時間・終電・深夜の移動手段を2エリア別に比較。",
+      "h1": "メルボルン空港 (MEL) → メルボルン アクセスガイド"
+    }
+  },
+  "SYD": {
+    "en": {
+      "pageTitle": "Sydney Airport (SYD) to Sydney: Train, Bus & Taxi Cost, Last Train | AirToCity",
+      "description": "Sydney Airport (SYD) to Sydney: compare fares, travel times, last departures and late-night options for 2 areas — cheapest vs easiest route in one tap.",
+      "h1": "Sydney Airport (SYD) → Sydney Transfer Guide"
+    },
+    "ko": {
+      "pageTitle": "시드니공항 (SYD) → 시드니: 전철·버스·택시 요금과 막차 정리 | AirToCity",
+      "description": "시드니공항 (SYD) → 시드니: 가장 싼 길과 쉬운 길의 요금, 소요시간, 막차, 심야 이동 방법을 2개 지역별로 한눈에 비교하세요.",
+      "h1": "시드니공항 (SYD) → 시드니 이동 가이드"
+    },
+    "ja": {
+      "pageTitle": "シドニー空港 (SYD) → シドニー: 電車・バス・タクシー料金と終電まとめ | AirToCity",
+      "description": "シドニー空港 (SYD) → シドニー: 最安ルートと楽なルートの料金・所要時間・終電・深夜の移動手段を2エリア別に比較。",
+      "h1": "シドニー空港 (SYD) → シドニー アクセスガイド"
+    }
+  },
+  "TPE": {
+    "en": {
+      "pageTitle": "Taoyuan Airport (TPE) to Taipei: Train, Bus & Taxi Cost, Last Train | AirToCity",
+      "description": "Taoyuan Airport (TPE) to Taipei: compare fares, travel times, last departures and late-night options for 2 areas — cheapest vs easiest route in one tap.",
+      "h1": "Taoyuan Airport (TPE) → Taipei Transfer Guide"
+    },
+    "ko": {
+      "pageTitle": "타오위안공항 (TPE) → 타이베이: 전철·버스·택시 요금과 막차 정리 | AirToCity",
+      "description": "타오위안공항 (TPE) → 타이베이: 가장 싼 길과 쉬운 길의 요금, 소요시간, 막차, 심야 이동 방법을 2개 지역별로 한눈에 비교하세요.",
+      "h1": "타오위안공항 (TPE) → 타이베이 이동 가이드"
+    },
+    "ja": {
+      "pageTitle": "桃園空港 (TPE) → 台北: 電車・バス・タクシー料金と終電まとめ | AirToCity",
+      "description": "桃園空港 (TPE) → 台北: 最安ルートと楽なルートの料金・所要時間・終電・深夜の移動手段を2エリア別に比較。",
+      "h1": "桃園空港 (TPE) → 台北 アクセスガイド"
+    }
+  },
+  "BKK": {
+    "en": {
+      "pageTitle": "Suvarnabhumi Airport (BKK) to Bangkok: Train, Bus & Taxi Cost, Last Train | AirToCity",
+      "description": "Suvarnabhumi Airport (BKK) to Bangkok: compare fares, travel times, last departures and late-night options for 2 areas — cheapest vs easiest route in one tap.",
+      "h1": "Suvarnabhumi Airport (BKK) → Bangkok Transfer Guide"
+    },
+    "ko": {
+      "pageTitle": "수완나품공항 (BKK) → 방콕: 전철·버스·택시 요금과 막차 정리 | AirToCity",
+      "description": "수완나품공항 (BKK) → 방콕: 가장 싼 길과 쉬운 길의 요금, 소요시간, 막차, 심야 이동 방법을 2개 지역별로 한눈에 비교하세요.",
+      "h1": "수완나품공항 (BKK) → 방콕 이동 가이드"
+    },
+    "ja": {
+      "pageTitle": "スワンナプーム空港 (BKK) → バンコク: 電車・バス・タクシー料金と終電まとめ | AirToCity",
+      "description": "スワンナプーム空港 (BKK) → バンコク: 最安ルートと楽なルートの料金・所要時間・終電・深夜の移動手段を2エリア別に比較。",
+      "h1": "スワンナプーム空港 (BKK) → バンコク アクセスガイド"
+    }
+  },
+  "SIN": {
+    "en": {
+      "pageTitle": "Singapore Changi Airport (SIN) to City Center: Train, Bus & Taxi Cost, Last Train | AirToCity",
+      "description": "Singapore Changi Airport (SIN) to City Center: compare fares, travel times, last departures and late-night options for 2 areas — cheapest vs easiest route in one tap.",
+      "h1": "Singapore Changi Airport (SIN) → City Center Transfer Guide"
+    },
+    "ko": {
+      "pageTitle": "창이공항 (SIN) → 시내: 전철·버스·택시 요금과 막차 정리 | AirToCity",
+      "description": "창이공항 (SIN) → 시내: 가장 싼 길과 쉬운 길의 요금, 소요시간, 막차, 심야 이동 방법을 2개 지역별로 한눈에 비교하세요.",
+      "h1": "창이공항 (SIN) → 시내 이동 가이드"
+    },
+    "ja": {
+      "pageTitle": "チャンギ空港 (SIN) → 市内: 電車・バス・タクシー料金と終電まとめ | AirToCity",
+      "description": "チャンギ空港 (SIN) → 市内: 最安ルートと楽なルートの料金・所要時間・終電・深夜の移動手段を2エリア別に比較。",
+      "h1": "チャンギ空港 (SIN) → 市内 アクセスガイド"
+    }
+  },
+  "LHR": {
+    "en": {
+      "pageTitle": "Heathrow Airport (LHR) to London: Train, Bus & Taxi Cost, Last Train | AirToCity",
+      "description": "Heathrow Airport (LHR) to London: compare fares, travel times, last departures and late-night options for 2 areas — cheapest vs easiest route in one tap.",
+      "h1": "Heathrow Airport (LHR) → London Transfer Guide"
+    },
+    "ko": {
+      "pageTitle": "히스로공항 (LHR) → 런던: 전철·버스·택시 요금과 막차 정리 | AirToCity",
+      "description": "히스로공항 (LHR) → 런던: 가장 싼 길과 쉬운 길의 요금, 소요시간, 막차, 심야 이동 방법을 2개 지역별로 한눈에 비교하세요.",
+      "h1": "히스로공항 (LHR) → 런던 이동 가이드"
+    },
+    "ja": {
+      "pageTitle": "ヒースロー空港 (LHR) → ロンドン: 電車・バス・タクシー料金と終電まとめ | AirToCity",
+      "description": "ヒースロー空港 (LHR) → ロンドン: 最安ルートと楽なルートの料金・所要時間・終電・深夜の移動手段を2エリア別に比較。",
+      "h1": "ヒースロー空港 (LHR) → ロンドン アクセスガイド"
+    }
+  },
+  "CDG": {
+    "en": {
+      "pageTitle": "Charles de Gaulle Airport (CDG) to Paris: Train, Bus & Taxi Cost, Last Train | AirToCity",
+      "description": "Charles de Gaulle Airport (CDG) to Paris: compare fares, travel times, last departures and late-night options for 2 areas — cheapest vs easiest route in one tap.",
+      "h1": "Charles de Gaulle Airport (CDG) → Paris Transfer Guide"
+    },
+    "ko": {
+      "pageTitle": "샤를드골공항 (CDG) → 파리: 전철·버스·택시 요금과 막차 정리 | AirToCity",
+      "description": "샤를드골공항 (CDG) → 파리: 가장 싼 길과 쉬운 길의 요금, 소요시간, 막차, 심야 이동 방법을 2개 지역별로 한눈에 비교하세요.",
+      "h1": "샤를드골공항 (CDG) → 파리 이동 가이드"
+    },
+    "ja": {
+      "pageTitle": "シャルル・ド・ゴール空港 (CDG) → パリ: 電車・バス・タクシー料金と終電まとめ | AirToCity",
+      "description": "シャルル・ド・ゴール空港 (CDG) → パリ: 最安ルートと楽なルートの料金・所要時間・終電・深夜の移動手段を2エリア別に比較。",
+      "h1": "シャルル・ド・ゴール空港 (CDG) → パリ アクセスガイド"
+    }
+  },
+  "DAD": {
+    "en": {
+      "pageTitle": "Da Nang Airport (DAD) to Da Nang: Bus, Taxi & Rideshare Cost, Last Bus | AirToCity",
+      "description": "Da Nang Airport (DAD) to Da Nang: compare fares, travel times, last departures and late-night options for 2 areas — cheapest vs easiest route in one tap.",
+      "h1": "Da Nang Airport (DAD) → Da Nang Transfer Guide"
+    },
+    "ko": {
+      "pageTitle": "다낭공항 (DAD) → 다낭: 버스·택시·그랩 요금과 막차 정리 | AirToCity",
+      "description": "다낭공항 (DAD) → 다낭: 가장 싼 길과 쉬운 길의 요금, 소요시간, 막차, 심야 이동 방법을 2개 지역별로 한눈에 비교하세요.",
+      "h1": "다낭공항 (DAD) → 다낭 이동 가이드"
+    },
+    "ja": {
+      "pageTitle": "ダナン空港 (DAD) → ダナン: バス・タクシー・配車アプリ料金と終電まとめ | AirToCity",
+      "description": "ダナン空港 (DAD) → ダナン: 最安ルートと楽なルートの料金・所要時間・終電・深夜の移動手段を2エリア別に比較。",
+      "h1": "ダナン空港 (DAD) → ダナン アクセスガイド"
+    }
+  },
+  "DPS": {
+    "en": {
+      "pageTitle": "Bali Airport (DPS) to Bali: Bus, Taxi & Rideshare Cost, Last Bus | AirToCity",
+      "description": "Bali Airport (DPS) to Bali: compare fares, travel times, last departures and late-night options for 2 areas — cheapest vs easiest route in one tap.",
+      "h1": "Bali Airport (DPS) → Bali Transfer Guide"
+    },
+    "ko": {
+      "pageTitle": "발리공항 (DPS) → 발리: 버스·택시·그랩 요금과 막차 정리 | AirToCity",
+      "description": "발리공항 (DPS) → 발리: 가장 싼 길과 쉬운 길의 요금, 소요시간, 막차, 심야 이동 방법을 2개 지역별로 한눈에 비교하세요.",
+      "h1": "발리공항 (DPS) → 발리 이동 가이드"
+    },
+    "ja": {
+      "pageTitle": "バリ空港 (DPS) → バリ: バス・タクシー・配車アプリ料金と終電まとめ | AirToCity",
+      "description": "バリ空港 (DPS) → バリ: 最安ルートと楽なルートの料金・所要時間・終電・深夜の移動手段を2エリア別に比較。",
+      "h1": "バリ空港 (DPS) → バリ アクセスガイド"
+    }
+  },
+  "FCO": {
+    "en": {
+      "pageTitle": "Rome Fiumicino Airport (FCO) to Rome: Train, Bus & Taxi Cost, Last Train | AirToCity",
+      "description": "Rome Fiumicino Airport (FCO) to Rome: compare fares, travel times, last departures and late-night options for 1 areas — cheapest vs easiest route in one tap.",
+      "h1": "Rome Fiumicino Airport (FCO) → Rome Transfer Guide"
+    },
+    "ko": {
+      "pageTitle": "로마 피우미치노공항 (FCO) → 로마: 전철·버스·택시 요금과 막차 정리 | AirToCity",
+      "description": "로마 피우미치노공항 (FCO) → 로마: 가장 싼 길과 쉬운 길의 요금, 소요시간, 막차, 심야 이동 방법을 1개 지역별로 한눈에 비교하세요.",
+      "h1": "로마 피우미치노공항 (FCO) → 로마 이동 가이드"
+    },
+    "ja": {
+      "pageTitle": "ローマ・フィウミチーノ空港 (FCO) → ローマ: 電車・バス・タクシー料金と終電まとめ | AirToCity",
+      "description": "ローマ・フィウミチーノ空港 (FCO) → ローマ: 最安ルートと楽なルートの料金・所要時間・終電・深夜の移動手段を1エリア別に比較。",
+      "h1": "ローマ・フィウミチーノ空港 (FCO) → ローマ アクセスガイド"
+    }
+  },
+  "BCN": {
+    "en": {
+      "pageTitle": "Barcelona Airport (BCN) to Barcelona: Train, Bus & Taxi Cost, Last Train | AirToCity",
+      "description": "Barcelona Airport (BCN) to Barcelona: compare fares, travel times, last departures and late-night options for 1 areas — cheapest vs easiest route in one tap.",
+      "h1": "Barcelona Airport (BCN) → Barcelona Transfer Guide"
+    },
+    "ko": {
+      "pageTitle": "바르셀로나공항 (BCN) → 바르셀로나: 전철·버스·택시 요금과 막차 정리 | AirToCity",
+      "description": "바르셀로나공항 (BCN) → 바르셀로나: 가장 싼 길과 쉬운 길의 요금, 소요시간, 막차, 심야 이동 방법을 1개 지역별로 한눈에 비교하세요.",
+      "h1": "바르셀로나공항 (BCN) → 바르셀로나 이동 가이드"
+    },
+    "ja": {
+      "pageTitle": "バルセロナ空港 (BCN) → バルセロナ: 電車・バス・タクシー料金と終電まとめ | AirToCity",
+      "description": "バルセロナ空港 (BCN) → バルセロナ: 最安ルートと楽なルートの料金・所要時間・終電・深夜の移動手段を1エリア別に比較。",
+      "h1": "バルセロナ空港 (BCN) → バルセロナ アクセスガイド"
+    }
+  },
+  "JFK": {
+    "en": {
+      "pageTitle": "John F. Kennedy Airport (JFK) to New York: Train, Bus & Taxi Cost, Last Train | AirToCity",
+      "description": "John F. Kennedy Airport (JFK) to New York: compare fares, travel times, last departures and late-night options for 1 areas — cheapest vs easiest route in one tap.",
+      "h1": "John F. Kennedy Airport (JFK) → New York Transfer Guide"
+    },
+    "ko": {
+      "pageTitle": "JFK공항 (JFK) → 뉴욕: 전철·버스·택시 요금과 막차 정리 | AirToCity",
+      "description": "JFK공항 (JFK) → 뉴욕: 가장 싼 길과 쉬운 길의 요금, 소요시간, 막차, 심야 이동 방법을 1개 지역별로 한눈에 비교하세요.",
+      "h1": "JFK공항 (JFK) → 뉴욕 이동 가이드"
+    },
+    "ja": {
+      "pageTitle": "JFK空港 (JFK) → ニューヨーク: 電車・バス・タクシー料金と終電まとめ | AirToCity",
+      "description": "JFK空港 (JFK) → ニューヨーク: 最安ルートと楽なルートの料金・所要時間・終電・深夜の移動手段を1エリア別に比較。",
+      "h1": "JFK空港 (JFK) → ニューヨーク アクセスガイド"
+    }
+  },
+  "LAX": {
+    "en": {
+      "pageTitle": "Los Angeles Airport (LAX) to Los Angeles: Bus, Taxi & Rideshare Cost, Last Bus | AirToCity",
+      "description": "Los Angeles Airport (LAX) to Los Angeles: compare fares, travel times, last departures and late-night options for 2 areas — cheapest vs easiest route in one tap.",
+      "h1": "Los Angeles Airport (LAX) → Los Angeles Transfer Guide"
+    },
+    "ko": {
+      "pageTitle": "로스앤젤레스공항 (LAX) → 로스앤젤레스: 버스·택시·그랩 요금과 막차 정리 | AirToCity",
+      "description": "로스앤젤레스공항 (LAX) → 로스앤젤레스: 가장 싼 길과 쉬운 길의 요금, 소요시간, 막차, 심야 이동 방법을 2개 지역별로 한눈에 비교하세요.",
+      "h1": "로스앤젤레스공항 (LAX) → 로스앤젤레스 이동 가이드"
+    },
+    "ja": {
+      "pageTitle": "ロサンゼルス空港 (LAX) → ロサンゼルス: バス・タクシー・配車アプリ料金と終電まとめ | AirToCity",
+      "description": "ロサンゼルス空港 (LAX) → ロサンゼルス: 最安ルートと楽なルートの料金・所要時間・終電・深夜の移動手段を2エリア別に比較。",
+      "h1": "ロサンゼルス空港 (LAX) → ロサンゼルス アクセスガイド"
+    }
+  },
+  "YVR": {
+    "en": {
+      "pageTitle": "Vancouver Airport (YVR) to Vancouver: Train, Bus & Taxi Cost, Last Train | AirToCity",
+      "description": "Vancouver Airport (YVR) to Vancouver: compare fares, travel times, last departures and late-night options for 1 areas — cheapest vs easiest route in one tap.",
+      "h1": "Vancouver Airport (YVR) → Vancouver Transfer Guide"
+    },
+    "ko": {
+      "pageTitle": "밴쿠버공항 (YVR) → 밴쿠버: 전철·버스·택시 요금과 막차 정리 | AirToCity",
+      "description": "밴쿠버공항 (YVR) → 밴쿠버: 가장 싼 길과 쉬운 길의 요금, 소요시간, 막차, 심야 이동 방법을 1개 지역별로 한눈에 비교하세요.",
+      "h1": "밴쿠버공항 (YVR) → 밴쿠버 이동 가이드"
+    },
+    "ja": {
+      "pageTitle": "バンクーバー空港 (YVR) → バンクーバー: 電車・バス・タクシー料金と終電まとめ | AirToCity",
+      "description": "バンクーバー空港 (YVR) → バンクーバー: 最安ルートと楽なルートの料金・所要時間・終電・深夜の移動手段を1エリア別に比較。",
+      "h1": "バンクーバー空港 (YVR) → バンクーバー アクセスガイド"
+    }
+  }
+};
+/* SEO_META_END */
 
 const REGIONS = {
   east_asia: { label: "East Asia", airports: ["ICN", "GMP", "NRT", "HND", "KIX", "FUK", "TPE"] },
@@ -7707,6 +8177,36 @@ async function openHotelDirections() {
 }
 
 const params = new URLSearchParams(window.location.search);
+
+/* ---- Per-airport SEO metadata (generated by scripts/generate_seo_pages.py) ---- */
+function seoMetaFor(apCode, lang) {
+  const m = (typeof SEO_META !== "undefined" && SEO_META[apCode]) || null;
+  if (!m) return null;
+  return m[lang] || m.en || null;
+}
+function updateSeoMeta() {
+  const lang = LANGS.includes(state.lang) ? state.lang : "en";
+  const m = seoMetaFor(state.airport, lang);
+  if (!m) {
+    document.title = t("pageTitle");
+    return;
+  }
+  const title = m.pageTitle;
+  const desc = m.description;
+  document.title = title;
+  const setContent = (sel, val) => {
+    const el = document.querySelector(sel);
+    if (el) el.setAttribute("content", val);
+  };
+  setContent('meta[name="description"]', desc);
+  setContent('meta[property="og:title"]', title);
+  setContent('meta[property="og:description"]', desc);
+  setContent('meta[name="twitter:title"]', title);
+  setContent('meta[name="twitter:description"]', desc);
+  const h1 = document.getElementById("appH1");
+  if (h1 && window.__ATC_BOOT) h1.textContent = m.h1;
+}
+
 const TABS = ["city", "return", "luggage", "pre"];
 const validTab = t => (TABS.includes(t) ? t : "city");
 const BAG_SIZES = ["carry", "mid", "large"];
@@ -7737,10 +8237,15 @@ const toggleMode = (f, mode) => {
 const legacyBag = params.get("bag") || sessionStorage.getItem("bg") || "";
 // Selector starts expanded on first load; only stays collapsed if the user explicitly collapsed it in this session.
 let selectorOpen = (function () { try { return sessionStorage.getItem("selClosed") !== "1"; } catch (e) { return true; } })();
+// Airport landing pages (/icn/, /nrt/, ...) boot with their own airport & region, overriding any stored session airport.
+const BOOT = (window.__ATC_BOOT && DATA[window.__ATC_BOOT.airport]) ? window.__ATC_BOOT : null;
+const BOOT_REGION = BOOT ? (Object.keys(REGIONS).find(rk => REGIONS[rk].airports.includes(BOOT.airport)) || "east_asia") : null;
+const queryAp = params.get("ap") || params.get("airport");
+const queryZn = params.get("zn");
 let state = {
-  region: params.get("rg") || sessionStorage.getItem("rg") || "east_asia",
-  airport: params.get("ap") || sessionStorage.getItem("ap") || "ICN",
-  zone: params.get("zn") || sessionStorage.getItem("zn") || "hongdae",
+  region: (BOOT && !queryAp ? BOOT_REGION : null) || params.get("rg") || sessionStorage.getItem("rg") || BOOT_REGION || "east_asia",
+  airport: (queryAp && DATA[queryAp]) ? queryAp : (BOOT ? BOOT.airport : (sessionStorage.getItem("ap") || "ICN")),
+  zone: queryZn || (BOOT && !queryAp ? Object.keys(DATA[BOOT.airport].zones)[0] : (sessionStorage.getItem("zn") || (BOOT ? Object.keys(DATA[BOOT.airport].zones)[0] : "hongdae"))),
   pax: Number(params.get("pax") || sessionStorage.getItem("px") || 1),
   bagSize: validBagSize(params.get("bs") || sessionStorage.getItem("bs") || (legacyBag === "heavy" ? "large" : "carry")),
   bagCount: validBagCount(params.get("bc") || sessionStorage.getItem("bc") || 1),
@@ -8430,7 +8935,7 @@ function render() {
   sessionStorage.setItem("mode", state.filter);
 
   document.documentElement.lang = state.lang;
-  document.title = t("pageTitle");
+  updateSeoMeta();
   applyStaticI18n();
   updatePrefsUI();
 

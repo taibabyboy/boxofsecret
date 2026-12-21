@@ -2,86 +2,107 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://airtocity.com/</loc>
+    <lastmod>2026-12-21</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://airtocity.com/?ap=ICN</loc>
+    <loc>https://airtocity.com/icn/</loc>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://airtocity.com/?ap=GMP</loc>
+    <loc>https://airtocity.com/gmp/</loc>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://airtocity.com/?ap=NRT</loc>
+    <loc>https://airtocity.com/nrt/</loc>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://airtocity.com/?ap=HND</loc>
+    <loc>https://airtocity.com/hnd/</loc>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://airtocity.com/?ap=KIX</loc>
+    <loc>https://airtocity.com/kix/</loc>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://airtocity.com/?ap=FUK</loc>
+    <loc>https://airtocity.com/fuk/</loc>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://airtocity.com/?ap=TPE</loc>
+    <loc>https://airtocity.com/mel/</loc>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://airtocity.com/?ap=BKK</loc>
+    <loc>https://airtocity.com/syd/</loc>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://airtocity.com/?ap=SIN</loc>
+    <loc>https://airtocity.com/tpe/</loc>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://airtocity.com/?ap=DAD</loc>
+    <loc>https://airtocity.com/bkk/</loc>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://airtocity.com/?ap=DPS</loc>
+    <loc>https://airtocity.com/sin/</loc>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://airtocity.com/?ap=MEL</loc>
+    <loc>https://airtocity.com/lhr/</loc>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://airtocity.com/?ap=SYD</loc>
+    <loc>https://airtocity.com/cdg/</loc>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://airtocity.com/?ap=LHR</loc>
+    <loc>https://airtocity.com/dad/</loc>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://airtocity.com/?ap=CDG</loc>
+    <loc>https://airtocity.com/dps/</loc>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://airtocity.com/?ap=FCO</loc>
+    <loc>https://airtocity.com/fco/</loc>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://airtocity.com/?ap=BCN</loc>
+    <loc>https://airtocity.com/bcn/</loc>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://airtocity.com/?ap=JFK</loc>
+    <loc>https://airtocity.com/jfk/</loc>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://airtocity.com/?ap=LAX</loc>
+    <loc>https://airtocity.com/lax/</loc>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://airtocity.com/?ap=YVR</loc>
+    <loc>https://airtocity.com/yvr/</loc>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>
