@@ -1808,6 +1808,8 @@ const I18N = {
     dom: "Dom (1.5h)",
     addCalendar: "Add Departure Alert to Calendar (.ics)",
     luggageStorage: "Luggage Storage & Delivery",
+    bounceCta: "Find Bounce luggage storage nearby",
+    bounceNote: "Book luggage storage near your hotel or station · partner link",
     transitCard: "Transit Card & Tickets",
     preArrival: "Pre-Arrival Check & Instant eSIM",
     esimNote: "Book on Klook before you fly and activate on arrival · partner link",
@@ -1981,6 +1983,8 @@ const I18N = {
     dom: "국내선 (1.5시간)",
     addCalendar: "캘린더에 출발 알림 추가 (.ics)",
     luggageStorage: "짐 보관·배송",
+    bounceCta: "Bounce 짐 보관소 찾기",
+    bounceNote: "호텔·역 근처 짐 보관 예약 · 제휴 링크",
     transitCard: "교통카드·승차권",
     preArrival: "입국 전 확인·eSIM 바로 받기",
     esimNote: "출국 전 클룩에서 예약하고 도착 후 바로 개통 · 파트너 링크",
@@ -2154,6 +2158,8 @@ const I18N = {
     dom: "国内線（1.5時間）",
     addCalendar: "カレンダーに出発アラームを追加（.ics）",
     luggageStorage: "荷物預かり・配送",
+    bounceCta: "Bounceの荷物預かりを探す",
+    bounceNote: "ホテル・駅近くの荷物預かりを予約 · パートナーリンク",
     transitCard: "交通ICカード・チケット",
     preArrival: "入国前チェック・eSIM即時購入",
     esimNote: "搭乗前にKlookで予約し、到着後すぐ開通・パートナーリンク",
@@ -7973,6 +7979,9 @@ const LOCAL_APP_LINKS = {
 /* ---- Klook official booking links (partner id aid=149336) ---- */
 const KLOOK_AID = "149336";
 const KLOOK_KTX_URL = "https://www.klook.com/korea-rail/?aid=149336";
+
+/* ---- Bounce luggage storage affiliate link (partner code AIRPORTTOCITY3929020) ---- */
+const BOUNCE_AFFILIATE_URL = "https://go.bounce.com/AIRPORTTOCITY3929020";
 const KLOOK_QUERIES = {
   "ICN": {
     "hongdae": {
@@ -8608,6 +8617,8 @@ function render() {
   document.getElementById("luggageCard").innerHTML = `
     <p class="section-label">${t("luggageStorage")}</p>
     <p style="margin:0;font-size:14px;line-height:1.55;">${convertProse(luggageText)}</p>
+    <a class="cta-btn" href="${BOUNCE_AFFILIATE_URL}" target="_blank" rel="noopener sponsored">${t("bounceCta")}</a>
+    <p class="cta-note">${t("bounceNote")}</p>
   `;
 
   const isKr = isKoreaAirport(state.airport);
