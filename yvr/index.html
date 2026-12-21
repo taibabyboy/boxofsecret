@@ -428,6 +428,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    appearance: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
     text-decoration: none;
     background: var(--fill);
     color: var(--text);
@@ -2308,6 +2312,8 @@ const I18N = {
     shareSummary: (ap, zone, pax, cheapName, cheapFare, easyName, easyFare) => `[${ap} → ${zone} (${pax} pax)] Cheapest: ${cheapName} (${cheapFare}) · Easiest: ${easyName} (${easyFare})`,
     openRide: (name) => `Open ${name}`,
     howToRide: (n) => `How to ride (${n} steps)`,
+    cheapPassCta: "💳 Transit card & pass",
+    cheapEsimCta: "📡 Get eSIM",
     mapTitle: "Map & Directions",
     mapDistKm: (km) => `≈ ${km} km away`,
     mmPill: (km, time) => `≈ ${km} km · ${time}`,
@@ -2490,6 +2496,8 @@ const I18N = {
     shareSummary: (ap, zone, pax, cheapName, cheapFare, easyName, easyFare) => `[${ap} → ${zone} (${pax}명)] 최저가: ${cheapName} (${cheapFare}) · 가장 쉬움: ${easyName} (${easyFare})`,
     openRide: (name) => `${name} 열기`,
     howToRide: (n) => `타는 법 자세히 (${n}단계)`,
+    cheapPassCta: "💳 교통카드 · 패스",
+    cheapEsimCta: "📡 eSIM 준비",
     mapTitle: "지도 · 길찾기",
     mapDistKm: (km) => `약 ${km} km`,
     mmPill: (km, time) => `약 ${km} km · ${time}`,
@@ -2672,6 +2680,8 @@ const I18N = {
     shareSummary: (ap, zone, pax, cheapName, cheapFare, easyName, easyFare) => `[${ap} → ${zone}（${pax}人）] 最安: ${cheapName} (${cheapFare}) · 一番楽: ${easyName} (${easyFare})`,
     openRide: (name) => `${name}を開く`,
     howToRide: (n) => `乗り方・行き方 (${n}ステップ)`,
+    cheapPassCta: "💳 交通IC・パス",
+    cheapEsimCta: "📡 eSIMを準備",
     mapTitle: "地図・ルート検索",
     mapDistKm: (km) => `約${km}km`,
     mmPill: (km, time) => `約${km}km・${time}`,
@@ -2813,7 +2823,7 @@ function routeGuideHtml(apCode, zoneKey, kind) {
         <span class="howto-title"><span aria-hidden="true">📍</span> ${t("howToRide", steps.length)}</span>
         <span class="howto-chev" aria-hidden="true">▾</span>
       </button>
-      <div class="howto-panel" id="${panelId}" aria-hidden="${open ? "false" : "true"}">
+      <div class="howto-panel" id="${panelId}" aria-hidden="${open ? "false" : "true"}"${open ? "" : " inert"}>
         <div class="howto-inner">
           <ol class="howto-steps">
             ${steps.map((s, i) => `<li><span class="step-num" aria-hidden="true">${i + 1}</span><div class="step-txt"><strong>${labels[i] || ""}</strong><span>${s}</span></div></li>`).join("")}
@@ -2831,7 +2841,11 @@ function toggleHowto(btn) {
   const panel = wrap.querySelector(".howto-panel");
   wrap.classList.toggle("open", open);
   btn.setAttribute("aria-expanded", open ? "true" : "false");
-  if (panel) panel.setAttribute("aria-hidden", open ? "false" : "true");
+  if (panel) {
+    panel.setAttribute("aria-hidden", open ? "false" : "true");
+    if (open) panel.removeAttribute("inert");
+    else panel.setAttribute("inert", "");
+  }
   if (key) {
     if (open) openGuides.add(key);
     else openGuides.delete(key);
@@ -9149,6 +9163,10 @@ function render() {
       </div>
       <p class="tip-text">${z.cheap.tip}</p>
       ${routeGuideHtml(state.airport, state.zone, "cheap")}
+      <div class="btn-row">
+        <button class="btn-link" type="button" onclick="setTab('luggage')">${t("cheapPassCta")}</button>
+        <button class="btn-link" type="button" onclick="setTab('pre')">${t("cheapEsimCta")}</button>
+      </div>
     </div>
 
     <div class="card route-card" data-mode="${secondModes.join(",")}">
