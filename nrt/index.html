@@ -1021,11 +1021,11 @@
     <button class="tab-btn" data-tab="city" role="tab" id="tab-city" aria-controls="panel-city" type="button">
       <span class="tab-ico" aria-hidden="true">🚕</span><span class="tab-txt" data-i18n="tabCity">Get to City</span>
     </button>
-    <button class="tab-btn" data-tab="return" role="tab" id="tab-return" aria-controls="panel-return" type="button">
-      <span class="tab-ico" aria-hidden="true">⏰</span><span class="tab-txt" data-i18n="tabReturn">Airport Return</span>
-    </button>
     <button class="tab-btn" data-tab="luggage" role="tab" id="tab-luggage" aria-controls="panel-luggage" type="button">
       <span class="tab-ico" aria-hidden="true">🧳</span><span class="tab-txt" data-i18n="tabLuggage">Luggage &amp; Pass</span>
+    </button>
+    <button class="tab-btn" data-tab="return" role="tab" id="tab-return" aria-controls="panel-return" type="button">
+      <span class="tab-ico" aria-hidden="true">⏰</span><span class="tab-txt" data-i18n="tabReturn">Airport Return</span>
     </button>
     <button class="tab-btn" data-tab="pre" role="tab" id="tab-pre" aria-controls="panel-pre" type="button" title="Pre-Arrival &amp; Info">
       <span class="tab-ico" aria-hidden="true">📲</span><span class="tab-txt" data-i18n="tabPre">Pre-Arrival</span>
@@ -8276,7 +8276,7 @@ function updateSeoMeta() {
   if (h1 && window.__ATC_BOOT) h1.textContent = m.h1;
 }
 
-const TABS = ["city", "return", "luggage", "pre"];
+const TABS = ["city", "luggage", "return", "pre"];
 const validTab = t => (TABS.includes(t) ? t : "city");
 const BAG_SIZES = ["carry", "mid", "large"];
 const validBagSize = v => (BAG_SIZES.includes(v) ? v : "carry");
