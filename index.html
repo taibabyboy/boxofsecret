@@ -1759,6 +1759,10 @@ const I18N = {
     doorToDoor: "Door-to-door",
     bookTicket: "Book on Klook",
     rideNote: "Local ride app link · Klook official booking · partner link",
+    pickupTitle: "Fixed-Price Airport Pickup",
+    pickupText: "Pre-book a private car with an English-speaking driver who waits at arrivals with a name sign — flight tracked, fixed price, up to 60 min free wait.",
+    pickupCta: "Book airport pickup · Welcome Pickups",
+    pickupNote: "Welcome Pickups airport transfer · partner link",
     showDriver: "Show Driver / Station Staff",
     shareRoute: "Share Route",
     holdToCopy: "Press & hold to copy & send:",
@@ -1934,6 +1938,10 @@ const I18N = {
     doorToDoor: "문전까지",
     bookTicket: "클룩에서 예매",
     rideNote: "현지 호출 앱 링크 · 클룩 공식 예매 · 파트너 링크",
+    pickupTitle: "정액 공항 픽업",
+    pickupText: "도착장에서 이름 팻말을 들고 기다리는 영어 가능 드라이버의 유료 공항 픽업 — 항공편 실시간 추적, 정액 요금, 최대 60분 무료 대기.",
+    pickupCta: "Welcome Pickups로 공항 픽업 예약",
+    pickupNote: "Welcome Pickups 공항 픽업 · 제휴 링크",
     showDriver: "기사님·역무원에게 보여주세요",
     shareRoute: "경로 공유",
     holdToCopy: "길게 눌러 복사·전송:",
@@ -2109,6 +2117,10 @@ const I18N = {
     doorToDoor: "ドアツードア",
     bookTicket: "Klookで予約",
     rideNote: "現地配車アプリへのリンク・Klook公式予約・パートナーリンク",
+    pickupTitle: "定額空港送迎",
+    pickupText: "到着ロビーでネームサインを持って待つ英語対応ドライバーの空港送迎 — フライト追跡、定額料金、最大60分の無料待機。",
+    pickupCta: "Welcome Pickupsで空港送迎を予約",
+    pickupNote: "Welcome Pickups 空港送迎 · パートナーリンク",
     showDriver: "運転手・駅員に見せてください",
     shareRoute: "ルート共有",
     holdToCopy: "長押ししてコピー・送信:",
@@ -7983,6 +7995,9 @@ const KLOOK_KTX_URL = "https://www.klook.com/korea-rail/?aid=149336";
 
 /* ---- Bounce luggage storage affiliate link (partner code AIRPORTTOCITY3929020) ---- */
 const BOUNCE_AFFILIATE_URL = "https://go.bounce.com/AIRPORTTOCITY3929020";
+
+/* ---- Welcome Pickups affiliate link via Travelpayouts (account 826515) ---- */
+const WELCOME_PICKUPS_URL = "https://tpm.li/6TMrKnkP";
 const KLOOK_QUERIES = {
   "ICN": {
     "hongdae": {
@@ -8597,6 +8612,12 @@ function render() {
       <a class="cta-btn" href="${klookUrlAttr}" target="_blank" rel="noopener sponsored">${t("bookTicket")}</a>`}
     </div>
     ${taxiCardHtml}
+    <div class="card" id="pickupCard">
+      <p class="section-label">${t("pickupTitle")}</p>
+      <p style="margin:0;font-size:14px;line-height:1.55;">${convertProse(t("pickupText"))}</p>
+      <a class="cta-btn" href="${WELCOME_PICKUPS_URL}" target="_blank" rel="noopener sponsored">${t("pickupCta")}</a>
+      <p class="cta-note">${t("pickupNote")}</p>
+    </div>
   `;
 
   applyRouteFilter();
