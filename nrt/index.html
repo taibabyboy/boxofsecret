@@ -427,6 +427,15 @@
     text-decoration: none;
   }
   .cta-btn:active { transform: scale(.97); }
+  .esim-lead {
+    margin: 12px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .esim-row { margin-top: 8px; }
+  .esim-row .cta-btn, .esim-row .btn-link { margin-top: 0; }
+  .esim-klook { margin-top: 8px; font-size: 13px; min-height: 42px; }
   .cta-note {
     margin: 8px 0 0;
     font-size: 12px;
@@ -2300,7 +2309,10 @@ const I18N = {
     bounceNote: "Book luggage storage near your hotel or station · partner link",
     transitCard: "Transit Card & Tickets",
     preArrival: "Pre-Arrival Check & Instant eSIM",
-    esimNote: "Book on Klook before you fly and activate on arrival · partner link",
+    esimLead: "eSIM · stay online from the moment you land",
+    airaloEsimCta: "Airalo eSIM",
+    yesimEsimCta: "Yesim eSIM",
+    esimNote: "Partner links · Airalo, Yesim & Klook — no extra cost to you",
     somethingChanged: "Something Changed?",
     reportBtn: "Report Outdated Price / Time",
     reportNote: "When deployed on the web, this button links directly to your Google Form so travelers report fare/last-train changes for free.",
@@ -2479,7 +2491,10 @@ const I18N = {
     bounceNote: "호텔·역 근처 짐 보관 예약 · 제휴 링크",
     transitCard: "교통카드·승차권",
     preArrival: "입국 전 확인·eSIM 바로 받기",
-    esimNote: "출국 전 클룩에서 예약하고 도착 후 바로 개통 · 파트너 링크",
+    esimLead: "eSIM · 입국 즉시 데이터 개통",
+    airaloEsimCta: "Airalo eSIM",
+    yesimEsimCta: "Yesim eSIM",
+    esimNote: "파트너 링크 · Airalo·Yesim·Klook — 추가 비용 없음",
     somethingChanged: "정보가 바뀌었나요?",
     reportBtn: "오래된 요금·시간 제보",
     reportNote: "웹에 배포되면 이 버튼이 Google Form으로 바로 연결되어 여행자들이 요금·막차 변경 정보를 무료로 제보합니다.",
@@ -2658,7 +2673,10 @@ const I18N = {
     bounceNote: "ホテル・駅近くの荷物預かりを予約 · パートナーリンク",
     transitCard: "交通ICカード・チケット",
     preArrival: "入国前チェック・eSIM即時購入",
-    esimNote: "搭乗前にKlookで予約し、到着後すぐ開通・パートナーリンク",
+    esimLead: "eSIM・到着後すぐにデータ開通",
+    airaloEsimCta: "Airalo eSIM",
+    yesimEsimCta: "Yesim eSIM",
+    esimNote: "パートナーリンク・Airalo / Yesim / Klook — 追加費用なし",
     somethingChanged: "情報が変わった？",
     reportBtn: "古い料金・時刻を報告",
     reportNote: "Webに公開されると、このボタンはGoogle Formに直接つながり、旅行者が運賃・終電の変更を無料で報告できます。",
@@ -8572,6 +8590,10 @@ const BOUNCE_AFFILIATE_URL = "https://go.bounce.com/AIRPORTTOCITY3929020";
 
 /* ---- Welcome Pickups affiliate link via Travelpayouts (account 826515) ---- */
 const WELCOME_PICKUPS_URL = "https://tpm.li/6TMrKnkP";
+
+/* ---- eSIM affiliate links via Travelpayouts (account 826515): Airalo 12% / Yesim 18% ---- */
+const AIRALO_AFFILIATE_URL = "https://airalo.tpm.li/ZsKLTStN";
+const YESIM_AFFILIATE_URL = "https://yesim.tpm.li/JzFIqlAO";
 const KLOOK_QUERIES = {
   "ICN": {
     "hongdae": {
@@ -9356,7 +9378,12 @@ function render() {
   document.getElementById("entryCard").innerHTML = `
     <p class="section-label">${t("preArrival")}</p>
     <p style="margin:0;font-size:14px;line-height:1.5;">${convertProse(ec.line)}</p>
-    <a class="cta-btn" href="${attrUrl(klookEsimUrl(state.airport))}" target="_blank" rel="noopener sponsored">${ec.esim}</a>
+    <p class="esim-lead">${t("esimLead")}</p>
+    <div class="btn-row esim-row">
+      <a class="cta-btn" href="${AIRALO_AFFILIATE_URL}" target="_blank" rel="noopener sponsored">${t("airaloEsimCta")}</a>
+      <a class="btn-link" href="${YESIM_AFFILIATE_URL}" target="_blank" rel="noopener sponsored">${t("yesimEsimCta")}</a>
+    </div>
+    <a class="btn-link esim-klook" href="${attrUrl(klookEsimUrl(state.airport))}" target="_blank" rel="noopener sponsored">${ec.esim}</a>
     <p class="cta-note">${t("esimNote")}</p>
   `;
 
