@@ -34,3 +34,7 @@ Open `index.html` in a browser, or serve the folder:
 ```bash
 python3 -m http.server 8000
 ```
+
+## Seoul K-Beauty guide (`/kbeauty/`)
+
+A standalone K-beauty affiliate guide and matcher at `kbeauty/index.html` (served at `https://airtocity.com/kbeauty/`): a 1-minute matcher (goal / area / budget), a verified directory of Klook Seoul experiences across personal color, head spa, K-pop hair & makeup and skin clinics in Myeongdong, Hongdae and Gangnam, survival tips and FAQ in EN/KO/JA. All Klook links carry `aid=149336`. The page is static (no build step); `sitemap.xml` includes `/kbeauty/`.

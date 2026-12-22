@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://airtocity.com"
 LASTMOD = "2026-12-21"
+KBEATY_LASTMOD = "2026-12-22"
 BRAND = "AirToCity"
 
 # Per-airport SEO names, cities and destination labels (en / ko / ja).
@@ -486,7 +487,13 @@ def build_sitemap(codes: list[str]) -> str:
         f"    <loc>{SITE}/</loc>\n"
         f"    <lastmod>{LASTMOD}</lastmod>\n"
         "    <priority>1.0</priority>\n"
-        "  </url>"
+        "  </url>",
+        # Hand-built K-Beauty guide (kbeauty/index.html), kept alongside the airports.
+        "  <url>\n"
+        f"    <loc>{SITE}/kbeauty/</loc>\n"
+        f"    <lastmod>{KBEATY_LASTMOD}</lastmod>\n"
+        "    <priority>0.9</priority>\n"
+        "  </url>",
     ]
     for code in codes:
         rows.append(
