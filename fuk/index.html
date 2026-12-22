@@ -707,6 +707,25 @@
     background: var(--key);
     color: var(--on-key);
   }
+  /* 2nd tab: "Travel & Pass" — subtle highlight + dot badge so it stands out without breaking the minimal look */
+  .tab-btn.tab-travel { position: relative; }
+  .tab-btn.tab-travel:not(.active) {
+    background: linear-gradient(180deg, rgb(255 59 129 / .10), rgb(255 105 180 / .04));
+    box-shadow: inset 0 0 0 1px rgb(255 59 129 / .22);
+    color: var(--text);
+  }
+  .tab-btn.tab-travel .tab-badge {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    margin-left: 12px;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #FF3B81;
+    box-shadow: 0 0 0 2px var(--card);
+  }
+  .tab-btn.tab-travel.active .tab-badge { display: none; }
   .tab-panel { display: none; }
   .tab-panel.active {
     display: grid;
@@ -747,6 +766,12 @@
       padding: 0 8px;
     }
     .tab-btn .tab-ico { font-size: 16px; }
+    .tab-btn.tab-travel .tab-badge {
+      top: 6px;
+      left: auto;
+      right: 8px;
+      margin-left: 0;
+    }
   }
 
   /* ---- Luggage size/count, route mode filter, bag advice ---- */
@@ -912,7 +937,44 @@
   .kr-surv-link { appearance: none; border: none; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; padding: 0 12px; border-radius: 999px; background: var(--card); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; line-height: 1.2; }
   .kr-surv-link-main { background: var(--key); color: var(--on-key); }
   .kr-surv-link:active { transform: scale(.97); }
-  /* ---- Korea: Getting Around & Easy Booking (Luggage & Pass tab, ICN/GMP only) ---- */
+  /* ---- K-Beauty discovery: header pill (all pages) + card inside Korea Travel & Passes ---- */
+  .kbeauty-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 10px; min-height: 36px; padding: 0 13px;
+    border-radius: 999px; background: var(--card);
+    box-shadow: inset 0 0 0 1.5px rgb(255 59 129 / .35);
+    color: var(--text); text-decoration: none;
+    font-size: 12.5px; font-weight: 700; line-height: 1.2;
+    max-width: 100%;
+  }
+  .kbeauty-pill:active { transform: scale(.97); }
+  .kbeauty-card {
+    display: flex; align-items: center; gap: 11px;
+    margin: 0 0 10px; padding: 12px 13px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #FFF0F6 0%, #F3EEFF 100%);
+    box-shadow: inset 0 0 0 1.5px rgb(255 59 129 / .35);
+    color: #1A1220; text-decoration: none;
+  }
+  .kbeauty-card:active { transform: scale(.98); }
+  .kbeauty-card-ico { flex: none; font-size: 22px; line-height: 1; }
+  .kbeauty-card-body { flex: 1 1 auto; min-width: 0; }
+  .kbeauty-card-title { display: block; font-size: 13.5px; font-weight: 800; line-height: 1.3; }
+  .kbeauty-card-sub { display: block; margin-top: 2px; font-size: 11.5px; line-height: 1.4; color: #6B5A6B; }
+  .kbeauty-card-arrow { flex: none; font-size: 15px; font-weight: 700; color: #E0246B; }
+  @media (prefers-color-scheme: dark) {
+    .kbeauty-card {
+      background: linear-gradient(135deg, rgb(255 59 129 / .18), rgb(160 110 255 / .16));
+      color: var(--text);
+    }
+    .kbeauty-card-sub { color: var(--quiet); }
+    .kbeauty-card-arrow { color: #FF7AB0; }
+    .tab-btn.tab-travel:not(.active) {
+      background: linear-gradient(180deg, rgb(255 59 129 / .16), rgb(255 105 180 / .07));
+      box-shadow: inset 0 0 0 1px rgb(255 59 129 / .3);
+    }
+  }
+  /* ---- Korea: Getting Around & Easy Booking (Travel & Pass tab, ICN/GMP only) ---- */
   .kr-around-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
   .kr-around-item { background: var(--fill); border-radius: 14px; padding: 12px 13px; min-width: 0; }
   .kr-around-title { margin: 0; font-size: 13.5px; font-weight: 700; line-height: 1.35; }
@@ -970,6 +1032,7 @@
     </div>
     <h1 id="appH1">Fukuoka Airport (FUK) → Hakata &amp; Tenjin Transfer Guide</h1>
     <p data-i18n="sub">Cheapest vs easiest route, last train times, and transit card setup in one tap.</p>
+    <a class="kbeauty-pill" id="kbeautyPill" href="/kbeauty/" data-i18n="kbeautyPill">💄 Seoul K-Beauty 1-Min Matcher · 36 Verified Shops</a>
   </div>
 
   <div class="card" id="selectorCard">
@@ -1018,8 +1081,8 @@
     <button class="tab-btn" data-tab="city" role="tab" id="tab-city" aria-controls="panel-city" type="button">
       <span class="tab-ico" aria-hidden="true">🚕</span><span class="tab-txt" data-i18n="tabCity">Get to City</span>
     </button>
-    <button class="tab-btn" data-tab="luggage" role="tab" id="tab-luggage" aria-controls="panel-luggage" type="button">
-      <span class="tab-ico" aria-hidden="true">🧳</span><span class="tab-txt" data-i18n="tabLuggage">Luggage &amp; Pass</span>
+    <button class="tab-btn tab-travel" data-tab="luggage" role="tab" id="tab-luggage" aria-controls="panel-luggage" type="button">
+      <span class="tab-ico" aria-hidden="true">🎫</span><span class="tab-txt" data-i18n="tabTravel">Travel &amp; Pass</span><span class="tab-badge" aria-hidden="true"></span>
     </button>
     <button class="tab-btn" data-tab="return" role="tab" id="tab-return" aria-controls="panel-return" type="button">
       <span class="tab-ico" aria-hidden="true">⏰</span><span class="tab-txt" data-i18n="tabReturn">Airport Return</span>
@@ -1068,8 +1131,8 @@
   </section>
 
   <section class="tab-panel" id="panel-luggage" data-tab="luggage" role="tabpanel" aria-labelledby="tab-luggage">
-    <div class="card" id="luggageCard"></div>
     <div class="card" id="krAroundCard" hidden></div>
+    <div class="card" id="luggageCard"></div>
     <div class="card" id="cardSetup"></div>
   </section>
 
@@ -2054,8 +2117,8 @@ const REGIONS = {
 };
 
 const RIDE_APPS = {
-  ICN: { label: "Open Kakao T", url: "https://www.kakaocorp.com/page/service/service/KakaoT" },
-  GMP: { label: "Open Kakao T", url: "https://www.kakaocorp.com/page/service/service/KakaoT" },
+  ICN: { label: "Open Kakao T", url: "https://www.kakaomobility.com/kakaot" },
+  GMP: { label: "Open Kakao T", url: "https://www.kakaomobility.com/kakaot" },
   NRT: { label: "Open GO Taxi", url: "https://go.mo-t.com/" },
   HND: { label: "Open GO Taxi", url: "https://go.mo-t.com/" },
   KIX: { label: "Open GO Taxi", url: "https://go.mo-t.com/" },
@@ -2219,8 +2282,9 @@ const I18N = {
     tabAria: "Travel guide sections",
     tabCity: "Get to City",
     tabReturn: "Airport Return",
-    tabLuggage: "Luggage & Pass",
+    tabTravel: "Travel & Pass",
     tabPre: "Pre-Arrival",
+    kbeautyPill: "💄 Seoul K-Beauty 1-Min Matcher · 36 Verified Shops",
     tabPreTitle: "Pre-Arrival & Info",
     cheapest: "Cheapest",
     recommended: "Recommended",
@@ -2321,7 +2385,7 @@ const I18N = {
     shareSummary: (ap, zone, pax, cheapName, cheapFare, easyName, easyFare) => `[${ap} → ${zone} (${pax} pax)] Cheapest: ${cheapName} (${cheapFare}) · Easiest: ${easyName} (${easyFare})`,
     openRide: (name) => `Open ${name}`,
     howToRide: (n) => `How to ride (${n} steps)`,
-    cheapPassCta: "💳 Transit card & pass",
+    cheapPassCta: "🎫 Travel & Pass",
     cheapEsimCta: "📡 Get eSIM",
     mapTitle: "Map & Directions",
     mapDistKm: (km) => `≈ ${km} km away`,
@@ -2403,8 +2467,9 @@ const I18N = {
     tabAria: "여행 가이드 탭",
     tabCity: "시내 이동",
     tabReturn: "공항 출발",
-    tabLuggage: "짐·교통카드",
+    tabTravel: "여행·패스",
     tabPre: "입국·eSIM",
+    kbeautyPill: "💄 서울 K-뷰티 1분 매칭 · 36곳 예약",
     tabPreTitle: "입국 준비·정보",
     cheapest: "최저가",
     recommended: "추천",
@@ -2505,7 +2570,7 @@ const I18N = {
     shareSummary: (ap, zone, pax, cheapName, cheapFare, easyName, easyFare) => `[${ap} → ${zone} (${pax}명)] 최저가: ${cheapName} (${cheapFare}) · 가장 쉬움: ${easyName} (${easyFare})`,
     openRide: (name) => `${name} 열기`,
     howToRide: (n) => `타는 법 자세히 (${n}단계)`,
-    cheapPassCta: "💳 교통카드 · 패스",
+    cheapPassCta: "🎫 여행·패스",
     cheapEsimCta: "📡 eSIM 준비",
     mapTitle: "지도 · 길찾기",
     mapDistKm: (km) => `약 ${km} km`,
@@ -2587,8 +2652,9 @@ const I18N = {
     tabAria: "旅行ガイドのタブ",
     tabCity: "市内アクセス",
     tabReturn: "空港へ戻る",
-    tabLuggage: "荷物・交通IC",
+    tabTravel: "旅行・パス",
     tabPre: "入国・eSIM",
+    kbeautyPill: "💄 ソウルK-ビューティー1分診断・36店予約",
     tabPreTitle: "入国準備・情報",
     cheapest: "最安",
     recommended: "おすすめ",
@@ -2689,7 +2755,7 @@ const I18N = {
     shareSummary: (ap, zone, pax, cheapName, cheapFare, easyName, easyFare) => `[${ap} → ${zone}（${pax}人）] 最安: ${cheapName} (${cheapFare}) · 一番楽: ${easyName} (${easyFare})`,
     openRide: (name) => `${name}を開く`,
     howToRide: (n) => `乗り方・行き方 (${n}ステップ)`,
-    cheapPassCta: "💳 交通IC・パス",
+    cheapPassCta: "🎫 旅行・パス",
     cheapEsimCta: "📡 eSIMを準備",
     mapTitle: "地図・ルート検索",
     mapDistKm: (km) => `約${km}km`,
@@ -7466,10 +7532,12 @@ function krGuideFor() {
   return KR_GUIDE_I18N[state.lang] || KR_GUIDE_I18N.en;
 }
 
-/* ---- Korea-only "Getting Around Korea · Easy Booking" (Luggage & Pass tab, ICN/GMP only) ---- */
+/* ---- Korea-only "Getting Around Korea · Easy Booking" (Travel & Pass tab, ICN/GMP only) ---- */
 const KR_AROUND_I18N = {
   en: {
     title: "Getting Around Korea · Easy Booking",
+    kbeautyTitle: "Seoul K-Beauty 1-Min Matcher & 36 Verified Shops",
+    kbeautySub: "Pick your skin concern → matched to verified facials, head spa, personal color & makeup",
     ktxTitle: "🚄 Beyond Seoul (KTX · Korail Pass)",
     ktxTip: "Foreign cards often fail on Korail's official site — book KTX & Korail Pass on Klook in one click.",
     ktxCta: "KTX & Korail Pass on Klook",
@@ -7486,6 +7554,8 @@ const KR_AROUND_I18N = {
   },
   ko: {
     title: "서울 도착 후 사방팔방 이동 & 예약",
+    kbeautyTitle: "서울 K-뷰티 1분 매칭 · 36곳 예약",
+    kbeautySub: "피부 고민만 고르면 검증된 페이셜·헤드스파·퍼스널컬러·메이크업으로 매칭",
     ktxTitle: "🚄 지방 이동 (KTX · 코레일패스)",
     ktxTip: "해외 카드는 코레일 공식 사이트에서 결제가 자주 막혀요. 클룩에서 KTX·코레일패스를 한 번에 예약하세요.",
     ktxCta: "클룩에서 KTX·코레일패스",
@@ -7502,6 +7572,8 @@ const KR_AROUND_I18N = {
   },
   ja: {
     title: "ソウル到着後の移動＆予約",
+    kbeautyTitle: "ソウルK-ビューティー1分診断・36店予約",
+    kbeautySub: "肌の悩みを選ぶだけ → 実績あるフェイシャル・ヘッドスパ・パーソナルカラー・メイクを提案",
     ktxTitle: "🚄 地方移動（KTX・KORAILパス）",
     ktxTip: "海外カードはKORAIL公式サイトで決済が失敗しがち。KlookならKTX・KORAILパスを1クリックで予約できます。",
     ktxCta: "KlookでKTX・コレールパス",
@@ -8574,7 +8646,7 @@ const LOCAL_APP_LINKS = {
 
 /* ---- Klook official booking links (partner id aid=149336) ---- */
 const KLOOK_AID = "149336";
-const KLOOK_KTX_URL = "https://www.klook.com/korea-rail/?aid=149336";
+const KLOOK_KTX_URL = "https://www.klook.com/activity/2847-korea-rail-pass-seoul/?aid=149336";
 const KLOOK_DISCOVER_SEOUL_PASS_URL = "https://www.klook.com/activity/3819-discover-seoul-pass-seoul/?aid=149336";
 const KLOOK_WOWPASS_URL = "https://www.klook.com/activity/86208-wowpass-card-seoul/?aid=149336";
 const KLOOK_DMZ_URL = "https://www.klook.com/activity/89738-dmz-hero-korea-peace/?aid=149336";
@@ -8584,314 +8656,143 @@ const KLOOK_BUSAN_DAYTRIP_URL = "https://www.klook.com/activity/133341-busan-cit
 /* ---- Bounce luggage storage affiliate link (partner code AIRPORTTOCITY3929020) ---- */
 const BOUNCE_AFFILIATE_URL = "https://go.bounce.com/AIRPORTTOCITY3929020";
 
-/* ---- Welcome Pickups affiliate link via Travelpayouts (account 826515) ---- */
-const WELCOME_PICKUPS_URL = "https://tpm.li/6TMrKnkP";
+/* ---- Welcome Pickups affiliate link via Travelpayouts (account 826515) ----
+   These are the exact tracking params that tpm.li/6TMrKnkP redirects to, applied to each
+   airport/city transfer page so ICN lands on Incheon, NRT on Narita, etc. */
+const WELCOME_PICKUPS_AFF = "aff_track_id=71cae998adca44f9bfd1445ac-826515&utm_source=travelpayouts";
+const WELCOME_PICKUPS_PAGES = {
+  ICN: "https://www.welcomepickups.com/seoul/airport-transfer/",
+  GMP: "https://www.welcomepickups.com/seoul/airport-transfer/",
+  NRT: "https://www.welcomepickups.com/tokyo/narita-airport-transfer/",
+  HND: "https://www.welcomepickups.com/tokyo/airport-transfer/",
+  KIX: "https://www.welcomepickups.com/osaka/airport-transfer/",
+  FUK: "https://www.welcomepickups.com/fukuoka/",
+  TPE: "https://www.welcomepickups.com/taipei/",
+  BKK: "https://www.welcomepickups.com/bangkok/airport-transfer/",
+  SIN: "https://www.welcomepickups.com/singapore/airport-transfer/",
+  DAD: "https://www.welcomepickups.com/da-nang/",
+  DPS: "https://www.welcomepickups.com/bali/airport-transfer/",
+  MEL: "https://www.welcomepickups.com/melbourne/airport-transfer/",
+  SYD: "https://www.welcomepickups.com/sydney/airport-transfer/",
+  LHR: "https://www.welcomepickups.com/london/airport-transfer/",
+  CDG: "https://www.welcomepickups.com/paris/airport-transfer/",
+  FCO: "https://www.welcomepickups.com/rome/airport-transfer/",
+  BCN: "https://www.welcomepickups.com/barcelona/airport-transfer/",
+  JFK: "https://www.welcomepickups.com/new-york/jfk-airport-transfer/",
+  LAX: "https://www.welcomepickups.com/los-angeles/airport-transfer/",
+  YVR: "https://www.welcomepickups.com/vancouver/airport-transfer/"
+};
+function welcomePickupsUrl(apCode) {
+  const page = WELCOME_PICKUPS_PAGES[apCode] || "https://www.welcomepickups.com/";
+  return page + "?" + WELCOME_PICKUPS_AFF;
+}
 
 /* ---- eSIM affiliate links via Travelpayouts (account 826515): Airalo 12% / Yesim 18% ---- */
 const AIRALO_AFFILIATE_URL = "https://airalo.tpm.li/ZsKLTStN";
 const YESIM_AFFILIATE_URL = "https://yesim.tpm.li/JzFIqlAO";
-const KLOOK_QUERIES = {
-  "ICN": {
-    "hongdae": {
-      "en": "Incheon Airport AREX ticket",
-      "ko": "인천공항 공항철도 AREX 티켓",
-      "ja": "仁川空港 AREX チケット"
-    },
-    "myeongdong": {
-      "en": "Incheon Airport AREX Express ticket",
-      "ko": "인천공항 AREX 직통열차 티켓",
-      "ja": "仁川空港 AREX 直通列車 チケット"
-    },
-    "yongsan": {
-      "en": "Incheon Airport limousine bus ticket",
-      "ko": "인천공항 리무진 버스 티켓",
-      "ja": "仁川空港 リムジンバス チケット"
-    },
-    "seongsu": {
-      "en": "Seoul airport limousine bus ticket",
-      "ko": "서울 공항 리무진 버스 티켓",
-      "ja": "ソウル 空港リムジンバス チケット"
-    },
-    "gangnam": {
-      "en": "Incheon Airport Gangnam limousine bus",
-      "ko": "인천공항 강남 리무진 버스",
-      "ja": "仁川空港 江南 リムジンバス"
-    },
-    "bundang": {
-      "en": "Incheon Airport private transfer",
-      "ko": "인천공항 프라이빗 공항 픽업",
-      "ja": "仁川空港 プライベート送迎"
-    },
-    "itaewon": {
-      "en": "Incheon Airport limousine bus ticket",
-      "ko": "인천공항 리무진 버스 티켓",
-      "ja": "仁川空港 リムジンバス チケット"
-    },
-    "dongdaemun": {
-      "en": "Incheon Airport limousine bus ticket",
-      "ko": "인천공항 리무진 버스 티켓",
-      "ja": "仁川空港 リムジンバス チケット"
-    },
-    "jamsil": {
-      "en": "Incheon Airport limousine bus ticket",
-      "ko": "인천공항 리무진 버스 티켓",
-      "ja": "仁川空港 リムジンバス チケット"
-    }
-  },
-  "GMP": {
-    "hongdae": {
-      "en": "Korea eSIM T-money",
-      "ko": "한국 eSIM 티머니",
-      "ja": "韓国 eSIM T-money"
-    },
-    "myeongdong": {
-      "en": "Korea eSIM T-money",
-      "ko": "한국 eSIM 티머니",
-      "ja": "韓国 eSIM T-money"
-    },
-    "yongsan": {
-      "en": "Korea eSIM T-money",
-      "ko": "한국 eSIM 티머니",
-      "ja": "韓国 eSIM T-money"
-    },
-    "seongsu": {
-      "en": "Korea eSIM T-money",
-      "ko": "한국 eSIM 티머니",
-      "ja": "韓国 eSIM T-money"
-    },
-    "gangnam": {
-      "en": "Korea eSIM T-money",
-      "ko": "한국 eSIM 티머니",
-      "ja": "韓国 eSIM T-money"
-    },
-    "bundang": {
-      "en": "Korea eSIM T-money",
-      "ko": "한국 eSIM 티머니",
-      "ja": "韓国 eSIM T-money"
-    },
-    "itaewon": {
-      "en": "Korea eSIM T-money",
-      "ko": "한국 eSIM 티머니",
-      "ja": "韓国 eSIM T-money"
-    },
-    "dongdaemun": {
-      "en": "Korea eSIM T-money",
-      "ko": "한국 eSIM 티머니",
-      "ja": "韓国 eSIM T-money"
-    },
-    "jamsil": {
-      "en": "Lotte World ticket",
-      "ko": "롯데월드 입장권",
-      "ja": "ロッテワールド チケット"
-    }
-  },
-  "NRT": {
-    "shinjuku": {
-      "en": "Keisei Skyliner ticket",
-      "ko": "게이세이 스카이라이너 티켓",
-      "ja": "京成スカイライナー チケット"
-    },
-    "tokyo": {
-      "en": "Narita Express ticket",
-      "ko": "나리타 익스프레스 티켓",
-      "ja": "成田エクスプレス チケット"
-    },
-    "shibuya": {
-      "en": "Keisei Skyliner ticket",
-      "ko": "게이세이 스카이라이너 티켓",
-      "ja": "京成スカイライナー チケット"
-    },
-    "ueno": {
-      "en": "Keisei Skyliner ticket",
-      "ko": "게이세이 스카이라이너 티켓",
-      "ja": "京成スカイライナー チケット"
-    }
-  },
-  "HND": {
-    "shinjuku": {
-      "en": "Haneda Airport limousine bus ticket",
-      "ko": "하네다공항 리무진 버스 티켓",
-      "ja": "羽田空港 リムジンバス チケット"
-    },
-    "tokyo": {
-      "en": "Tokyo Subway Ticket",
-      "ko": "도쿄 지하철 티켓",
-      "ja": "東京メトロ 24時間券"
-    }
-  },
-  "KIX": {
-    "namba": {
-      "en": "Nankai Rapi:t ticket",
-      "ko": "난카이 라피트 티켓",
-      "ja": "南海ラピート チケット"
-    },
-    "umeda": {
-      "en": "JR Haruka ICOCA",
-      "ko": "JR 하루카 ICOCA",
-      "ja": "JR はるか ICOCA"
-    }
-  },
-  "FUK": {
-    "hakata": {
-      "en": "JR Kyushu rail pass",
-      "ko": "JR 큐슈 레일 패스",
-      "ja": "JR九州レールパス"
-    },
-    "tenjin": {
-      "en": "Fukuoka subway pass",
-      "ko": "후쿠오카 지하철 패스",
-      "ja": "福岡 地下鉄 1日乗車券"
-    }
-  },
-  "MEL": {
-    "cbd": {
-      "en": "Melbourne SkyBus ticket",
-      "ko": "멜버른 스카이버스 티켓",
-      "ja": "メルボルン スカイバス チケット"
-    },
-    "stkilda": {
-      "en": "Melbourne SkyBus ticket",
-      "ko": "멜버른 스카이버스 티켓",
-      "ja": "メルボルン スカイバス チケット"
-    }
-  },
-  "SYD": {
-    "cbd": {
-      "en": "Sydney attraction pass",
-      "ko": "시드니 어트랙션 패스",
-      "ja": "シドニー 観光パス"
-    },
-    "bondi": {
-      "en": "Sydney attraction pass",
-      "ko": "시드니 어트랙션 패스",
-      "ja": "シドニー 観光パス"
-    }
-  },
-  "TPE": {
-    "taipei_main": {
-      "en": "Taoyuan Airport MRT EasyCard",
-      "ko": "타오위안 공항 MRT 이지카드",
-      "ja": "桃園空港 MRT 悠遊カード"
-    },
-    "taipei101": {
-      "en": "Taipei MRT pass",
-      "ko": "타이베이 MRT 패스",
-      "ja": "台北 MRT パス"
-    }
-  },
-  "BKK": {
-    "siam": {
-      "en": "Bangkok airport transfer",
-      "ko": "방콕 공항 픽업",
-      "ja": "バンコク 空港送迎"
-    },
-    "khaosan": {
-      "en": "Bangkok airport transfer",
-      "ko": "방콕 공항 픽업",
-      "ja": "バンコク 空港送迎"
-    }
-  },
-  "SIN": {
-    "marina": {
-      "en": "Singapore Tourist Pass",
-      "ko": "싱가포르 관광 패스",
-      "ja": "シンガポール 観光パス"
-    },
-    "orchard": {
-      "en": "Singapore eSIM",
-      "ko": "싱가포르 eSIM",
-      "ja": "シンガポール eSIM"
-    }
-  },
-  "LHR": {
-    "central": {
-      "en": "Heathrow Express ticket",
-      "ko": "히스로 익스프레스 티켓",
-      "ja": "ヒースロー・エクスプレス チケット"
-    },
-    "paddington": {
-      "en": "Heathrow Express ticket",
-      "ko": "히스로 익스프레스 티켓",
-      "ja": "ヒースロー・エクスプレス チケット"
-    }
-  },
-  "CDG": {
-    "central": {
-      "en": "Paris airport transfer",
-      "ko": "파리 공항 픽업",
-      "ja": "パリ 空港送迎"
-    },
-    "leftbank": {
-      "en": "Paris museum pass",
-      "ko": "파리 뮤지엄 패스",
-      "ja": "パリ ミュージアムパス"
-    }
-  },
-  "DAD": {
-    "mykhe": {
-      "en": "Da Nang airport transfer",
-      "ko": "다낭 공항 픽업",
-      "ja": "ダナン 空港送迎"
-    },
-    "hoian": {
-      "en": "Da Nang Hoi An private car",
-      "ko": "다낭 호이안 프라이빗 차량",
-      "ja": "ダナン ホイアン 専用車"
-    }
-  },
-  "DPS": {
-    "canggu": {
-      "en": "Bali airport transfer",
-      "ko": "발리 공항 픽업",
-      "ja": "バリ 空港送迎"
-    },
-    "ubud": {
-      "en": "Bali airport transfer",
-      "ko": "발리 공항 픽업",
-      "ja": "バリ 空港送迎"
-    }
-  },
-  "FCO": {
-    "termini": {
-      "en": "Leonardo Express ticket",
-      "ko": "레오나르도 익스프레스 티켓",
-      "ja": "レオナルド・エクスプレス チケット"
-    }
-  },
-  "BCN": {
-    "catalunya": {
-      "en": "Aerobus Barcelona ticket",
-      "ko": "바르셀로나 에어로버스 티켓",
-      "ja": "バルセロナ エアロバス チケット"
-    }
-  },
-  "JFK": {
-    "manhattan": {
-      "en": "JFK airport transfer",
-      "ko": "JFK 공항 픽업",
-      "ja": "JFK 空港送迎"
-    }
-  },
-  "LAX": {
-    "downtown": {
-      "en": "Los Angeles airport transfer",
-      "ko": "LA 공항 픽업",
-      "ja": "LA 空港送迎"
-    },
-    "hollywood": {
-      "en": "Los Angeles airport transfer",
-      "ko": "LA 공항 픽업",
-      "ja": "LA 空港送迎"
-    }
-  },
-  "YVR": {
-    "downtown": {
-      "en": "Vancouver attraction pass",
-      "ko": "밴쿠버 어트랙션 패스",
-      "ja": "バンクーバー 観光パス"
-    }
-  }
+/* ---- Exact Klook product pages for airport routes (partner id aid=149336) ----
+   Every "Book on Klook" button opens the Klook activity page for that exact product, or
+   Klook's airport-specific transfer booking page when Klook does not sell that train/bus ticket. */
+const KLOOK_AREX_URL = "https://www.klook.com/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=149336";
+const KLOOK_ICN_LIMOUSINE_URL = "https://www.klook.com/activity/121308-incheon-airport-limousine-bus-ticket/?aid=149336";
+const KLOOK_ICN_TAXI_URL = "https://www.klook.com/activity/76596-private-incheon-airport-taxi-transfers-seoul/?aid=149336";
+const KLOOK_NRT_SKYLINER_URL = "https://www.klook.com/activity/1410-skyliner-tokyo/?aid=149336";
+const KLOOK_NRT_NEX_URL = "https://www.klook.com/activity/173165-narita-express-n-ex-round-trip-train-ticket-narita-airport-tokyo/?aid=149336";
+const KLOOK_NRT_LIMOUSINE_URL = "https://www.klook.com/activity/2274-narita-airport-limousine-bus-tokyo/?aid=149336";
+const KLOOK_HND_LIMOUSINE_URL = "https://www.klook.com/activity/150434-haneda-airport-limousine-bus-tokyo/?aid=149336";
+const KLOOK_HND_MONORAIL_URL = "https://www.klook.com/activity/149639-tokyo-monorail-ticket-between-haneda-airport-and-hamamatsucho/?aid=149336";
+const KLOOK_KIX_LIMOUSINE_URL = "https://www.klook.com/activity/18203-kansai-airport-one-way-transfer-osaka/?aid=149336";
+const KLOOK_KIX_RAPIT_URL = "https://www.klook.com/activity/599-kansai-airport-namba-train-ticket-osaka/?aid=149336";
+const KLOOK_KIX_HARUKA_URL = "https://www.klook.com/activity/18400-jr-haruka-airport-express-train-tickets-osaka/?aid=149336";
+const KLOOK_FUK_SUBWAY_URL = "https://www.klook.com/activity/26871-fukuoka-subway-unlimited-pass/?aid=149336";
+const KLOOK_FUK_BUS_URL = "https://www.klook.com/activity/158116-airport-bus-ticket-fukuoka-airport-hakata-station-by-nishitetsu-bus/?aid=149336";
+const KLOOK_MEL_SKYBUS_URL = "https://www.klook.com/activity/11577-airport-transfers-melbourne/?aid=149336";
+const KLOOK_TPE_MRT_URL = "https://www.klook.com/activity/11346-taoyuan-airport-mrt-ticket-taipei/?aid=149336";
+const KLOOK_TPE_BUS_URL = "https://www.klook.com/activity/16786-taoyuan-airport-kuo-kuang-bus-tickets-taipei/?aid=149336";
+const KLOOK_LHR_EXPRESS_URL = "https://www.klook.com/activity/10960-heathrow-express-airport-transfers-london/?aid=149336";
+const KLOOK_FCO_LEONARDO_URL = "https://www.klook.com/activity/138399-leonardo-express-direct-train-from-city-center-to-fiumicino-airport/?aid=149336";
+const KLOOK_BCN_AEROBUS_URL = "https://www.klook.com/activity/18922-shuttle-bus-airport-transfers-barcelona/?aid=149336";
+const KLOOK_DAD_TRANSFER_URL = "https://www.klook.com/activity/231212-da-nang-international-airport-transfer-service/?aid=149336";
+
+/* Klook's airport-specific transfer page (private car / taxi) — used for taxi cards and for
+   easy routes where Klook does not sell the local train/bus ticket. */
+const KLOOK_TRANSFER_SLUGS = {
+  ICN: "icn-incheon-international-airport",
+  GMP: "gmp-gimpo-international-airport",
+  NRT: "nrt-narita-international-airport",
+  HND: "hnd-tokyo-haneda-airport",
+  KIX: "kix-kansai-international-airport",
+  FUK: "fuk-fukuoka-airport",
+  TPE: "tpe-taiwan-taoyuan-international-airport",
+  BKK: "bkk-suvarnabhumi-airport",
+  SIN: "sin-singapore-changi-airport",
+  DAD: "dad-da-nang-international-airport",
+  DPS: "dps-bali-ngurah-rai-airport",
+  MEL: "mel-melbourne-airport",
+  SYD: "syd-sydney-kingsford-smith-airport",
+  LHR: "lhr-london-heathrow-airport",
+  CDG: "cdg-paris-charles-de-gaulle-airport",
+  FCO: "fco-rome-fiumicino-airport",
+  BCN: "bcn-barcelona-el-prat-airport",
+  JFK: "jfk-john-f-kennedy-international-airport",
+  LAX: "lax-los-angeles-international-airport",
+  YVR: "yvr-vancouver-international-airport"
 };
+function klookAirportTransferUrl(apCode) {
+  const slug = KLOOK_TRANSFER_SLUGS[apCode] || "icn-incheon-international-airport";
+  return "https://www.klook.com/airport-transfers/service/" + slug + "/?aid=" + KLOOK_AID;
+}
+
+function klookRouteUrl(apCode, routeName, kind) {
+  const name = String(routeName || "");
+  // Taxi / ride-hail card: exact airport taxi/transfer product — never an eSIM or generic region page.
+  if (kind === "taxi" || /Taxi|Yellow Cab|Uber|Lyft|Grab|Bolt|DiDi|Rideshare/i.test(name)) {
+    if (apCode === "ICN") return KLOOK_ICN_TAXI_URL;
+    if (apCode === "DAD") return KLOOK_DAD_TRANSFER_URL;
+    return klookAirportTransferUrl(apCode);
+  }
+  if (apCode === "ICN") {
+    if (/AREX/i.test(name)) return KLOOK_AREX_URL;
+    return KLOOK_ICN_LIMOUSINE_URL; // Airport Limousine / Gyeonggi airport bus
+  }
+  if (apCode === "GMP") {
+    if (/AREX|Line\s*[59]|호선/i.test(name)) return KLOOK_WOWPASS_URL; // T-money transit card for Seoul subway / AREX
+    return klookAirportTransferUrl("GMP");
+  }
+  if (apCode === "NRT") {
+    if (/N'?EX|Narita Express/i.test(name)) return KLOOK_NRT_NEX_URL;
+    if (/Skyliner|Keisei/i.test(name)) return KLOOK_NRT_SKYLINER_URL;
+    return KLOOK_NRT_LIMOUSINE_URL;
+  }
+  if (apCode === "HND") {
+    if (/Monorail/i.test(name)) return KLOOK_HND_MONORAIL_URL;
+    if (/Limousine/i.test(name)) return KLOOK_HND_LIMOUSINE_URL;
+    return klookAirportTransferUrl("HND"); // Keikyu etc. — no Klook rail ticket, use HND transfer page
+  }
+  if (apCode === "KIX") {
+    if (/Haruka/i.test(name)) return KLOOK_KIX_HARUKA_URL;
+    if (/Rapi:t|Nankai/i.test(name)) return KLOOK_KIX_RAPIT_URL;
+    if (/Limousine|Bus/i.test(name)) return KLOOK_KIX_LIMOUSINE_URL;
+    return klookAirportTransferUrl("KIX");
+  }
+  if (apCode === "FUK") {
+    if (/Subway/i.test(name)) return KLOOK_FUK_SUBWAY_URL;
+    if (/Bus/i.test(name)) return KLOOK_FUK_BUS_URL;
+    return klookAirportTransferUrl("FUK");
+  }
+  if (apCode === "MEL" && /SkyBus/i.test(name)) return KLOOK_MEL_SKYBUS_URL;
+  if (apCode === "TPE") {
+    if (/MRT/i.test(name)) return KLOOK_TPE_MRT_URL;
+    if (/Kuo-Kuang|Bus/i.test(name)) return KLOOK_TPE_BUS_URL;
+    return klookAirportTransferUrl("TPE");
+  }
+  if (apCode === "LHR" && /Heathrow Express/i.test(name)) return KLOOK_LHR_EXPRESS_URL;
+  if (apCode === "FCO" && /Leonardo Express/i.test(name)) return KLOOK_FCO_LEONARDO_URL;
+  if (apCode === "BCN" && /Aerob/i.test(name)) return KLOOK_BCN_AEROBUS_URL;
+  // Public transit routes Klook has no ticket for (Sydney Airport Link, London Elizabeth Line,
+  // Bali private transfer, etc.): Klook's airport-specific transfer page instead of a generic search.
+  return klookAirportTransferUrl(apCode);
+}
 const KLOOK_ESIM_QUERIES = {
   "en": {
     "KR": "Korea eSIM",
@@ -8939,11 +8840,6 @@ const KLOOK_ESIM_QUERIES = {
 const KLOOK_EU_COUNTRIES = { FR: 1, IT: 1, ES: 1 };
 function klookSearchUrl(query) {
   return "https://www.klook.com/search/?query=" + encodeURIComponent(query) + "&aid=" + KLOOK_AID;
-}
-function klookZoneUrl(apCode, zoneKey) {
-  const row = KLOOK_QUERIES[apCode] && KLOOK_QUERIES[apCode][zoneKey];
-  const query = row ? (row[state.lang] || row.en) : (airportLabel(apCode) + " airport transfer");
-  return klookSearchUrl(query);
 }
 function klookEsimUrl(apCode) {
   const cc = AIRPORT_COUNTRY[apCode] || "";
@@ -9125,7 +9021,8 @@ function render() {
 
   const ride = RIDE_APPS[state.airport];
   const rideName = ride.label.replace(/^Open\s+/, "");
-  const klookUrlAttr = attrUrl(klookZoneUrl(state.airport, state.zone));
+  const klookEasyUrlAttr = attrUrl(klookRouteUrl(state.airport, baseZ.easy.name, "easy"));
+  const klookTaxiUrlAttr = attrUrl(klookRouteUrl(state.airport, "taxi", "taxi"));
 
   const taxiCardHtml = !showTaxiCard ? "" : `
     <div class="card route-card" data-mode="taxi">
@@ -9148,7 +9045,7 @@ function render() {
       ${routeGuideHtml(state.airport, state.zone, "taxi")}
       <div class="btn-row">
         <a class="btn-link" href="${ride.url}" target="_blank" rel="noopener">${t("openRide", rideName)}</a>
-        <a class="cta-btn" style="margin-top:0;" href="${klookUrlAttr}" target="_blank" rel="noopener sponsored">${t("bookTicket")}</a>
+        <a class="cta-btn" style="margin-top:0;" href="${klookTaxiUrlAttr}" target="_blank" rel="noopener sponsored">${t("bookTicket")}</a>
       </div>
       <p class="cta-note">${t("rideNote")}</p>
     </div>`;
@@ -9199,16 +9096,16 @@ function render() {
       ${easyIsTaxi ? `
       <div class="btn-row">
         <a class="btn-link" href="${ride.url}" target="_blank" rel="noopener">${t("openRide", rideName)}</a>
-        <a class="cta-btn" style="margin-top:0;" href="${klookUrlAttr}" target="_blank" rel="noopener sponsored">${t("bookTicket")}</a>
+        <a class="cta-btn" style="margin-top:0;" href="${klookEasyUrlAttr}" target="_blank" rel="noopener sponsored">${t("bookTicket")}</a>
       </div>
       <p class="cta-note">${t("rideNote")}</p>` : `
-      <a class="cta-btn" href="${klookUrlAttr}" target="_blank" rel="noopener sponsored">${t("bookTicket")}</a>`}
+      <a class="cta-btn" href="${klookEasyUrlAttr}" target="_blank" rel="noopener sponsored">${t("bookTicket")}</a>`}
     </div>
     ${taxiCardHtml}
     <div class="card" id="pickupCard">
       <p class="section-label">${t("pickupTitle")}</p>
       <p style="margin:0;font-size:14px;line-height:1.55;">${convertProse(t("pickupText"))}</p>
-      <a class="cta-btn" href="${WELCOME_PICKUPS_URL}" target="_blank" rel="noopener sponsored">${t("pickupCta")}</a>
+      <a class="cta-btn" href="${attrUrl(welcomePickupsUrl(state.airport))}" target="_blank" rel="noopener sponsored">${t("pickupCta")}</a>
       <p class="cta-note">${t("pickupNote")}</p>
     </div>
   `;
@@ -9244,6 +9141,14 @@ function render() {
     krAroundCard.hidden = false;
     krAroundCard.innerHTML = `
     <p class="section-label">${ka.title}</p>
+    <a class="kbeauty-card" id="krKbeautyCard" href="/kbeauty/">
+      <span class="kbeauty-card-ico" aria-hidden="true">💄</span>
+      <span class="kbeauty-card-body">
+        <span class="kbeauty-card-title">${ka.kbeautyTitle}</span>
+        <span class="kbeauty-card-sub">${ka.kbeautySub}</span>
+      </span>
+      <span class="kbeauty-card-arrow" aria-hidden="true">→</span>
+    </a>
     <div class="kr-around-list">
       <article class="kr-around-item" data-kr-around="ktx">
         <h3 class="kr-around-title">${ka.ktxTitle}</h3>
