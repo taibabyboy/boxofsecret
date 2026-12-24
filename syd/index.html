@@ -266,6 +266,27 @@
   }
   .tag.green { background: var(--green-bg); color: var(--green); }
   .tag.amber { background: var(--amber-bg); color: var(--amber); }
+  .route-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; min-width: 0; }
+  .share-pill {
+    appearance: none;
+    border: none;
+    background: var(--fill);
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 0 10px;
+    min-height: 30px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    flex: 0 0 auto;
+    transition: transform 120ms ease-out;
+  }
+  .share-pill:active { transform: scale(.96); }
   .fare-big {
     font-size: 28px;
     font-weight: 700;
@@ -1031,6 +1052,7 @@
         <button class="seg" type="button" data-cur="USD">$ USD</button>
         <button class="seg" type="button" data-cur="TWD">NT$ TWD</button>
         <button class="seg" type="button" data-cur="CNY">¥ CNY</button>
+        <button class="seg" type="button" data-cur="HKD">HK$ HKD</button>
       </div>
     </div>
     <h1 id="appH1">Sydney Airport (SYD) → Sydney Transfer Guide</h1>
@@ -2427,17 +2449,17 @@ const AIRPORT_TRANSLATE_LANG = {
 /* ================= Multi-language (EN / KO / JA) & multi-currency ================= */
 const FALLBACK_RATES = {
   USD: 1, KRW: 1342.84, JPY: 161.71, EUR: 0.9356, AUD: 1.5482,
-  TWD: 33.12, CNY: 7.12, THB: 34.21, SGD: 1.302, VND: 26020, IDR: 18434, GBP: 0.7827, CAD: 1.4425
+  TWD: 33.12, CNY: 7.12, HKD: 7.78, THB: 34.21, SGD: 1.302, VND: 26020, IDR: 18434, GBP: 0.7827, CAD: 1.4425
 };
 const RATES = Object.assign({}, FALLBACK_RATES);
 const LANGS = ["en", "ko", "ja", "zh-CN", "zh-TW"];
-const CURS = ["LOCAL", "KRW", "JPY", "EUR", "USD", "TWD", "CNY"];
+const CURS = ["LOCAL", "KRW", "JPY", "EUR", "USD", "TWD", "CNY", "HKD"];
 const CURRENCY_BY_SYMBOL = {
   "₩": "KRW", "¥": "JPY", "A$": "AUD", "NT$": "TWD", "฿": "THB", "S$": "SGD",
   "₫": "VND", "Rp": "IDR", "£": "GBP", "€": "EUR", "$": "USD", "C$": "CAD"
 };
 const CURRENCY_SYMBOL = {
-  KRW: "₩", JPY: "¥", EUR: "€", USD: "$", AUD: "A$", CNY: "¥",
+  KRW: "₩", JPY: "¥", EUR: "€", USD: "$", AUD: "A$", CNY: "¥", HKD: "HK$",
   TWD: "NT$", THB: "฿", SGD: "S$", VND: "₫", IDR: "Rp", GBP: "£", CAD: "C$"
 };
 
@@ -2510,6 +2532,9 @@ const I18N = {
     pickupNote: "Welcome Pickups airport transfer · partner link",
     showDriver: "Show Driver / Station Staff",
     shareRoute: "Share Route",
+    shareLink: "Share",
+    linkCopied: "Link copied ✓",
+    copyFail: "Couldn't copy the link",
     holdToCopy: "Press & hold to copy & send:",
     speakVoice: "🔊 Play Voice",
     stopVoice: "⏹️ Stop",
@@ -2695,6 +2720,9 @@ const I18N = {
     pickupNote: "Welcome Pickups 공항 픽업 · 제휴 링크",
     showDriver: "기사님·역무원에게 보여주세요",
     shareRoute: "경로 공유",
+    shareLink: "공유",
+    linkCopied: "링크가 복사됐어요 ✓",
+    copyFail: "링크를 복사하지 못했어요",
     holdToCopy: "길게 눌러 복사·전송:",
     speakVoice: "🔊 음성 듣기",
     stopVoice: "⏹️ 멈추기",
@@ -2880,6 +2908,9 @@ const I18N = {
     pickupNote: "Welcome Pickups 空港送迎 · パートナーリンク",
     showDriver: "運転手・駅員に見せてください",
     shareRoute: "ルート共有",
+    shareLink: "共有",
+    linkCopied: "リンクをコピーしました ✓",
+    copyFail: "リンクをコピーできませんでした",
     holdToCopy: "長押ししてコピー・送信:",
     speakVoice: "🔊 音声を再生",
     stopVoice: "⏹️ 停止",
@@ -3065,6 +3096,9 @@ const I18N = {
     pickupNote: "Welcome Pickups 机场接送 · 合作链接",
     showDriver: "出示给司机 / 车站工作人员",
     shareRoute: "分享路线",
+    shareLink: "分享",
+    linkCopied: "链接已复制 ✓",
+    copyFail: "无法复制链接",
     holdToCopy: "长按复制并发送：",
     speakVoice: "🔊 播放语音",
     stopVoice: "⏹️ 停止",
@@ -3250,6 +3284,9 @@ const I18N = {
     pickupNote: "Welcome Pickups 機場接送 · 合作連結",
     showDriver: "出示給司機 / 車站工作人員",
     shareRoute: "分享路線",
+    shareLink: "分享",
+    linkCopied: "連結已複製 ✓",
+    copyFail: "無法複製連結",
     holdToCopy: "長按複製並發送：",
     speakVoice: "🔊 播放語音",
     stopVoice: "⏹️ 停止",
@@ -3652,6 +3689,9 @@ function detectCur() {
   try {
     const ls = (localStorage.getItem("cur") || "").toUpperCase();
     if (CURS.includes(ls)) return ls;
+    // Currency picked on /kbeauty/ is stored as kb_cur: share it with the transit pages.
+    const kb = (localStorage.getItem("kb_cur") || "").toUpperCase();
+    if (CURS.includes(kb)) return kb;
   } catch (e) { /* storage blocked */ }
   return "LOCAL";
 }
@@ -3660,6 +3700,7 @@ function persistPrefs() {
   try {
     localStorage.setItem("lang", state.lang);
     localStorage.setItem("cur", state.cur);
+    localStorage.setItem("kb_cur", state.cur);
   } catch (e) { /* storage blocked */ }
 }
 
@@ -14152,6 +14193,53 @@ function showToast(msg) {
   window._tt = setTimeout(() => t.classList.remove("show"), 2000);
 }
 
+/* ---- Share / copy-link ---- */
+function buildShareUrl() {
+  const base = window.location.href.split("?")[0].split("#")[0];
+  return `${base}?rg=${state.region}&ap=${state.airport}&zn=${state.zone}&pax=${state.pax}&bs=${state.bagSize}&bc=${state.bagCount}&mode=${state.filter}&lang=${state.lang}&cur=${state.cur}`;
+}
+function copyTextToClipboard(text) {
+  const legacy = () => {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(t(ok ? "linkCopied" : "copyFail"));
+    } catch (e) {
+      showToast(t("copyFail"));
+    }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(t("linkCopied")), legacy);
+  } else {
+    legacy();
+  }
+}
+function shareUrlOrCopy(url, title) {
+  const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+  if (isMobile && navigator.share) {
+    navigator.share({ title: title || document.title, url }).catch(err => {
+      if (err && err.name === "AbortError") return;
+      copyTextToClipboard(url);
+    });
+  } else {
+    copyTextToClipboard(url);
+  }
+}
+document.addEventListener("click", ev => {
+  const b = ev.target && ev.target.closest ? ev.target.closest("[data-share-route]") : null;
+  if (!b) return;
+  shareUrlOrCopy(buildShareUrl(), document.title);
+});
+
 /* ---- Driver card: speech synthesis (TTS) ---- */
 const driverSpeech = { active: false, utter: null };
 
@@ -14730,8 +14818,11 @@ function render() {
   const taxiCardHtml = !showTaxiCard ? "" : `
     <div class="card route-card" data-mode="taxi">
       <div class="route-top">
-        <span class="tag amber">${t("taxiCardTag")}</span>
-        ${recKind === "taxi" ? `<span class="tag green">${t("recommended")}</span>` : ""}
+        <div class="route-tags">
+          <span class="tag amber">${t("taxiCardTag")}</span>
+          ${recKind === "taxi" ? `<span class="tag green">${t("recommended")}</span>` : ""}
+        </div>
+        <button class="share-pill" type="button" data-share-route aria-label="${escHtml(t("shareLink"))}">🔗 ${escHtml(t("shareLink"))}</button>
       </div>
       <div class="fare-big">${fmtBigWithConv(cur, z.taxi.perGroup)}</div>
       <p class="fare-sub">${taxiFareSub}</p>
@@ -14757,8 +14848,11 @@ function render() {
     ${bagWarnHtml}
     <div class="card route-card" data-mode="${cheapModes.join(",")}">
       <div class="route-top">
-        <span class="tag green">${t("cheapest")}</span>
-        ${recKind === "cheap" ? `<span class="tag amber">${t("recommended")}</span>` : ''}
+        <div class="route-tags">
+          <span class="tag green">${t("cheapest")}</span>
+          ${recKind === "cheap" ? `<span class="tag amber">${t("recommended")}</span>` : ''}
+        </div>
+        <button class="share-pill" type="button" data-share-route aria-label="${escHtml(t("shareLink"))}">🔗 ${escHtml(t("shareLink"))}</button>
       </div>
       <div class="fare-big">${fmtBigWithConv(cur, cheapTotal)}</div>
       <p class="fare-sub">${t("paxOne", state.pax)} · ${fmtWithConv(cur, z.cheap.perPax)}${t("perPaxSuffix")}</p>
@@ -14780,8 +14874,11 @@ function render() {
 
     <div class="card route-card" data-mode="${secondModes.join(",")}">
       <div class="route-top">
-        <span class="tag amber">${easyIsTaxi ? t("taxiWinsTag") : t("easiestLuggage")}</span>
-        ${recKind === "easy" ? `<span class="tag green">${t("recommended")}</span>` : ''}
+        <div class="route-tags">
+          <span class="tag amber">${easyIsTaxi ? t("taxiWinsTag") : t("easiestLuggage")}</span>
+          ${recKind === "easy" ? `<span class="tag green">${t("recommended")}</span>` : ''}
+        </div>
+        <button class="share-pill" type="button" data-share-route aria-label="${escHtml(t("shareLink"))}">🔗 ${escHtml(t("shareLink"))}</button>
       </div>
       <div class="fare-big">${easyFareBig}</div>
       <p class="fare-sub">${easyFareSub}</p>
@@ -15007,8 +15104,7 @@ function renderDriverAndShare(z, baseZ, cur, cheapTotal, easyTotal, recKind) {
   // Stop any speech from a previous render before the button is replaced.
   if (driverSpeech.active || driverSpeech.utter) stopDriverSpeech();
   const transHref = driverTranslatorUrl(phrase.main, state.airport).replace(/&/g, "&amp;");
-  const base = window.location.href.split("?")[0];
-  const url = `${base}?rg=${state.region}&ap=${state.airport}&zn=${state.zone}&pax=${state.pax}&bs=${state.bagSize}&bc=${state.bagCount}&mode=${state.filter}&lang=${state.lang}&cur=${state.cur}`;
+  const url = buildShareUrl();
   const summary = t("shareSummary", state.airport, z.name, state.pax, z.cheap.name, fmtPlainWithConv(cur, cheapTotal), z.easy.name, fmtPlainWithConv(cur, easyTotal));
   el.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">

@@ -15,7 +15,9 @@ A single-file static web app: no build step, no dependencies. Open `index.html` 
 - **Departure-time calculator** — works backwards from your flight time, with a one-click calendar alert (`.ics`)
 - **Local ride-hailing deep links** — Kakao T, DiDi, GO, Grab, Uber
 - **Pre-arrival check & eSIM** tips
-- **Shareable route summary**
+- **Shareable route summary** — Share / Copy Link button on every route result card (native share sheet on mobile, clipboard + toast fallback)
+- **8 currencies** including HKD (HK$) — Local, KRW, JPY, EUR, USD, TWD, CNY, HKD; the choice is shared with `/kbeauty/` through `localStorage` (`cur` / `kb_cur`)
+- **5 languages** — EN, KO, JA, 简体中文, 繁體中文
 
 ## SEO landing pages
 
@@ -37,4 +39,27 @@ python3 -m http.server 8000
 
 ## Seoul K-Beauty guide (`/kbeauty/`)
 
-A standalone K-beauty affiliate guide and matcher at `kbeauty/index.html` (served at `https://airtocity.com/kbeauty/`): a 1-minute matcher (goal / area / budget), a verified directory of Klook Seoul experiences across skin clinics, K-pop hair & makeup, personal color and head spa in Myeongdong, Hongdae and Gangnam, survival tips and FAQ in EN/KO/JA. All Klook links carry `aid=149336`. The page is static (no build step); `sitemap.xml` includes `/kbeauty/`.
+A standalone K-beauty affiliate guide and matcher at `kbeauty/index.html` (served at `https://airtocity.com/kbeauty/`): a 1-minute matcher (goal / area / budget), a verified directory of 41 Seoul experiences across skin clinics, K-pop hair & makeup, personal color and head spa in Myeongdong, Hongdae and Gangnam, survival tips and FAQ in EN/KO/JA/简体中文/繁體中文. Every card compares Klook (Klook links carry `aid=149336`), Creatrip and KKday, converts prices to the selected currency (incl. HK$), and has a Share / Copy Link button. The page is static (no build step); `sitemap.xml` includes `/kbeauty/`.
+
+### K-Beauty SEO landing pages (`/kbeauty/<slug>/`)
+
+Seven pre-filtered landing pages generated from the same 41-item dataset:
+
+| URL | Filter | Listings |
+|---|---|---|
+| `/kbeauty/myeongdong/` | area = Myeongdong | 17 |
+| `/kbeauty/hongdae/` | area = Hongdae | 11 |
+| `/kbeauty/gangnam/` | area = Gangnam | 13 |
+| `/kbeauty/personal-color/` | category = Personal Color | 8 |
+| `/kbeauty/head-spa/` | category = Head Spa | 10 |
+| `/kbeauty/skin-clinic/` | category = Skin Clinic & Facial | 15 |
+| `/kbeauty/kpop-makeup/` | category = K-Pop Hair & Makeup | 8 |
+
+Each page has its own title, description, canonical, hreflang alternates (`?lang=en|ko|ja|zh-CN|zh-TW`), Open Graph/Twitter tags, JSON-LD (`CollectionPage`, `BreadcrumbList`, `ItemList`, `FAQPage`), the same 3-platform compare bars, Share buttons, and links back to `/kbeauty/` and `/`. The top 3 most-booked cards are highlighted as Top picks.
+
+```bash
+python3 scripts/generate_kbeauty_pages.py   # writes kbeauty/<slug>/index.html (7 pages)
+python3 scripts/generate_seo_pages.py       # refreshes airport pages, root SEO blocks and sitemap.xml (incl. the 7 K-Beauty URLs)
+```
+
+Run both after editing the dataset, translations or copy in `scripts/generate_kbeauty_pages.py`.
