@@ -3697,6 +3697,11 @@ function detectLang() {
     const ls = norm(localStorage.getItem("lang") || "");
     if (LANGS.includes(ls)) return ls;
   } catch (e) { /* storage blocked */ }
+  try {
+    // Migration: language picked on /kbeauty/ before it shared the 'lang' key.
+    const kb = norm(localStorage.getItem("kb_lang") || "");
+    if (LANGS.includes(kb)) return kb;
+  } catch (e) { /* storage blocked */ }
   const nav = norm(navigator.language || "en");
   if (LANGS.includes(nav)) return nav;
   if (nav.indexOf("ko") === 0) return "ko";

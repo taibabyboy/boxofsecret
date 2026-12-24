@@ -825,9 +825,51 @@ window.__KB_VERIFIED__ = "22 Dec 2026";
   var state = { lang: 'en', cur: 'USD', goal: CAT_ORDER[0], skinGoal: 'any', area: 'any', budget: 'standard', dir: 'all', dirSkin: 'any', dirArea: 'any', dirSort: 'recommended', dirOpen: false };
   var RATES = { USD: 1, KRW: 1342.84, JPY: 161.71, TWD: 33.12, CNY: 7.12 };
   var CUR_SYM = { USD: 'US$', KRW: '₩', JPY: '¥', TWD: 'NT$', CNY: '¥' };
+  function normLang(v) {
+    var p = String(v || '').toLowerCase();
+    if (p === 'zh-tw' || p === 'zh-hk' || p === 'zh-mo' || p.indexOf('zh-hant') === 0) return 'zh-TW';
+    if (p.indexOf('zh') === 0) return 'zh-CN';
+    if (p.indexOf('ko') === 0) return 'ko';
+    if (p.indexOf('ja') === 0) return 'ja';
+    if (p.indexOf('en') === 0) return 'en';
+    return p;
+  }
+  // Same language key as the main transit pages (localStorage 'lang'), so switching
+  // language on / or /icn/ carries over to /kbeauty/ and back. 'kb_lang' is kept as
+  // a migration fallback for visitors who chose a language here before this fix.
+  function detectLang() {
+    var q = '';
+    try { q = new URLSearchParams(window.location.search).get('lang') || ''; } catch (err) {}
+    var p = normLang(q);
+    if (I18N[p]) return p;
+    try {
+      var ls = normLang(localStorage.getItem('lang') || '');
+      if (I18N[ls]) return ls;
+    } catch (err) {}
+    try {
+      var kb = normLang(localStorage.getItem('kb_lang') || '');
+      if (I18N[kb]) return kb;
+    } catch (err) {}
+    var nav = normLang(navigator.language || 'en');
+    if (I18N[nav]) return nav;
+    return 'en';
+  }
+  function persistLang(lg) {
+    try {
+      localStorage.setItem('lang', lg);
+      localStorage.setItem('kb_lang', lg);
+    } catch (err) {}
+  }
+  function syncLangUrl(lg) {
+    try {
+      var u = new URL(window.location.href);
+      u.searchParams.set('lang', lg);
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (err) {}
+  }
+  state.lang = detectLang();
+  persistLang(state.lang);
   try {
-    var saved = localStorage.getItem('kb_lang');
-    if (saved && I18N[saved]) state.lang = saved;
     var savedCur = localStorage.getItem('kb_cur');
     if (savedCur && RATES[savedCur]) state.cur = savedCur;
   } catch (err) {}
@@ -1168,7 +1210,8 @@ window.__KB_VERIFIED__ = "22 Dec 2026";
       var lg = b.getAttribute('data-lang');
       if (!I18N[lg] || lg === state.lang) return;
       state.lang = lg;
-      try { localStorage.setItem('kb_lang', lg); } catch (err) {}
+      persistLang(lg);
+      syncLangUrl(lg);
       renderAll();
     });
   });
