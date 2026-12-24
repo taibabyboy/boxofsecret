@@ -28,7 +28,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 KB_DIR = ROOT / "kbeauty"
 SITE = "https://airtocity.com"
-LASTMOD = "2026-12-24"
+LASTMOD = "2026-12-25"
 LANGS = ["en", "ko", "ja", "zh-CN", "zh-TW"]
 OG_LOCALES = {"en": "en_US", "ko": "ko_KR", "ja": "ja_JP", "zh-CN": "zh_CN", "zh-TW": "zh_TW"}
 
@@ -89,7 +89,7 @@ PAGES = [
         "copy": {
             "en": {
                 "eyebrow": "SEOUL · K-BEAUTY · MYEONGDONG",
-                "title": "Myeongdong K-Beauty Guide 2026: Skin Clinics, Makeup & Personal Color | AirToCity",
+                "title": "Myeongdong K-Beauty Guide 2026 (Seoul): Skin Clinic, Head Spa, Makeup & Personal Color | AirToCity",
                 "desc": "17 verified K-beauty experiences in Myeongdong, Seoul — skin clinics, K-pop hair & makeup, personal color and head spa, with Klook, Creatrip and KKday prices side by side.",
                 "h1": "Myeongdong K-Beauty Guide",
                 "sub": "Skin clinics, K-pop hair & makeup, personal color and head spa around Myeongdong Station — 17 verified shops compared across Klook, Creatrip and KKday.",
@@ -102,7 +102,7 @@ PAGES = [
             },
             "ko": {
                 "eyebrow": "서울 · K-뷰티 · 명동",
-                "title": "명동 K-뷰티 가이드 2026: 피부 클리닉·메이크업·퍼스널 컬러 | AirToCity",
+                "title": "명동 K-뷰티 가이드 2026: 피부 클리닉·두피 스파·메이크업·퍼스널 컬러 | AirToCity",
                 "desc": "서울 명동의 K-뷰티 체험 17곳 — 피부 클리닉, K-Pop 헤어·메이크업, 퍼스널 컬러, 두피 스파를 Klook·Creatrip·KKday 가격과 함께 비교하세요.",
                 "h1": "명동 K-뷰티 가이드",
                 "sub": "명동역 주변 피부 클리닉·K-Pop 헤어·메이크업·퍼스널 컬러·두피 스파 17곳을 Klook·Creatrip·KKday 세 플랫폼 가격으로 비교해요.",
@@ -115,7 +115,7 @@ PAGES = [
             },
             "ja": {
                 "eyebrow": "ソウル · Kビューティー · 明洞",
-                "title": "明洞 Kビューティーガイド2026：スキンクリニック・メイク・パーソナルカラー | AirToCity",
+                "title": "明洞 Kビューティーガイド2026：スキンクリニック・ヘッドスパ・メイク・パーソナルカラー | AirToCity",
                 "desc": "ソウル・明洞のKビューティー体験17件 — スキンクリニック、K-POPヘア・メイク、パーソナルカラー、ヘッドスパをKlook・Creatrip・KKdayの価格で比較。",
                 "h1": "明洞 Kビューティーガイド",
                 "sub": "明洞駅周辺のスキンクリニック・K-POPヘア・メイク・パーソナルカラー・ヘッドスパ17店を、Klook・Creatrip・KKdayの3プラットフォームで比較。",
@@ -128,7 +128,7 @@ PAGES = [
             },
             "zh-CN": {
                 "eyebrow": "首尔 · K-Beauty · 明洞",
-                "title": "明洞 K-Beauty 指南 2026：皮肤诊所、妆容与个人色彩 | AirToCity",
+                "title": "明洞 K-Beauty 指南 2026：皮肤诊所、头皮SPA、妆容与个人色彩 | AirToCity",
                 "desc": "首尔明洞 17 个已核实的 K-Beauty 体验：皮肤诊所、K-Pop 发型与妆容、个人色彩和头皮SPA，Klook、Creatrip、KKday 价格同屏对比。",
                 "h1": "明洞 K-Beauty 指南",
                 "sub": "明洞站周边的皮肤诊所、K-Pop 发型与妆容、个人色彩和头皮SPA 17 家店，在 Klook、Creatrip、KKday 三个平台比价。",
@@ -141,7 +141,7 @@ PAGES = [
             },
             "zh-TW": {
                 "eyebrow": "首爾 · K-Beauty · 明洞",
-                "title": "明洞 K-Beauty 指南 2026：皮膚診所、妝容與個人色彩 | AirToCity",
+                "title": "明洞 K-Beauty 指南 2026：皮膚診所、頭皮SPA、妝容與個人色彩 | AirToCity",
                 "desc": "首爾明洞 17 個已核實的 K-Beauty 體驗：皮膚診所、K-Pop 髮型與妝容、個人色彩和頭皮SPA，Klook、Creatrip、KKday 價格同屏對比。",
                 "h1": "明洞 K-Beauty 指南",
                 "sub": "明洞站周邊的皮膚診所、K-Pop 髮型與妝容、個人色彩和頭皮SPA 17 家店，在 Klook、Creatrip、KKday 三個平臺比價。",
@@ -161,7 +161,7 @@ PAGES = [
         "copy": {
             "en": {
                 "eyebrow": "SEOUL · K-BEAUTY · HONGDAE",
-                "title": "Hongdae K-Beauty Guide 2026: Hair, Head Spa, Makeup & Personal Color | AirToCity",
+                "title": "Hongdae K-Beauty Guide 2026 (Seoul): Head Spa, Hair, Makeup & Personal Color | AirToCity",
                 "desc": "11 verified K-beauty experiences in Hongdae, Seoul — personal color studios, head spas, K-pop hair & makeup and skin clinics, compared on Klook, Creatrip and KKday.",
                 "h1": "Hongdae K-Beauty Guide",
                 "sub": "Personal color, head spa, K-pop hair & makeup and skin clinics around Hongik Univ. Station and Hapjeong — 11 verified shops compared across Klook, Creatrip and KKday.",
@@ -174,7 +174,7 @@ PAGES = [
             },
             "ko": {
                 "eyebrow": "서울 · K-뷰티 · 홍대",
-                "title": "홍대 K-뷰티 가이드 2026: 헤어·두피 스파·메이크업·퍼스널 컬러 | AirToCity",
+                "title": "홍대 K-뷰티 가이드 2026: 두피 스파·헤어·메이크업·퍼스널 컬러·피부 클리닉 | AirToCity",
                 "desc": "서울 홍대의 K-뷰티 체험 11곳 — 퍼스널 컬러 스튜디오, 두피 스파, K-Pop 헤어·메이크업, 피부 클리닉을 Klook·Creatrip·KKday에서 비교하세요.",
                 "h1": "홍대 K-뷰티 가이드",
                 "sub": "홍대입구역·합정 주변 퍼스널 컬러·두피 스파·K-Pop 헤어·메이크업·피부 클리닉 11곳을 Klook·Creatrip·KKday 세 플랫폼으로 비교해요.",
@@ -187,7 +187,7 @@ PAGES = [
             },
             "ja": {
                 "eyebrow": "ソウル · Kビューティー · 弘大",
-                "title": "弘大 Kビューティーガイド2026：ヘア・ヘッドスパ・メイク・パーソナルカラー | AirToCity",
+                "title": "弘大 Kビューティーガイド2026：ヘッドスパ・ヘア・メイク・パーソナルカラー・スキンクリニック | AirToCity",
                 "desc": "ソウル・弘大のKビューティー体験11件 — パーソナルカラースタジオ、ヘッドスパ、K-POPヘア・メイク、スキンクリニックをKlook・Creatrip・KKdayで比較。",
                 "h1": "弘大 Kビューティーガイド",
                 "sub": "弘大入口駅・合井周辺のパーソナルカラー、ヘッドスパ、K-POPヘア・メイク、スキンクリニック11店を3プラットフォームで比較。",
@@ -200,7 +200,7 @@ PAGES = [
             },
             "zh-CN": {
                 "eyebrow": "首尔 · K-Beauty · 弘大",
-                "title": "弘大 K-Beauty 指南 2026：美发、头皮SPA、妆容与个人色彩 | AirToCity",
+                "title": "弘大 K-Beauty 指南 2026：头皮SPA、美发、妆容、个人色彩与皮肤诊所 | AirToCity",
                 "desc": "首尔弘大 11 个已核实的 K-Beauty 体验：个人色彩工作室、头皮SPA、K-Pop 发型与妆容和皮肤诊所，在 Klook、Creatrip、KKday 比价。",
                 "h1": "弘大 K-Beauty 指南",
                 "sub": "弘大入口站和合井周边 11 家个人色彩、头皮SPA、K-Pop 发型与妆容和皮肤诊所，在三个平台比价。",
@@ -213,7 +213,7 @@ PAGES = [
             },
             "zh-TW": {
                 "eyebrow": "首爾 · K-Beauty · 弘大",
-                "title": "弘大 K-Beauty 指南 2026：美髮、頭皮SPA、妝容與個人色彩 | AirToCity",
+                "title": "弘大 K-Beauty 指南 2026：頭皮SPA、美髮、妝容、個人色彩與皮膚診所 | AirToCity",
                 "desc": "首爾弘大 11 個已核實的 K-Beauty 體驗：個人色彩工作室、頭皮SPA、K-Pop 髮型與妝容和皮膚診所，在 Klook、Creatrip、KKday 比價。",
                 "h1": "弘大 K-Beauty 指南",
                 "sub": "弘大入口站與合井周邊 11 家個人色彩、頭皮SPA、K-Pop 髮型與妝容和皮膚診所，在三個平臺比價。",
@@ -233,7 +233,7 @@ PAGES = [
         "copy": {
             "en": {
                 "eyebrow": "SEOUL · K-BEAUTY · GANGNAM",
-                "title": "Gangnam K-Beauty Guide 2026: Skin Clinics, Personal Color & Head Spa | AirToCity",
+                "title": "Gangnam K-Beauty Guide 2026 (Seoul): Skin Clinic, Personal Color & Head Spa | AirToCity",
                 "desc": "13 verified K-beauty experiences in Gangnam, Seoul — skin clinics in Gangnam and Sinsa, personal color studios in Yeoksam, and celebrity head spas in Cheongdam.",
                 "h1": "Gangnam K-Beauty Guide",
                 "sub": "Skin clinics, personal color studios and head spas across Gangnam, Sinsa, Yeoksam and Cheongdam — 13 verified shops compared on Klook, Creatrip and KKday.",
@@ -246,7 +246,7 @@ PAGES = [
             },
             "ko": {
                 "eyebrow": "서울 · K-뷰티 · 강남",
-                "title": "강남 K-뷰티 가이드 2026: 피부 클리닉·퍼스널 컬러·두피 스파 | AirToCity",
+                "title": "강남 K-뷰티 가이드 2026: 강남·신사 피부 클리닉·역삼 퍼스널 컬러·청담 두피 스파 | AirToCity",
                 "desc": "서울 강남의 K-뷰티 체험 13곳 — 강남·신사 피부 클리닉, 역삼 퍼스널 컬러 스튜디오, 청담 두피 스파를 Klook·Creatrip·KKday에서 비교하세요.",
                 "h1": "강남 K-뷰티 가이드",
                 "sub": "강남·신사·역삼·청담의 피부 클리닉, 퍼스널 컬러 스튜디오, 두피 스파 13곳을 Klook·Creatrip·KKday 세 플랫폼으로 비교해요.",
@@ -259,7 +259,7 @@ PAGES = [
             },
             "ja": {
                 "eyebrow": "ソウル · Kビューティー · 江南",
-                "title": "江南 Kビューティーガイド2026：スキンクリニック・パーソナルカラー・ヘッドスパ | AirToCity",
+                "title": "江南 Kビューティーガイド2026：スキンクリニック・パーソナルカラー・ヘッドスパ（新沙・清潭） | AirToCity",
                 "desc": "ソウル・江南のKビューティー体験13件 — 江南・新沙のスキンクリニック、駅三のパーソナルカラースタジオ、清潭のヘッドスパをKlook・Creatrip・KKdayで比較。",
                 "h1": "江南 Kビューティーガイド",
                 "sub": "江南・新沙・駅三・清潭のスキンクリニック、パーソナルカラースタジオ、ヘッドスパ13店を3プラットフォームで比較。",
@@ -305,7 +305,7 @@ PAGES = [
         "copy": {
             "en": {
                 "eyebrow": "SEOUL · PERSONAL COLOR ANALYSIS · MYEONGDONG · HONGDAE · GANGNAM",
-                "title": "Personal Color Analysis in Seoul 2026: Prices, Best Studios & Booking | AirToCity",
+                "title": "Personal Color Analysis in Seoul 2026: Prices, Best K-Beauty Studios & Booking Tips | AirToCity",
                 "desc": "8 verified personal color studios in Seoul — Myeongdong, Hongdae and Gangnam — with prices from US$45, 3-platform comparison (Klook, Creatrip, KKday) and booking tips.",
                 "h1": "Personal Color Analysis in Seoul",
                 "sub": "8 verified studios in Myeongdong, Hongdae and Gangnam — compare drapes, prices and Klook · Creatrip · KKday ratings before you book.",
@@ -449,7 +449,7 @@ PAGES = [
         "copy": {
             "en": {
                 "eyebrow": "SEOUL · SKIN CLINIC & FACIAL · MYEONGDONG · HONGDAE · GANGNAM",
-                "title": "Skin Clinic & Facial in Seoul 2026: Prices, Best Clinics & Booking Tips | AirToCity",
+                "title": "Skin Clinic & Facial in Seoul 2026: Prices, Best K-Beauty Clinics & Booking Tips | AirToCity",
                 "desc": "15 verified skin clinics and facial studios in Seoul — Myeongdong, Hongdae and Gangnam — from US$23, HIFU, hydrafacial and lifting options compared on Klook, Creatrip and KKday.",
                 "h1": "Skin Clinic & Facial in Seoul",
                 "sub": "15 verified skin clinics and facial studios in Myeongdong, Hongdae and Gangnam — from a US$24 skin analysis to HIFU, Hydrafacial and lifting courses.",
@@ -521,7 +521,7 @@ PAGES = [
         "copy": {
             "en": {
                 "eyebrow": "SEOUL · K-POP HAIR & MAKEUP · MYEONGDONG · HONGDAE · GANGNAM",
-                "title": "K-Pop Hair & Makeup Experience in Seoul 2026: Prices & Best Studios | AirToCity",
+                "title": "K-Pop Hair & Makeup Experience in Seoul 2026: Idol Makeup Prices & Best Studios | AirToCity",
                 "desc": "8 verified K-pop hair & makeup studios in Seoul — Myeongdong, Hongdae and Gangnam — from US$27, with idol makeovers and photo shoots compared on Klook, Creatrip and KKday.",
                 "h1": "K-Pop Hair & Makeup in Seoul",
                 "sub": "8 verified K-pop hair & makeup studios in Myeongdong, Hongdae and Gangnam — from a US$27 idol haircut to a full idol makeover with studio photo shoot.",
@@ -534,7 +534,7 @@ PAGES = [
             },
             "ko": {
                 "eyebrow": "서울 · K-Pop 헤어·메이크업 · 명동 · 홍대 · 강남",
-                "title": "서울 K-Pop 헤어·메이크업 2026: 가격·추천 스튜디오 | AirToCity",
+                "title": "서울 K-Pop 헤어·메이크업 2026: 아이돌 메이크업·가격·추천 스튜디오 | AirToCity",
                 "desc": "서울 K-Pop 헤어·메이크업 스튜디오 8곳(명동·홍대·강남) — US$27부터, 아이돌 메이크업과 화보 촬영을 Klook·Creatrip·KKday에서 비교하세요.",
                 "h1": "서울 K-Pop 헤어·메이크업",
                 "sub": "명동·홍대·강남 K-Pop 헤어·메이크업 스튜디오 8곳 — US$27 아이돌 헤어부터 스튜디오 화보 촬영 포함 메이크업까지.",
@@ -547,7 +547,7 @@ PAGES = [
             },
             "ja": {
                 "eyebrow": "ソウル · K-POPヘア・メイク · 明洞・弘大・江南",
-                "title": "ソウルのK-POPヘア・メイク2026：料金・おすすめスタジオ | AirToCity",
+                "title": "ソウルのK-POPヘア・メイク2026：アイドルメイク・料金・おすすめスタジオ | AirToCity",
                 "desc": "ソウルのK-POPヘア・メイクスタジオ8店（明洞・弘大・江南）— US$27から、アイドルメイクと撮影付きプランをKlook・Creatrip・KKdayで比較。",
                 "h1": "ソウルのK-POPヘア・メイク",
                 "sub": "明洞・弘大・江南のK-POPヘア・メイクスタジオ8店 — US$27のアイドルヘアからスタジオ撮影付きメイクまで。",
@@ -560,7 +560,7 @@ PAGES = [
             },
             "zh-CN": {
                 "eyebrow": "首尔 · K-Pop 发型与妆容 · 明洞 · 弘大 · 江南",
-                "title": "首尔 K-Pop 发型与妆容体验 2026：价格与推荐工作室 | AirToCity",
+                "title": "首尔 K-Pop 发型与妆容体验 2026：偶像妆容、价格与推荐工作室 | AirToCity",
                 "desc": "首尔 8 家已核实的 K-Pop 发型与妆容工作室（明洞、弘大、江南）——US$27 起，偶像妆容与写真拍摄在 Klook、Creatrip、KKday 比价。",
                 "h1": "首尔 K-Pop 发型与妆容",
                 "sub": "明洞、弘大、江南 8 家 K-Pop 发型与妆容工作室 —— 从 US$27 的偶像美发到含工作室写真拍摄的完整造型。",
@@ -573,7 +573,7 @@ PAGES = [
             },
             "zh-TW": {
                 "eyebrow": "首爾 · K-Pop 髮型與妝容 · 明洞 · 弘大 · 江南",
-                "title": "首爾 K-Pop 髮型與妝容體驗 2026：價格與推薦工作室 | AirToCity",
+                "title": "首爾 K-Pop 髮型與妝容體驗 2026：偶像妝容、價格與推薦工作室 | AirToCity",
                 "desc": "首爾 8 家已核實的 K-Pop 髮型與妝容工作室（明洞、弘大、江南）——US$27 起，偶像妝容與寫真拍攝在 Klook、Creatrip、KKday 比價。",
                 "h1": "首爾 K-Pop 髮型與妝容",
                 "sub": "明洞、弘大、江南 8 家 K-Pop 髮型與妝容工作室 —— 從 US$27 的偶像美髮到含工作室寫真拍攝的完整造型。",
