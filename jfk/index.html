@@ -1165,8 +1165,8 @@
     <div class="card" id="krSurvival" hidden></div>
     <div class="card" style="text-align:center;">
       <p class="section-label" style="margin-bottom:8px;" data-i18n="somethingChanged">Something Changed?</p>
-      <button class="chip chip-sm" id="reportBtn" type="button" style="color:var(--quiet);" data-i18n="reportBtn">Report Outdated Price / Time</button>
-      <p id="reportNote" style="display:none;margin:8px 0 0;font-size:12px;color:var(--quiet);line-height:1.45;" data-i18n="reportNote">When deployed on the web, this button links directly to your Google Form so travelers report fare/last-train changes for free.</p>
+      <a class="chip chip-sm" id="reportBtn" href="mailto:surak0900@gmail.com?subject=%5Bairtocity.com%5D%20Error%20Report" style="display:inline-flex;align-items:center;justify-content:center;color:var(--quiet);text-decoration:none;" data-i18n="reportBtn">Report Outdated Price / Time</a>
+      <p id="reportNote" style="margin:8px 0 0;font-size:12px;color:var(--quiet);line-height:1.45;" data-i18n="reportNote">Opens your email app with the subject filled in — tell us the route, price or time that is wrong and we will fix it.</p>
     </div>
     <div class="card local-apps-card" id="localAppsCard"></div>
   </section>
@@ -2591,7 +2591,7 @@ const I18N = {
     esimNote: "Partner links · Airalo, Yesim & Klook — no extra cost to you",
     somethingChanged: "Something Changed?",
     reportBtn: "Report Outdated Price / Time",
-    reportNote: "When deployed on the web, this button links directly to your Google Form so travelers report fare/last-train changes for free.",
+    reportNote: "Opens your email app with the subject filled in — tell us the route, price or time that is wrong and we will fix it.",
     hours3: "3h",
     hours1_5: "1.5h",
     leaveBy: "Leave by",
@@ -2779,7 +2779,7 @@ const I18N = {
     esimNote: "파트너 링크 · Airalo·Yesim·Klook — 추가 비용 없음",
     somethingChanged: "정보가 바뀌었나요?",
     reportBtn: "오래된 요금·시간 제보",
-    reportNote: "웹에 배포되면 이 버튼이 Google Form으로 바로 연결되어 여행자들이 요금·막차 변경 정보를 무료로 제보합니다.",
+    reportNote: "메일 앱이 제목이 채워진 채로 열려요. 잘못된 노선·요금·시간을 적어 보내 주시면 바로 고칠게요.",
     hours3: "3시간",
     hours1_5: "1.5시간",
     leaveBy: "출발 시각",
@@ -2967,7 +2967,7 @@ const I18N = {
     esimNote: "パートナーリンク・Airalo / Yesim / Klook — 追加費用なし",
     somethingChanged: "情報が変わった？",
     reportBtn: "古い料金・時刻を報告",
-    reportNote: "Webに公開されると、このボタンはGoogle Formに直接つながり、旅行者が運賃・終電の変更を無料で報告できます。",
+    reportNote: "件名が入った状態でメールアプリが開きます。ルート・料金・時刻の誤りを書いて送ってください。すぐ直します。",
     hours3: "3時間",
     hours1_5: "1.5時間",
     leaveBy: "出発時刻",
@@ -3155,7 +3155,7 @@ const I18N = {
     esimNote: "合作链接 · Airalo、Yesim 与 Klook——对你无额外费用",
     somethingChanged: "信息有变？",
     reportBtn: "报告过时价格/时间",
-    reportNote: "上线后此按钮直接链接到你的 Google 表单，方便旅客免费反馈票价/末班车变动。",
+    reportNote: "会打开邮件应用并自动填好主题——请告诉我们哪条线路、价格或时间有误，我们会尽快修正。",
     hours3: "3小时",
     hours1_5: "1.5小时",
     leaveBy: "出发时间",
@@ -3343,7 +3343,7 @@ const I18N = {
     esimNote: "合作連結 · Airalo、Yesim 與 Klook——對你無額外費用",
     somethingChanged: "信息有變？",
     reportBtn: "報告過時價格/時間",
-    reportNote: "上線後此按鈕直接連結到你的 Google 表單，方便旅客免費反饋票價/末班車變動。",
+    reportNote: "會開啟郵件應用程式並自動填好主旨——請告訴我們哪條路線、價格或時間有誤，我們會盡快修正。",
     hours3: "3小時",
     hours1_5: "1.5小時",
     leaveBy: "出發時間",
@@ -15234,10 +15234,6 @@ document.querySelectorAll(".tab-btn").forEach(b => {
   });
 });
 setTab(state.tab, { noScroll: true });
-document.getElementById("reportBtn").onclick = () => {
-  const n = document.getElementById("reportNote");
-  n.style.display = n.style.display === "none" ? "block" : "none";
-};
 document.querySelectorAll("#langSeg .seg").forEach(b => {
   b.addEventListener("click", () => {
     const lg = b.dataset.lang;

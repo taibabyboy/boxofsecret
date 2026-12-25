@@ -46,6 +46,7 @@ LP_SHARED = {
     "lpFaqTitle": {"en": "Frequently asked questions", "ko": "자주 묻는 질문", "ja": "よくある質問", "zh-CN": "常见问题", "zh-TW": "常見問題"},
     "lpRelatedTitle": {"en": "More Seoul K-beauty guides", "ko": "다른 서울 K-뷰티 가이드", "ja": "他のソウル Kビューティーガイド", "zh-CN": "更多首尔 K-Beauty 指南", "zh-TW": "更多首爾 K-Beauty 指南"},
     "lpCompareKb": {"en": "Full guide + 1-minute matcher (41 shops)", "ko": "전체 가이드 + 1분 매처 (41곳)", "ja": "全ガイド＋1分マッチャー（41店）", "zh-CN": "完整指南 + 1 分钟匹配器（41 家）", "zh-TW": "完整指南 + 1 分鐘匹配器（41 家）"},
+    "reportErr": {"en": "Report a price / info error", "ko": "가격·정보 오류 제보", "ja": "料金・情報の誤りを報告", "zh-CN": "报告价格/信息错误", "zh-TW": "回報價格/資訊錯誤"},
     "lpStats": {"en": "{n} verified experiences · {area}", "ko": "인증 체험 {n}개 · {area}", "ja": "確認済み{n}件 · {area}", "zh-CN": "已核实 {n} 个体验 · {area}", "zh-TW": "已核實 {n} 個體驗 · {area}"},
     "topPick": {"en": "Top pick", "ko": "추천", "ja": "おすすめ", "zh-CN": "推荐", "zh-TW": "推薦"},
     "lpCostQ": {
@@ -1352,7 +1353,7 @@ def build_page(page: dict, subset: list[dict], g: dict) -> str:
       <p class="sec-sub" data-i18n="lpListSub">{esc(c_en['listSub'])}</p>
       <div class="cmp-banner">
         <b data-i18n="cmpHead">Compare before you book</b>
-        <span data-i18n="cmpNote">From-prices read on each platform&#x27;s product page on 23 Dec 2026. “Lowest” = cheapest checked price; “Est.” = estimate, not counted. Prices change with dates and options.</span>
+        <span data-i18n="cmpNote">From-prices read on each platform&#x27;s product page on 23–25 Dec 2026. “Lowest” = cheapest checked price; “Est.” = estimate, not counted. Prices change with dates and options.</span>
         <span class="cmp-legend"><span class="lg-klook">Klook</span><span class="lg-cr">Creatrip</span><span class="lg-kk">KKday</span></span>
       </div>
     </div>
@@ -1383,6 +1384,7 @@ def build_page(page: dict, subset: list[dict], g: dict) -> str:
     <div class="footer-links">
       <a href="/icn/" data-i18n="footerIc">Incheon Airport (ICN) → Seoul</a>
       <a href="/gmp/" data-i18n="footerGmp">Gimpo Airport (GMP) → Seoul</a>
+      <a href="mailto:surak0900@gmail.com?subject=%5Bairtocity.com%5D%20Error%20Report" data-i18n="reportErr">Report a price / info error</a>
     </div>
     <p class="disclosure" data-i18n="disclosure">Affiliate disclosure: booking through links on this page may earn AirToCity a small commission at no extra cost to you. Prices, availability and terms are set by Klook, Creatrip, KKday and the operator.</p>
     <p class="verified" id="verifiedLine">Klook links checked {esc(g['__KB_VERIFIED__'])}</p>
