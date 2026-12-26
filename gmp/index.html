@@ -1073,6 +1073,27 @@
   .local-app-chip { appearance: none; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 12px; border-radius: 999px; background: var(--fill); color: var(--text); font-size: 12.5px; font-weight: 600; line-height: 1.2; max-width: 100%; }
   .local-app-chip::after { content: "↗"; font-size: 10px; line-height: 1; color: var(--quiet); }
   .local-app-chip:active { transform: scale(.97); }
+  /* ---- Pre-book essentials strip (after fare cards) + CTA benefit tags ---- */
+  .cta-benefit { margin: 6px 0 0; font-size: 11.5px; font-weight: 700; line-height: 1.4; color: var(--green); text-align: center; }
+  .prebook-card { padding: 16px; }
+  .prebook-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .prebook-badge { font-size: 10.5px; font-weight: 800; line-height: 1.2; color: var(--green); background: var(--green-bg); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  .prebook-sub { margin: 6px 0 12px; font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+  .prebook-grid { display: grid; gap: 8px; }
+  @media (min-width: 680px) { .prebook-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .prebook-item { display: flex; align-items: flex-start; gap: 10px; min-width: 0; background: var(--fill); border-radius: 14px; padding: 12px; text-decoration: none; color: var(--text); }
+  a.prebook-item:active { transform: scale(.98); }
+  .prebook-item.kb { box-shadow: inset 0 0 0 1.5px rgb(255 59 129 / .35); }
+  .prebook-ico { flex: none; font-size: 20px; line-height: 1.25; }
+  .prebook-body { flex: 1 1 auto; min-width: 0; }
+  .prebook-item-title { margin: 0; font-size: 13.5px; font-weight: 800; line-height: 1.3; }
+  .prebook-item-sub { margin: 3px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--quiet); }
+  .prebook-ctas { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .prebook-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 13px; border-radius: 999px; background: var(--key); color: var(--on-key); font-size: 12px; font-weight: 700; text-decoration: none; }
+  .prebook-btn.ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--quiet); }
+  .prebook-btn:active { transform: scale(.97); }
+  .prebook-go { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 700; color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+  .prebook-arrow { flex: none; align-self: center; font-size: 15px; font-weight: 700; color: var(--quiet); }
   /* ---- Static SEO landing summary (airport pages) ---- */
   .seo-landing { padding: 16px 16px 14px; }
   .seo-kicker { margin: 0 0 4px; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--quiet); }
@@ -1192,6 +1213,7 @@
       <p class="filter-empty-txt" data-i18n="filterEmpty">No recommended routes with this mode for this trip.</p>
       <button class="chip" id="routeEmptyBtn" type="button" data-i18n="filterShowAll">Show all</button>
     </div>
+    <section class="card prebook-card" id="prebookCard"></section>
     <section class="card map-card" id="mapCard"></section>
     <div class="card" id="driverCard"></div>
     <div class="card" id="nightCard"></div>
@@ -2600,6 +2622,23 @@ const I18N = {
     pickupText: "Pre-book a private car with an English-speaking driver who waits at arrivals with a name sign — flight tracked, fixed price, up to 60 min free wait.",
     pickupCta: "Book airport pickup · Welcome Pickups",
     pickupNote: "Welcome Pickups airport transfer · partner link",
+    benefitKlook: "✓ Instant confirmation · QR e-ticket — skip the ticket line · Free cancellation available",
+    benefitKlookTaxi: "✓ Instant confirmation · Fixed price · Free cancellation available",
+    benefitPickup: "✓ Flight-delay waiting · Name-sign pickup · 60 min free wait · Fixed price",
+    benefitBounce: "✓ Instant booking · Free cancellation available",
+    benefitEsim: "✓ QR eSIM in minutes · Data on the moment you land",
+    prebookTitle: "Pre-book before you land",
+    prebookBadge: "Instant confirmation",
+    prebookSub: "Skip the arrivals queue — set these up on the plane while you still have Wi-Fi.",
+    prebookEsimTitle: "eSIM — data on arrival",
+    prebookEsimSub: "Install before boarding, switch on when you land. No SIM swap, no airport queue.",
+    prebookPickupTitle: "Airport pickup — Welcome Pickups",
+    prebookPickupSub: "Driver waits with a name sign, tracks your flight and waits 60 min free.",
+    prebookPickupCta: "Book fixed-price pickup",
+    prebookKbTitle: "Seoul K-Beauty — 3 platforms, 1 price list",
+    prebookKbSub: "41 verified skin clinics, head spa, makeup & personal color — BEST price badge on each.",
+    prebookKbCta: "Compare Klook · Creatrip · KKday",
+    prebookNote: "Partner links (Airalo · Yesim · Welcome Pickups · Klook) · no extra cost to you",
     showDriver: "Show Driver / Station Staff",
     shareRoute: "Share Route",
     shareLink: "Share",
@@ -2788,6 +2827,23 @@ const I18N = {
     pickupText: "도착장에서 이름 팻말을 들고 기다리는 영어 가능 드라이버의 유료 공항 픽업 — 항공편 실시간 추적, 정액 요금, 최대 60분 무료 대기.",
     pickupCta: "Welcome Pickups로 공항 픽업 예약",
     pickupNote: "Welcome Pickups 공항 픽업 · 제휴 링크",
+    benefitKlook: "✓ 즉시 확정 · QR 탑승권으로 줄 안 서고 바로 탑승 · 무료 취소 가능",
+    benefitKlookTaxi: "✓ 즉시 확정 · 확정 요금 · 무료 취소 가능",
+    benefitPickup: "✓ 항공편 지연 대기 · 이름표 픽업 · 60분 무료 대기 · 정액 요금",
+    benefitBounce: "✓ 즉시 예약 · 무료 취소 가능",
+    benefitEsim: "✓ QR eSIM 즉시 발급 · 입국하자마자 데이터 켜기",
+    prebookTitle: "입국 전 미리 예약",
+    prebookBadge: "즉시 확정",
+    prebookSub: "공항 도착 후 줄 서지 않도록, 비행기에서 와이파이 있을 때 미리 준비해 두세요.",
+    prebookEsimTitle: "eSIM — 도착 즉시 데이터",
+    prebookEsimSub: "출국 전 설치하고 입국하자마자 켜세요. 유심 교체·공항 줄 없이.",
+    prebookPickupTitle: "공항 픽업 — Welcome Pickups",
+    prebookPickupSub: "이름표 들고 기다리는 기사님, 항공편 추적, 60분 무료 대기.",
+    prebookPickupCta: "정액 픽업 예약",
+    prebookKbTitle: "서울 K-뷰티 — 3사 최저가 비교",
+    prebookKbSub: "피부 클리닉·두피 스파·메이크업·퍼스널 컬러 41곳, 카드마다 최저가 배지.",
+    prebookKbCta: "Klook · Creatrip · KKday 비교",
+    prebookNote: "제휴 링크(Airalo · Yesim · Welcome Pickups · Klook) · 추가 비용 없음",
     showDriver: "기사님·역무원에게 보여주세요",
     shareRoute: "경로 공유",
     shareLink: "공유",
@@ -2976,6 +3032,23 @@ const I18N = {
     pickupText: "到着ロビーでネームサインを持って待つ英語対応ドライバーの空港送迎 — フライト追跡、定額料金、最大60分の無料待機。",
     pickupCta: "Welcome Pickupsで空港送迎を予約",
     pickupNote: "Welcome Pickups 空港送迎 · パートナーリンク",
+    benefitKlook: "✓ 即時確定・QRチケットで並ばず乗車・無料キャンセル可の商品あり",
+    benefitKlookTaxi: "✓ 即時確定・定額料金・無料キャンセル可の商品あり",
+    benefitPickup: "✓ フライト遅延を待機・ネームサイン付きお迎え・60分無料待機・定額",
+    benefitBounce: "✓ 即時予約・無料キャンセル可",
+    benefitEsim: "✓ QR eSIMをすぐ発行・到着後すぐデータON",
+    prebookTitle: "到着前に予約しておく",
+    prebookBadge: "即時確定",
+    prebookSub: "空港到着後の列に並ばないよう、機内のWi-Fiがあるうちに準備しておきましょう。",
+    prebookEsimTitle: "eSIM — 到着ですぐデータ",
+    prebookEsimSub: "搭乗前にインストール、到着した瞬間にON。SIM交換も空港の列も不要。",
+    prebookPickupTitle: "空港送迎 — Welcome Pickups",
+    prebookPickupSub: "ネームサインで待つドライバー、フライト追跡、60分無料待機。",
+    prebookPickupCta: "定額送迎を予約",
+    prebookKbTitle: "ソウルKビューティー — 3社最安比較",
+    prebookKbSub: "皮膚クリニック・ヘッドスパ・メイク・パーソナルカラー41店。各カードに最安バッジ。",
+    prebookKbCta: "Klook・Creatrip・KKdayを比較",
+    prebookNote: "パートナーリンク（Airalo・Yesim・Welcome Pickups・Klook）・追加費用なし",
     showDriver: "運転手・駅員に見せてください",
     shareRoute: "ルート共有",
     shareLink: "共有",
@@ -3164,6 +3237,23 @@ const I18N = {
     pickupText: "提前预订专车，英语司机会在到达口举牌接你——跟踪航班、价格固定、免费等待最长60分钟。",
     pickupCta: "预订机场接送 · Welcome Pickups",
     pickupNote: "Welcome Pickups 机场接送 · 合作链接",
+    benefitKlook: "✓ 即时确认 · 二维码电子票，免排队取票 · 可免费取消",
+    benefitKlookTaxi: "✓ 即时确认 · 固定价格 · 可免费取消",
+    benefitPickup: "✓ 航班延误等待 · 举牌接机 · 免费等待60分钟 · 一口价",
+    benefitBounce: "✓ 即订即确认 · 可免费取消",
+    benefitEsim: "✓ 几分钟出QR eSIM · 落地就能开数据",
+    prebookTitle: "落地前先订好",
+    prebookBadge: "即时确认",
+    prebookSub: "别在到达大厅排队——趁飞机上还有Wi-Fi，把落地要用的先准备好。",
+    prebookEsimTitle: "eSIM——落地即上网",
+    prebookEsimSub: "登机前安装，落地一键开启。不用换卡，不排机场队。",
+    prebookPickupTitle: "机场接送——Welcome Pickups",
+    prebookPickupSub: "司机举牌等候，跟踪航班，免费等待60分钟。",
+    prebookPickupCta: "预订一口价接送",
+    prebookKbTitle: "首尔K-Beauty——三平台比价",
+    prebookKbSub: "41家已核实的皮肤诊所、头疗、化妆与个人色彩，每张卡都有最低价标记。",
+    prebookKbCta: "对比 Klook · Creatrip · KKday",
+    prebookNote: "合作链接（Airalo、Yesim、Welcome Pickups、Klook）· 对你无额外费用",
     showDriver: "出示给司机 / 车站工作人员",
     shareRoute: "分享路线",
     shareLink: "分享",
@@ -3352,6 +3442,23 @@ const I18N = {
     pickupText: "提前預訂專車，英語司機會在到達口舉牌接你——跟蹤航班、價格固定、免費等待最長60分鐘。",
     pickupCta: "預訂機場接送 · Welcome Pickups",
     pickupNote: "Welcome Pickups 機場接送 · 合作連結",
+    benefitKlook: "✓ 即時確認 · 二維碼電子票，免排隊取票 · 可免費取消",
+    benefitKlookTaxi: "✓ 即時確認 · 固定價格 · 可免費取消",
+    benefitPickup: "✓ 航班延誤等待 · 舉牌接機 · 免費等待60分鐘 · 一口價",
+    benefitBounce: "✓ 即訂即確認 · 可免費取消",
+    benefitEsim: "✓ 幾分鐘出QR eSIM · 落地就能開數據",
+    prebookTitle: "落地前先訂好",
+    prebookBadge: "即時確認",
+    prebookSub: "別在到達大廳排隊——趁飛機上還有Wi-Fi，把落地要用的先準備好。",
+    prebookEsimTitle: "eSIM——落地即上網",
+    prebookEsimSub: "登機前安裝，落地一鍵開啟。不用換卡，不排機場隊。",
+    prebookPickupTitle: "機場接送——Welcome Pickups",
+    prebookPickupSub: "司機舉牌等候，追蹤航班，免費等待60分鐘。",
+    prebookPickupCta: "預訂一口價接送",
+    prebookKbTitle: "首爾K-Beauty——三平臺比價",
+    prebookKbSub: "41家已核實的皮膚診所、頭療、化妝與個人色彩，每張卡都有最低價標記。",
+    prebookKbCta: "對比 Klook · Creatrip · KKday",
+    prebookNote: "合作連結（Airalo、Yesim、Welcome Pickups、Klook）· 對你無額外費用",
     showDriver: "出示給司機 / 車站工作人員",
     shareRoute: "分享路線",
     shareLink: "分享",
@@ -14761,6 +14868,58 @@ function renderLocalApps() {
   `;
 }
 
+function kbeautyLink() {
+  // Keep language + currency when jumping to /kbeauty/ (it reads ?lang=&cur= and shares localStorage lang/cur).
+  const cur = state.cur && state.cur !== "LOCAL" ? `&cur=${encodeURIComponent(state.cur)}` : "";
+  return `/kbeauty/?lang=${encodeURIComponent(state.lang)}${cur}`;
+}
+
+function renderPrebook() {
+  const el = document.getElementById("prebookCard");
+  if (!el) return;
+  const pill = document.getElementById("kbeautyPill");
+  if (pill) pill.href = kbeautyLink();
+  el.innerHTML = `
+    <div class="prebook-head">
+      <p class="section-label" style="margin:0;">${t("prebookTitle")}</p>
+      <span class="prebook-badge">${t("prebookBadge")}</span>
+    </div>
+    <p class="prebook-sub">${t("prebookSub")}</p>
+    <div class="prebook-grid">
+      <div class="prebook-item">
+        <span class="prebook-ico" aria-hidden="true">📶</span>
+        <div class="prebook-body">
+          <h3 class="prebook-item-title">${t("prebookEsimTitle")}</h3>
+          <p class="prebook-item-sub">${t("prebookEsimSub")}</p>
+          <div class="prebook-ctas">
+            <a class="prebook-btn" href="${AIRALO_AFFILIATE_URL}" target="_blank" rel="noopener sponsored">${t("airaloEsimCta")}</a>
+            <a class="prebook-btn ghost" href="${YESIM_AFFILIATE_URL}" target="_blank" rel="noopener sponsored">${t("yesimEsimCta")}</a>
+          </div>
+        </div>
+      </div>
+      <a class="prebook-item" href="${attrUrl(welcomePickupsUrl(state.airport))}" target="_blank" rel="noopener sponsored">
+        <span class="prebook-ico" aria-hidden="true">🚗</span>
+        <div class="prebook-body">
+          <h3 class="prebook-item-title">${t("prebookPickupTitle")}</h3>
+          <p class="prebook-item-sub">${t("prebookPickupSub")}</p>
+          <span class="prebook-go">${t("prebookPickupCta")}</span>
+        </div>
+        <span class="prebook-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="prebook-item kb" href="${kbeautyLink()}">
+        <span class="prebook-ico" aria-hidden="true">💄</span>
+        <div class="prebook-body">
+          <h3 class="prebook-item-title">${t("prebookKbTitle")}</h3>
+          <p class="prebook-item-sub">${t("prebookKbSub")}</p>
+          <span class="prebook-go">${t("prebookKbCta")}</span>
+        </div>
+        <span class="prebook-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <p class="cta-note">${t("prebookNote")}</p>
+  `;
+}
+
 function render() {
   if (!REGIONS[state.region]) state.region = "east_asia";
   if (!REGIONS[state.region].airports.includes(state.airport)) {
@@ -14911,6 +15070,7 @@ function render() {
         <a class="btn-link" href="${ride.url}" target="_blank" rel="noopener">${t("openRide", rideName)}</a>
         <a class="cta-btn" style="margin-top:0;" href="${klookTaxiUrlAttr}" target="_blank" rel="noopener sponsored">${t("bookTicket")}</a>
       </div>
+      <p class="cta-benefit">${t("benefitKlookTaxi")}</p>
       <p class="cta-note">${t("rideNote")}</p>
     </div>`;
 
@@ -14968,19 +15128,23 @@ function render() {
         <a class="btn-link" href="${ride.url}" target="_blank" rel="noopener">${t("openRide", rideName)}</a>
         <a class="cta-btn" style="margin-top:0;" href="${klookEasyUrlAttr}" target="_blank" rel="noopener sponsored">${t("bookTicket")}</a>
       </div>
+      <p class="cta-benefit">${t("benefitKlook")}</p>
       <p class="cta-note">${t("rideNote")}</p>` : `
-      <a class="cta-btn" href="${klookEasyUrlAttr}" target="_blank" rel="noopener sponsored">${t("bookTicket")}</a>`}
+      <a class="cta-btn" href="${klookEasyUrlAttr}" target="_blank" rel="noopener sponsored">${t("bookTicket")}</a>
+      <p class="cta-benefit">${t("benefitKlook")}</p>`}
     </div>
     ${taxiCardHtml}
     <div class="card" id="pickupCard">
       <p class="section-label">${t("pickupTitle")}</p>
       <p style="margin:0;font-size:14px;line-height:1.55;">${convertProse(t("pickupText"))}</p>
       <a class="cta-btn" href="${attrUrl(welcomePickupsUrl(state.airport))}" target="_blank" rel="noopener sponsored">${t("pickupCta")}</a>
+      <p class="cta-benefit">${t("benefitPickup")}</p>
       <p class="cta-note">${t("pickupNote")}</p>
     </div>
   `;
 
   applyRouteFilter();
+  renderPrebook();
   state.hotelNote = "";
   renderMapCard(z, recKind);
   renderDriverAndShare(z, baseZ, cur, cheapTotal, easyTotal, recKind);
@@ -15000,6 +15164,7 @@ function render() {
     <p class="section-label">${t("luggageStorage")}</p>
     <p style="margin:0;font-size:14px;line-height:1.55;">${convertProse(luggageText)}</p>
     <a class="cta-btn" href="${BOUNCE_AFFILIATE_URL}" target="_blank" rel="noopener sponsored">${t("bounceCta")}</a>
+    <p class="cta-benefit">${t("benefitBounce")}</p>
     <p class="cta-note">${t("bounceNote")}</p>
   `;
 
@@ -15011,7 +15176,7 @@ function render() {
     krAroundCard.hidden = false;
     krAroundCard.innerHTML = `
     <p class="section-label">${ka.title}</p>
-    <a class="kbeauty-card" id="krKbeautyCard" href="/kbeauty/">
+    <a class="kbeauty-card" id="krKbeautyCard" href="${kbeautyLink()}">
       <span class="kbeauty-card-ico" aria-hidden="true">💄</span>
       <span class="kbeauty-card-body">
         <span class="kbeauty-card-title">${ka.kbeautyTitle}</span>
@@ -15045,6 +15210,7 @@ function render() {
         </div>
       </article>
     </div>
+    <p class="cta-benefit">${t("benefitKlook")}</p>
     <p class="kr-around-note">${ka.note}</p>
   `;
   } else {
@@ -15159,6 +15325,7 @@ function render() {
       <a class="btn-link" href="${YESIM_AFFILIATE_URL}" target="_blank" rel="noopener sponsored">${t("yesimEsimCta")}</a>
     </div>
     <a class="btn-link esim-klook" href="${attrUrl(klookEsimUrl(state.airport))}" target="_blank" rel="noopener sponsored">${ec.esim}</a>
+    <p class="cta-benefit">${t("benefitEsim")}</p>
     <p class="cta-note">${t("esimNote")}</p>
   `;
 

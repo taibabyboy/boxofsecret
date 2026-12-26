@@ -28,7 +28,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 KB_DIR = ROOT / "kbeauty"
 SITE = "https://airtocity.com"
-LASTMOD = "2026-12-25"
+LASTMOD = "2026-12-26"
 LANGS = ["en", "ko", "ja", "zh-CN", "zh-TW"]
 OG_LOCALES = {"en": "en_US", "ko": "ko_KR", "ja": "ja_JP", "zh-CN": "zh_CN", "zh-TW": "zh_TW"}
 
@@ -690,15 +690,36 @@ def best_platform(l: dict):
     return None
 
 
+def save_vs_next(l: dict):
+    """(saving amount USD, saving %) of the cheapest checked platform vs the next-lowest."""
+    best = best_platform(l)
+    if not best:
+        return 0.0, 0
+    ver = {}
+    if l.get("price") is not None and l.get("price") != "":
+        ver["klook"] = float(l["price"])
+    if l.get("crPrice") is not None:
+        ver["cr"] = float(l["crPrice"])
+    if l.get("kkPrice") is not None:
+        ver["kk"] = float(l["kkPrice"])
+    nxt = min(v for k, v in ver.items() if k != best)
+    amt = nxt - ver[best]
+    return amt, max(1, round(amt / nxt * 100))
+
+
 def cmp_bar_html(l: dict) -> str:
     """Static (EN/USD) 3-platform compare bar; mirrors cmpBarHTML() in the page JS."""
     best = best_platform(l)
+    amt, pct = save_vs_next(l)
+    save_html = f'<span class="psave">Save {esc(usd_money(amt))} ({pct}%)</span>' if best else ""
 
     def cell(href, cls, brand, val_html, is_best, aria):
         return (
             f'<a class="pcell {cls}{" best" if is_best else ""}" href="{esc(href)}" target="_blank" rel="sponsored noopener" aria-label="{esc(aria)}">'
-            + ('<span class="pbest">Lowest</span>' if is_best else "")
-            + f'<span class="ptop"><span class="pbrand">{esc(brand)}</span><span class="parr" aria-hidden="true">→</span></span>{val_html}</a>'
+            + ('<span class="pbest">BEST</span>' if is_best else "")
+            + f'<span class="ptop"><span class="pbrand">{esc(brand)}</span><span class="parr" aria-hidden="true">→</span></span>{val_html}'
+            + (save_html if is_best else "")
+            + '</a>'
         )
 
     if l.get("price") is not None and l.get("price") != "":
@@ -712,7 +733,7 @@ def cmp_bar_html(l: dict) -> str:
         + cell(l["url"], "klook", "Klook", k_val, best == "klook", "View on Klook")
         + cell(cr_url(l), "cr", "Creatrip", cr_val, best == "cr", "View on Creatrip")
         + cell(kk_url(l), "kk", "KKday", kk_val, best == "kk", "View on KKday")
-        + "</div>"
+        + '</div><p class="cmp-trust">✓ Official partner · Instant confirmation · Free cancellation</p>'
     )
 
 
@@ -935,15 +956,23 @@ LP_JS = r"""
     if (l.crPrice != null) ver.cr = l.crPrice;
     if (l.kkPrice != null) ver.kk = l.kkPrice;
     var keys = Object.keys(ver);
-    var best = null;
+    var best = null, saveAmt = 0, savePct = 0;
     if (keys.length >= 2) {
       keys.sort(function (a, b) { return ver[a] - ver[b]; });
-      if (ver[keys[0]] <= ver[keys[1]] * 0.99) best = keys[0];
+      if (ver[keys[0]] <= ver[keys[1]] * 0.99) {
+        best = keys[0];
+        saveAmt = ver[keys[1]] - ver[keys[0]];
+        savePct = Math.max(1, Math.round(saveAmt / ver[keys[1]] * 100));
+      }
     }
+    var saveHTML = best
+      ? '<span class="psave">' + esc(fmt(t('saveFmt'), { amt: money(saveAmt), pct: savePct })) + '</span>'
+      : '';
     function cell(href, cls, brand, valHTML, isBest, aria) {
       return '<a class="pcell ' + cls + (isBest ? ' best' : '') + '" href="' + esc(href) + '" target="_blank" rel="sponsored noopener" aria-label="' + esc(aria) + '">' +
         (isBest ? '<span class="pbest">' + esc(t('lowestBadge')) + '</span>' : '') +
-        '<span class="ptop"><span class="pbrand">' + esc(brand) + '</span><span class="parr" aria-hidden="true">→</span></span>' + valHTML + '</a>';
+        '<span class="ptop"><span class="pbrand">' + esc(brand) + '</span><span class="parr" aria-hidden="true">→</span></span>' + valHTML +
+        (isBest ? saveHTML : '') + '</a>';
     }
     var kVal = ver.klook != null
       ? '<span class="pval">' + esc(money(ver.klook)) + '</span>'
@@ -957,7 +986,8 @@ LP_JS = r"""
       cell(l.url, 'klook', 'Klook', kVal, best === 'klook', t('cmpAriaKlook')) +
       cell(crUrl(l.cr), 'cr', 'Creatrip', crVal, best === 'cr', t('cmpAriaCr')) +
       cell(kkUrl(l.kk), 'kk', 'KKday', kkVal, best === 'kk', t('cmpAriaKk')) +
-      '</div>';
+      '</div>' +
+      '<p class="cmp-trust">' + esc(t('cmpTrust')) + '</p>';
   }
 
   function ratingMeta(l) {
@@ -1353,8 +1383,9 @@ def build_page(page: dict, subset: list[dict], g: dict) -> str:
       <p class="sec-sub" data-i18n="lpListSub">{esc(c_en['listSub'])}</p>
       <div class="cmp-banner">
         <b data-i18n="cmpHead">Compare before you book</b>
-        <span data-i18n="cmpNote">From-prices read on each platform&#x27;s product page on 23–25 Dec 2026. “Lowest” = cheapest checked price; “Est.” = estimate, not counted. Prices change with dates and options.</span>
+        <span data-i18n="cmpNote">From-prices read on each platform&#x27;s product page on 23–25 Dec 2026. “BEST” = cheapest checked from-price, with the saving vs the next-lowest platform; “Est.” = estimate, not counted. Prices change with dates and options.</span>
         <span class="cmp-legend"><span class="lg-klook">Klook</span><span class="lg-cr">Creatrip</span><span class="lg-kk">KKday</span></span>
+        <p class="cmp-trust" data-i18n="cmpTrust">✓ Official partner · Instant confirmation · Free cancellation</p>
       </div>
     </div>
     <p class="count" id="dirCount">{len(subset)} experiences</p>

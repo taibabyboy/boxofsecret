@@ -15,6 +15,8 @@ A single-file static web app: no build step, no dependencies. Open `index.html` 
 - **Departure-time calculator** — works backwards from your flight time, with a one-click calendar alert (`.ics`)
 - **Local ride-hailing deep links** — Kakao T, DiDi, GO, Grab, Uber
 - **Pre-arrival check & eSIM** tips
+- **Pre-book Essentials strip** right after the fare cards — eSIM (Airalo / Yesim), fixed-price airport pickup (Welcome Pickups) and the Seoul K-Beauty 3-platform comparison (`/kbeauty/`, language + currency carried over)
+- **Why book online now** micro-tags under booking CTAs (instant confirmation, QR e-ticket / skip the ticket line, free cancellation, flight-delay waiting)
 - **Shareable route summary** — Share / Copy Link button on every route result card (native share sheet on mobile, clipboard + toast fallback)
 - **8 currencies** including HKD (HK$) — Local, KRW, JPY, EUR, USD, TWD, CNY, HKD; the choice is shared with `/kbeauty/` through `localStorage` (`cur` / `kb_cur`)
 - **5 languages** — EN, KO, JA, 简体中文, 繁體中文
@@ -39,7 +41,7 @@ python3 -m http.server 8000
 
 ## Seoul K-Beauty guide (`/kbeauty/`)
 
-A standalone K-beauty affiliate guide and matcher at `kbeauty/index.html` (served at `https://airtocity.com/kbeauty/`): a 1-minute matcher (goal / area / budget), a verified directory of 41 Seoul experiences across skin clinics, K-pop hair & makeup, personal color and head spa in Myeongdong, Hongdae and Gangnam, survival tips and FAQ in EN/KO/JA/简体中文/繁體中文. Every card compares Klook (Klook links carry `aid=149336`), Creatrip and KKday, converts prices to the selected currency (incl. HK$), and has a Share / Copy Link button. The page is static (no build step); `sitemap.xml` includes `/kbeauty/`.
+A standalone K-beauty affiliate guide and matcher at `kbeauty/index.html` (served at `https://airtocity.com/kbeauty/`): a 1-minute matcher (goal / area / budget), a verified directory of 41 Seoul experiences across skin clinics, K-pop hair & makeup, personal color and head spa in Myeongdong, Hongdae and Gangnam, survival tips and FAQ in EN/KO/JA/简体中文/繁體中文. Every card compares Klook (Klook links carry `aid=149336`), Creatrip and KKday — the cheapest platform carries a `BEST` / `최저가` badge with the saving vs the next-lowest platform — converts prices to the selected currency (incl. HK$), shows a trust line (`Official partner · Instant confirmation · Free cancellation`), and has a Share / Copy Link button. The page is static (no build step); `sitemap.xml` includes `/kbeauty/`.
 
 ### K-Beauty SEO landing pages (`/kbeauty/<slug>/`)
 
